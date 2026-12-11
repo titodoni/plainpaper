@@ -110,7 +110,12 @@ Hostinger Business Node.js hosting, auto-deployed from `main` on every push. `GE
 
 ## Built with
 
-Next.js 16 (App Router), React 19, Tailwind CSS 4, TypeScript, [unpdf](https://github.com/unjs/unpdf), the Google Gemini API, Noto Sans and Noto Serif fonts (Latin, Devanagari, Gujarati). No UI library.
+- **Google Gemini API** (free tier): reading photos (vision), analysis, risk check, chat. Long documents fit in one request.
+- **Web Speech API** (browser): read the summary aloud, when the device has a voice for the chosen language.
+- **unpdf**: text from PDFs on the server. No OCR library is needed because Gemini reads photos.
+- **Next.js 16** (App Router), React 19, Tailwind CSS 4, TypeScript. No UI library.
+- **Noto Sans and Noto Serif** fonts (Latin, Devanagari, Gujarati).
+- **Plain-language principles** (plainlanguage.gov) are the reference for the wording rules in the prompts: short sentences, everyday words, the main point first.
 
 ## AI coding assistant disclosure
 
