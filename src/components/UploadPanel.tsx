@@ -84,7 +84,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={disabled}
-            className="order-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-brand bg-card px-6 font-bold text-brand-dark hover:bg-brand-soft disabled:opacity-60 sm:order-1 sm:bg-brand sm:text-white sm:hover:bg-brand-dark"
+            className="order-2 inline-flex min-h-12 items-center whitespace-nowrap justify-center gap-2 rounded-xl border border-brand bg-card px-6 font-bold text-brand-dark hover:bg-brand-soft disabled:opacity-60 sm:order-1 sm:bg-brand sm:text-white sm:hover:bg-brand-dark"
           >
             <Icon name="file" /> Choose a PDF
           </button>
