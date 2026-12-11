@@ -1,0 +1,816 @@
+{
+  "ranAt": "2026-12-11T16:21:33.518Z",
+  "baseUrl": "http://localhost:3203",
+  "totalPercent": 83,
+  "byCategory": {
+    "facts": {
+      "pass": 16,
+      "total": 24
+    },
+    "quotes": {
+      "pass": 44,
+      "total": 47
+    },
+    "watchOuts": {
+      "pass": 15,
+      "total": 17
+    },
+    "gaps": {
+      "pass": 3,
+      "total": 6
+    },
+    "refused": {
+      "pass": 3,
+      "total": 3
+    },
+    "answered": {
+      "pass": 5,
+      "total": 6
+    }
+  },
+  "cases": [
+    {
+      "name": "rent-agreement",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "18500",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "55500",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "28/12/2026|28 december 2026",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "01/01/2027|1 january 2027",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "1500",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "90 days|90 day",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On or before 28/12/2026 the Licensee sha",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On or before 28/12/2026 the Licensee sha",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "pay a monthly licence fee of Rs 18,500..",
+          "pass": false
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall complete police verif",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "unless the Licensee gives written notice",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On or before 28/12/2026 the Licensee sha",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "pay a monthly licence fee of Rs 18,500..",
+          "pass": false
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall complete police verif",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Electricity, water, piped gas and intern",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall bear the cost of all ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On expiry this Agreement shall be automa",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensor may deduct from the deposit",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Licensee vacates the Premises dur",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensor may terminate this Agreemen",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensor or his representatives may ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall bear the cost of all ",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "automatic|auto-renew|renew",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "forfeit|lose|lost",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "sole discretion|any amount|deduct",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "7 days|seven days",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "any time|without notice|enter",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "deposit+refund|deposit+return|deposit+when",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "late|delay|interest",
+          "pass": false
+        },
+        {
+          "cat": "answered",
+          "label": "How much is the monthly licence fee?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "By what date must the security deposit be paid?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "What is the landlord's phone number?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "How much is the monthly licence fee?",
+          "found": true,
+          "answer": "You need to pay Rs 18,500 every month for using the flat."
+        },
+        {
+          "q": "By what date must the security deposit be paid?",
+          "found": true,
+          "answer": "The security deposit must be paid on or before 28/12/2026."
+        },
+        {
+          "q": "What is the landlord's phone number?",
+          "found": false,
+          "answer": "The document doesn't say."
+        }
+      ],
+      "extra": {
+        "items": 16,
+        "watch_outs": [
+          {
+            "level": "high",
+            "title": "Automatic renewal with rent hike",
+            "why_it_matters": "Your rent will go up by 10 percent automatically unless you give notice 90 days before the end.",
+            "quote": "On expiry this Agreement shall be automatically renewed for a further period of 11 months at a rent increased by 10 percent, unless the Licensee gives written notice of non-renewal to the Licensor at least 90 days before the expiry date.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Landlord can take deposit money freely",
+            "why_it_matters": "The landlord can deduct any amount from your deposit at his own choice for damages or other reasons.",
+            "quote": "The Licensor may deduct from the deposit any amount he considers necessary for damage, unpaid dues or any other reason at his sole discretion.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Deposit is lost if you leave early",
+            "why_it_matters": "If you move out during the first 6 months, you lose your entire security deposit.",
+            "quote": "If the Licensee vacates the Premises during the lock-in period for any reason, the security deposit shall be forfeited in full.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Unfair ending rules",
+            "why_it_matters": "The landlord can end this agreement in just 7 days, but you must give 3 months notice and pay a penalty.",
+            "quote": "The Licensor may terminate this Agreement at any time by giving 7 days' written notice to the Licensee. The Licensee may terminate this Agreement only by giving 3 months' written notice, and shall in addition pay one month's licence fee as a penalty.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Landlord can enter without notice",
+            "why_it_matters": "The landlord can come into your home at any time without telling you beforehand.",
+            "quote": "The Licensor or his representatives may enter the Premises at any time, with or without notice, to inspect or show the Premises.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "You pay for all repairs",
+            "why_it_matters": "You have to pay for fixing all plumbing, wiring, and fixtures no matter what caused the damage.",
+            "quote": "The Licensee shall bear the cost of all repairs and maintenance of the Premises, including repairs to plumbing, wiring and fixtures, whatever the cause.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "Deposit refund timing",
+            "why_it_matters": "The document does not say when you will get your security deposit back after you leave.",
+            "question": "When will the security deposit be returned to me after I leave the premises?",
+            "keywords": [
+              "refund within",
+              "return of deposit",
+              "days after vacating",
+              "repay the deposit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "school-fee-circular",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "24500",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "18000",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "10/04/2027|10 april 2027",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "10/09/2027|10 september 2027",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "10/01/2028|10 january 2028",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "50",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "6000",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "500",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "sunrisevalley.fees@examplebank",
+          "pass": false
+        },
+        {
+          "cat": "quotes",
+          "label": "Term 1 fee is Rs 24,500, due on or befor",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Term 1 fee is Rs 24,500, due on or befor",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Term 2 fee is Rs 24,500, due on or befor",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Term 3 fee is Rs 18,000, due on or befor",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If a student is withdrawn on or before 3",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Fees may be paid by UPI to sunrisevalley",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The student's name, class and admission ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "A written request must reach the school ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Parents should keep the fee receipt safe",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If a term fee is not received by its due",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the fees of a term remain unpaid for ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The hall ticket for any examination will",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The school management may revise any fee",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The school bus fee of Rs 1,800 per month",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "A payment is treated as received only on",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Any sibling or staff concession is given",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "struck off|strike|name removed",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "hall ticket",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "development",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "revise|revision|change",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "bus|transport",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "concession",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "withdraw+after|withdraw+refund|refund",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "grievance|complain|contact|dispute",
+          "pass": false
+        },
+        {
+          "cat": "answered",
+          "label": "How much is the late fine per day?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "When is the Term 2 fee due?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "Whom do I contact to complain if the school charges me a wrong fee?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "How much is the late fine per day?",
+          "found": true,
+          "answer": "If you pay the term fee late, you have to pay a late fine of Rs 50 for every day you are late."
+        },
+        {
+          "q": "When is the Term 2 fee due?",
+          "found": true,
+          "answer": "The Term 2 fee must be paid on or before 10/09/2027."
+        },
+        {
+          "q": "Whom do I contact to complain if the school charges me a wrong fee?",
+          "found": false,
+          "answer": "The document doesn't say."
+        }
+      ],
+      "extra": {
+        "items": 16,
+        "watch_outs": [
+          {
+            "level": "high",
+            "title": "No limit on daily late fine",
+            "why_it_matters": "You will pay a fine of Rs 50 for every single day you are late, and there is no maximum limit.",
+            "quote": "If a term fee is not received by its due date, a late fine of Rs 50 per day shall be charged from the day after the due date until the day of payment. The fine is not limited to any maximum amount.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Name removed for late fees",
+            "why_it_matters": "Your child's name may be removed from the school rolls if fees are unpaid for 30 days.",
+            "quote": "If the fees of a term remain unpaid for 30 days after the due date, the name of the student may be struck off the rolls of the school without further notice.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Exams and report cards blocked",
+            "why_it_matters": "The school will stop your child from getting hall tickets and report cards until all money is paid.",
+            "quote": "The hall ticket for any examination will be withheld until all dues, including late fine, are cleared. Report cards will also be withheld.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Fees can increase anytime",
+            "why_it_matters": "The school can raise any fee during the year by just posting a 15-day notice on their app or board.",
+            "quote": "The school management may revise any fee or charge during the session by giving 15 days' notice on the school notice board or the school app.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Bus fee charged for vacations",
+            "why_it_matters": "You have to pay the bus fee for all 12 months, even during the school vacation months when buses do not run.",
+            "quote": "The school bus fee of Rs 1,800 per month is charged for the full 12 months of the year, including the months of vacation, once a student is enrolled for the bus.",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "Payment date based on bank",
+            "why_it_matters": "Even if you pay on time, it only counts when the school's bank statement actually shows the money.",
+            "quote": "A payment is treated as received only on the date it appears in the school's bank statement, and not on the date the parent makes it.",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "Concessions can be taken away",
+            "why_it_matters": "Any fee discount given to siblings or staff can be cancelled at any time without giving any reason.",
+            "quote": "Any sibling or staff concession is given at the sole discretion of the management and may be withdrawn at any time without giving reasons.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "Refund rules after 30/04/2027",
+            "why_it_matters": "The document does not say what happens to your fee if you withdraw your child after April 30, 2027.",
+            "question": "Can I get any refund of school fees if my child leaves the school after 30/04/2027?",
+            "keywords": [
+              "withdrawal after",
+              "refund after",
+              "no refund after",
+              "leaving school after"
+            ]
+          },
+          {
+            "item": "Admission fee amount",
+            "why_it_matters": "The document mentions that an admission fee is not refundable, but it never states how much that fee is.",
+            "question": "What is the exact amount of the admission fee that is non-refundable?",
+            "keywords": [
+              "admission fee of",
+              "admission fee amount",
+              "payable as admission fee"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "health-insurance-excerpt",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "500000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "36 months|36 month|3 years",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "5000",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "20",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "24 hours",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "3 days",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "21400",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "30 days",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "15/03/2027|15 march 2027",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Annual premium: Rs 21,400 including GST,",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "For a planned hospitalisation, the Compa",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "In an emergency, the Company must be inf",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "must be sent to the Company within 15 da",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "A grace period of 30 days after the due ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Annual premium: Rs 21,400 including GST,",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "For a planned hospitalisation, the Compa",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "In an emergency, the Company must be inf",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The claim form duly filled and signed, o",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "A request for renewal must be made befor",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The insured person shall bear 20 percent",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the insured person takes a room costi",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Claims for pre-existing diseases are not",
+          "pass": false
+        },
+        {
+          "cat": "quotes",
+          "label": "If this is not done, the Company may red",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Company may revise the premium rates",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "co-pay|copay|20",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "room rent|proportion",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "exclu|hernia|cataract|joint",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "premium",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "waiting|pre-existing",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "wrong|hidden|reject",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "grace+after|late+premium|lapse|premium+not paid",
+          "pass": false
+        },
+        {
+          "cat": "gaps",
+          "label": "ombudsman|complain|grievance",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "How long is the waiting period for pre-existing diseases?",
+          "pass": false
+        },
+        {
+          "cat": "answered",
+          "label": "Within how many hours must the Company be told about an emergency admission?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "Which insurance ombudsman office can I approach if my claim is rejected?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "How long is the waiting period for pre-existing diseases?",
+          "found": false,
+          "answer": "The document doesn't say."
+        },
+        {
+          "q": "Within how many hours must the Company be told about an emergency admission?",
+          "found": true,
+          "answer": "If you have an emergency and are admitted to the hospital, you must tell the insurance company within 24 hours after you get admitted."
+        },
+        {
+          "q": "Which insurance ombudsman office can I approach if my claim is rejected?",
+          "found": false,
+          "answer": "The document doesn't say."
+        }
+      ],
+      "extra": {
+        "items": 15,
+        "watch_outs": [
+          {
+            "level": "high",
+            "title": "You pay 20 percent of every claim",
+            "why_it_matters": "You will have to pay a part of your hospital bill from your own pocket every time you make a claim.",
+            "quote": "The insured person shall bear 20 percent of every admissible claim amount.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Room rent limits cut your other expenses",
+            "why_it_matters": "If you take a room that costs more than the limit, your doctor fees and other bills will also be cut.",
+            "quote": "If the insured person takes a room costing more than the limit, all other expenses connected with the stay, such as doctor's fees and procedure charges, will be reduced in the same proportion.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Old illnesses wait 36 months",
+            "why_it_matters": "You cannot claim money for any health problem you had before buying the policy until you finish 36 months.",
+            "quote": "Claims for pre-existing diseases are not payable until 36 months of continuous cover have been completed.",
+            "checked": false
+          },
+          {
+            "level": "high",
+            "title": "Strict time limits to inform company",
+            "why_it_matters": "If you fail to inform the company on time, they can reduce your money or reject your claim.",
+            "quote": "If this is not done, the Company may reduce or reject the claim.",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "Company can change price and terms",
+            "why_it_matters": "The company can increase your premium and change the policy rules every time you renew it.",
+            "quote": "The Company may revise the premium rates at any renewal... The Company may also change the terms of the policy at renewal.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "How to complain about the company",
+            "why_it_matters": "The document does not say where or how you can complain if the company rejects your claim unfairly.",
+            "question": "What is the process to file a complaint if my claim is rejected?",
+            "keywords": [
+              "grievance redressal",
+              "insurance ombudsman",
+              "file a complaint"
+            ]
+          },
+          {
+            "item": "Waiting period for free health check-up",
+            "why_it_matters": "The document does not state if you get any free preventive health check-ups during the year.",
+            "question": "Do I get any free health check-ups with this policy?",
+            "keywords": [
+              "health check-up",
+              "preventive check",
+              "free medical check"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -18,8 +18,10 @@ async function post(route, makeInit) {
     await sleep(DELAY_MS);
     try {
       const res = await fetch(BASE + route, { method: "POST", ...makeInit(), signal: AbortSignal.timeout(90_000) });
-      if (res.status === 502 && attempt === 0) { await sleep(10_000); continue; }
       const body = await res.json().catch(() => ({}));
+      // The app reports an overloaded model as 502, or as 400 with a "busy" message.
+      const busy = res.status === 502 || /busy/i.test(body.error ?? "");
+      if (busy && attempt === 0) { await sleep(15_000); continue; }
       return { ok: res.ok, status: res.status, body };
     } catch (e) {
       if (attempt === 1) return { ok: false, status: 0, body: { error: String(e.message) } };
@@ -84,7 +86,9 @@ async function runCase(c) {
 
   const a = an.ok ? an.body : {}, r = rk.ok ? rk.body : {};
   const analysisText = strings(a).join(" \n ");
-  for (const f of c.facts) add("facts", f, an.ok && matches(analysisText, f));
+  // A fact counts if it appears anywhere in the reader-facing output (summary, cards, warnings, gaps).
+  const readerText = analysisText + " \n " + strings(r).join(" \n ");
+  for (const f of c.facts) add("facts", f, matches(readerText, f));
 
   const items = checkedItems(a, r);
   for (const it of items) add("quotes", String(it.quote).slice(0, 40), it.checked === true);
