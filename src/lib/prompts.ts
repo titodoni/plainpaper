@@ -10,6 +10,7 @@ Rules you must follow:
 - Every "quote" must be copied word for word from the document, in its original language (English). Keep each quote under 40 words.
 - Write all explanations in {LANG}. Quotes stay in the original language.
 - Keep amounts as in the document (Rs or INR). Keep dates as written in the document.
+- Use only an amount that is written in the document. Never add, subtract or multiply amounts to make a new total.
 `;
 
 
@@ -61,21 +62,41 @@ function langTail(lang: LangCode): string {
   return LANG_GUIDE[lang] ? `${LANG_GUIDE[lang]}\n` : "";
 }
 
+const CARD_RULES = `
+KEY CARDS: choose 1 to 4 cards that the reader needs to see in the first 10 seconds, most important first (what would hurt them most if they missed it).
+Kinds: action (something they must do), deadline (a date or time limit), money (an amount to pay or receive), outcome (what was decided or granted), limit (a cap, waiting period, lock-in or notice period), risk (a penalty or something they could lose), benefit (what they get or are covered for), contact (who or where to go).
+Hints by document type (use them if the document matches, otherwise choose freely):
+- Rent or lease: money (amount to pay now), deadline (due date), limit (lock-in or notice period), risk (deposit forfeited).
+- Court order or judgment: outcome (what the court decided), action (who must do what), deadline (time to comply or appeal), money (costs or damages).
+- Insurance: deadline (time to tell the insurer), money (your share or co-payment), limit (waiting period), risk (an exclusion).
+- Bank or loan letter: money (EMI or dues), deadline (due date), risk (penalty or default), limit (interest rate change).
+- Government or tax notice: action, deadline (last date), money (tax or fine), risk (what happens if ignored).
+- Hospital discharge or prescription: action (medicine and dose), deadline (follow-up date), risk (warning signs), contact.
+- Bill or utility notice: money (amount due), deadline (due date), risk (late charge or disconnection).
+- School circular: money (fee), deadline (due date), risk (late fine or consequence).
+- Job offer or employment letter: money (salary), limit (notice or probation period), deadline (reply by), risk (bond or penalty).
+Rules: a card appears ONLY if the document clearly states it and you can quote the line. Never make a card for something the document does not say. Do not repeat the same fact in two cards. If the document has nothing the reader must do, decide or pay, return fewer cards, or an empty list.
+`;
+
 export function promptCallA(lang: LangCode, docText: string): string {
   return `${style(lang)}
 Return JSON with exactly these fields:
 {
   "document_type": "short name, e.g. Rent agreement",
-  "plain_summary": "3 to 5 short sentences, max 60 words in total",
-  "action_card": {
-    "what": "the one most important thing the reader must do, max 20 words",
-    "by_when": "the time limit or date for this action, in the document's own words (for example '48 hours after admission'). Empty only if the document gives none",
-    "how_much": "the main amount to pay, or empty",
-    "quote": "exact line from the document that supports this"
-  },
+  "plain_summary": "ONE paragraph of plain prose, 3 to 5 short sentences, max 80 words. No bullet points, no line breaks, no headings. Say what the document is, who it is between or from, what the reader must do or what was decided, the main amount and date if there are any, and the biggest risk if there is one",
+  "key_cards": [
+    {
+      "kind": "action" | "deadline" | "money" | "outcome" | "limit" | "risk" | "benefit" | "contact",
+      "label": "2 to 4 words, e.g. Pay now, Last date, Monthly rent, Decision, Tell the insurer within",
+      "value": "the key fact itself, max 12 words, for example Rs 74,000 or 28/12/2026 or Appeal allowed. Keep digits, dates and Rs exactly as in the document",
+      "note": "optional, max 12 words, extra help for the reader (for example 'before you get the keys'); empty if not needed",
+      "quote": "exact line from the document that states this"
+    }
+  ],
   "deadlines": [{"what": "max 12 words", "date": "as written", "consequence": "what happens if missed, max 20 words, or empty", "quote": "exact line"}],
   "actions": [{"step": "max 12 words, starts with a verb", "by_when": "as written or empty", "quote": "exact line"}]
 }
+${CARD_RULES}
 Limits: at most 6 deadlines and 8 actions. Put the most important first.
 
 ${langTail(lang)}DOCUMENT:

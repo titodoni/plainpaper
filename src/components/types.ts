@@ -1,9 +1,13 @@
 export type Checked = { checked: boolean; quote?: string };
 
+export type CardKind = "action" | "deadline" | "money" | "outcome" | "limit" | "risk" | "benefit" | "contact";
+
+export type KeyCard = Checked & { kind: CardKind; label: string; value: string; note?: string };
+
 export type Result = {
   document_type: string;
   plain_summary: string;
-  action_card: Checked & { what?: string; by_when?: string; how_much?: string };
+  key_cards: KeyCard[];
   deadlines: (Checked & { what: string; date: string; consequence?: string })[];
   actions: (Checked & { step: string; by_when?: string })[];
   pages: number;

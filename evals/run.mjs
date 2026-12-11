@@ -58,7 +58,7 @@ function strings(v, out = []) {
 }
 
 function checkedItems(a, r) {
-  return [a.action_card, ...(a.deadlines ?? []), ...(a.actions ?? []), ...(r.watch_outs ?? [])]
+  return [...(a.key_cards ?? []), ...(a.deadlines ?? []), ...(a.actions ?? []), ...(r.watch_outs ?? [])]
     .filter((x) => x && typeof x.checked === "boolean" && x.quote);
 }
 

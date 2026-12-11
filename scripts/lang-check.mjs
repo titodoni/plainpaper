@@ -64,10 +64,8 @@ async function runAll(text, l) {
 
 // Flatten the parts that carry numbers/deadlines into labelled lines.
 function numberFields(a) {
-  const card = a.action_card ?? {};
-  const out = [
-    ["action_card.what", card.what], ["action_card.by_when", card.by_when], ["action_card.how_much", card.how_much],
-  ];
+  const out = [];
+  (a.key_cards ?? []).forEach((c, i) => out.push([`key_cards[${i}]`, [c.label, c.value, c.note].join(" | ")]));
   (a.deadlines ?? []).forEach((d, i) => out.push([`deadlines[${i}]`, [d.what, d.date, d.consequence].join(" | ")]));
   (a.actions ?? []).forEach((d, i) => out.push([`actions[${i}]`, [d.step, d.by_when].join(" | ")]));
   return out;
@@ -85,7 +83,8 @@ const en = await runAll(text, "en");
 const tr = await runAll(text, lang);
 
 show("Summary", en.a.plain_summary, tr.a.plain_summary);
-for (const k of ["what", "by_when", "how_much"]) show(`Action card: ${k}`, en.a.action_card?.[k], tr.a.action_card?.[k]);
+for (let i = 0; i < Math.max(en.a.key_cards?.length ?? 0, tr.a.key_cards?.length ?? 0); i++)
+  show(`Key card ${i + 1}`, [en.a.key_cards?.[i]?.label, en.a.key_cards?.[i]?.value].join(": "), [tr.a.key_cards?.[i]?.label, tr.a.key_cards?.[i]?.value].join(": "));
 const n = Math.max(en.a.deadlines.length, tr.a.deadlines.length);
 for (let i = 0; i < n; i++) {
   const f = (d) => d && `${d.what} | ${d.date} | ${d.consequence}`;
@@ -115,7 +114,7 @@ for (const [label, value] of enFields) {
   missing += gone.length;
 }
 // Quotes must be identical in meaning: report any the server could not verify in the document.
-const unchecked = [tr.a.action_card, ...tr.a.deadlines, ...tr.a.actions].filter((x) => x && x.quote && x.checked === false).length;
+const unchecked = [...(tr.a.key_cards ?? []), ...tr.a.deadlines, ...tr.a.actions].filter((x) => x && x.quote && x.checked === false).length;
 console.log(`Quotes not found verbatim in the document (translated run): ${unchecked}`);
 // Warning only: Latin-letter words left in the explanation text (names and Rs are expected).
 const explain = [

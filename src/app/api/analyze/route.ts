@@ -10,7 +10,7 @@ type Item = { quote?: string; [k: string]: unknown };
 type CallA = {
   document_type: string;
   plain_summary: string;
-  action_card: Item;
+  key_cards: Item[];
   deadlines: Item[];
   actions: Item[];
 };
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     const result = {
       ...a,
       text,
-      action_card: checkItem(a.action_card ?? {}, text),
+      key_cards: (a.key_cards ?? []).slice(0, 4).map((c) => checkItem(c, text)),
       deadlines: (a.deadlines ?? []).map((d) => checkItem(d, text)),
       actions: (a.actions ?? []).map((d) => checkItem(d, text)),
       pages,

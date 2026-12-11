@@ -163,9 +163,15 @@ export default function Analyzer() {
   const showHome = !busy && !result;
 
   return (
-    <div className={showHome || busy ? "mx-auto max-w-2xl px-5 pb-10 pt-8 sm:pt-12" : "mx-auto max-w-3xl px-5 pb-10 pt-0"}>
+    <div
+      className={
+        showHome || busy
+          ? "mx-auto max-w-2xl px-5 pb-10 pt-8 sm:pt-12 lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-x-14 lg:px-8 lg:pt-16"
+          : "mx-auto max-w-3xl px-5 pb-10 pt-0 lg:max-w-6xl lg:px-8"
+      }
+    >
       {(showHome || busy) && (
-        <header>
+        <header className="lg:sticky lg:top-12">
           <Logo size={36} />
           <h1 className="mt-2 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
             Understand any official paper. In your language.
@@ -176,9 +182,9 @@ export default function Analyzer() {
         </header>
       )}
 
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="outline-none lg:mt-0">
         {showHome && (
-          <div className="mt-6 space-y-6">
+          <div className="mt-6 space-y-6 lg:mt-0">
             <LanguagePicker lang={lang} onChange={chooseLang} />
             {error && <ErrorCard message={error} />}
             <UploadPanel
@@ -194,7 +200,7 @@ export default function Analyzer() {
         )}
 
         {busy && (
-          <div className="mt-6 space-y-5">
+          <div className="mt-6 space-y-5 lg:mt-0">
             <ProgressSteps analyzing={analyzing} fromPhoto={fromPhoto} onCancel={startOver} />
             <ResultSkeleton />
           </div>
@@ -216,7 +222,9 @@ export default function Analyzer() {
         )}
       </main>
 
-      <Disclaimer />
+      <div className={showHome || busy ? "lg:col-span-2" : ""}>
+        <Disclaimer />
+      </div>
     </div>
   );
 }
