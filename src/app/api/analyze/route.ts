@@ -39,6 +39,7 @@ export async function POST(req: Request) {
     // Server-side check: each quote must exist in the document.
     const result = {
       ...a,
+      text,
       action_card: checkItem(a.action_card ?? {}, text),
       deadlines: (a.deadlines ?? []).map((d) => checkItem(d, text)),
       actions: (a.actions ?? []).map((d) => checkItem(d, text)),

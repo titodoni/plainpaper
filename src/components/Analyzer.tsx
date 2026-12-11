@@ -13,6 +13,11 @@ type Result = {
   lang: string;
 };
 
+type Risks = {
+  watch_outs: { level: "high" | "check"; title?: string; why_it_matters?: string; quote?: string; checked: boolean }[];
+  gaps: { item?: string; why_it_matters?: string; question?: string }[];
+};
+
 const LANGS = [
   { code: "en", label: "English" },
   { code: "hi", label: "हिन्दी" },
@@ -27,6 +32,9 @@ export default function Analyzer() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result | null>(null);
+  const [risks, setRisks] = useState<Risks | null>(null);
+  const [risksBusy, setRisksBusy] = useState(false);
+  const [risksError, setRisksError] = useState("");
   const [done, setDone] = useState<Record<number, boolean>>({});
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -34,16 +42,45 @@ export default function Analyzer() {
     setBusy(true);
     setError("");
     setResult(null);
+    setRisks(null);
+    setRisksError("");
     setDone({});
     try {
-      const fd = new FormData();
-      fd.set("lang", lang);
-      if (file) fd.set("file", file, name ?? "document.pdf");
-      else fd.set("text", text);
-      const res = await fetch("/api/analyze", { method: "POST", body: fd });
+      // Step 1: get the text of the document.
+      let docText = text;
+      let pages = 1;
+      if (file) {
+        const fd = new FormData();
+        fd.set("file", file, name ?? "document.pdf");
+        const ex = await fetch("/api/extract", { method: "POST", body: fd });
+        const exData = await ex.json();
+        if (!ex.ok) throw new Error(exData.error ?? "We could not read this file.");
+        docText = exData.text;
+        pages = exData.pages;
+      }
+
+      // Step 2: the risky-terms check starts at the same time as the main analysis.
+      setRisksBusy(true);
+      fetch("/api/risks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: docText, lang }),
+      })
+        .then(async (r) => {
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.error ?? "Could not check the risky terms.");
+          setRisks(d);
+        })
+        .catch((e) => setRisksError(e instanceof Error ? e.message : "Could not check the risky terms."))
+        .finally(() => setRisksBusy(false));
+
+      const fd2 = new FormData();
+      fd2.set("lang", lang);
+      fd2.set("text", docText);
+      const res = await fetch("/api/analyze", { method: "POST", body: fd2 });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Something went wrong.");
-      setResult(data);
+      setResult({ ...data, pages });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
@@ -146,7 +183,9 @@ export default function Analyzer() {
         )}
       </div>
 
-      {result && <ResultView r={result} done={done} setDone={setDone} />}
+      {result && (
+        <ResultView r={result} done={done} setDone={setDone} risks={risks} risksBusy={risksBusy} risksError={risksError} />
+      )}
 
       <footer className="mt-10 border-t border-line pt-4 text-sm text-muted">
         PlainPaper explains your document in plain words. It is not legal, financial or medical advice. For anything
@@ -188,10 +227,16 @@ function ResultView({
   r,
   done,
   setDone,
+  risks,
+  risksBusy,
+  risksError,
 }: {
   r: Result;
   done: Record<number, boolean>;
   setDone: (d: Record<number, boolean>) => void;
+  risks: Risks | null;
+  risksBusy: boolean;
+  risksError: string;
 }) {
   const a = r.action_card;
   const total = r.actions.length;
@@ -213,6 +258,47 @@ function ResultView({
         <h2 className="text-lg font-bold">In short</h2>
         <p className="mt-1">{r.plain_summary}</p>
       </section>
+
+      <section className="rounded-2xl border border-line bg-card p-5" aria-label="Watch out">
+        <h2 className="text-lg font-bold">Watch out</h2>
+        {risksBusy && <p className="mt-2 text-muted">Checking for risky terms…</p>}
+        {risksError && <p className="mt-2 text-red">{risksError}</p>}
+        {risks && risks.watch_outs.length === 0 && (
+          <p className="mt-2 text-green font-semibold">We did not find unusual or risky terms.</p>
+        )}
+        <ul className="mt-2 space-y-3">
+          {risks?.watch_outs.map((w, i) => (
+            <li
+              key={i}
+              className={`rounded-xl border p-3 ${
+                w.level === "high" ? "border-red/30 bg-red-soft" : "border-amber/30 bg-amber-soft"
+              }`}
+            >
+              <p className={`text-xs font-bold uppercase ${w.level === "high" ? "text-red" : "text-amber"}`}>
+                {w.level === "high" ? "⚠ Could cost you money or rights" : "● Check this"}
+              </p>
+              <p className="font-semibold">{w.title}</p>
+              <p>{w.why_it_matters}</p>
+              <Quote c={w} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {risks && risks.gaps.length > 0 && (
+        <section className="rounded-2xl border border-line bg-card p-5">
+          <h2 className="text-lg font-bold">What this document doesn&apos;t say</h2>
+          <ul className="mt-2 space-y-3">
+            {risks.gaps.map((g, i) => (
+              <li key={i}>
+                <p className="font-semibold">{g.item}</p>
+                <p className="text-sm">{g.why_it_matters}</p>
+                {g.question && <p className="mt-1 text-sm text-muted">Ask: &ldquo;{g.question}&rdquo;</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {r.deadlines.length > 0 && (
         <section className="rounded-2xl border border-line bg-card p-5">
