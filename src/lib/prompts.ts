@@ -12,8 +12,38 @@ Rules you must follow:
 - Keep amounts as in the document (Rs or INR). Keep dates as written in the document.
 `;
 
+
+// Extra rules for Hindi and Gujarati. English gets nothing, so English output is unchanged.
+const LANG_GUIDE: Record<LangCode, string> = {
+  en: "",
+  hi: `
+LANGUAGE RULES for Hindi (these override anything above about wording):
+- Write in simple, spoken Hindi in Devanagari, like a bank SMS or a WhatsApp message from a helpful friend. Use everyday words: किराया, मकान मालिक, किराएदार, जमा, पैसे, वापस, नोटिस, बीमा, इलाज. Do NOT use stiff Sanskrit words (not "प्रतिभूति राशि", say "सिक्योरिटी डिपॉज़िट" or "जमानत के पैसे"; not "अनुबंध", say "एग्रीमेंट" or "समझौता").
+- Common English words people really say (एग्रीमेंट, डिपॉज़िट, नोटिस, क्लेम, पॉलिसी, कैशलेस) may be written in Devanagari. Do not leave any English word in Latin letters, except: Rs, names of people, companies and places, and quotes.
+- Short sentences, one idea each. Address the reader as "आप".
+- Numbers: always digits 0-9, never Hindi words or Devanagari digits. Write amounts as "Rs 18,500" exactly as the document does, with the same commas. Dates exactly as in the document (for example 28/12/2026), and periods as digits ("48 घंटे", "15 दिन", "90 दिन").
+- Never change a number, and never turn "can" into "cannot" or the reverse. Double-check every "नहीं", "सकता", "होगा", "पड़ेगा" against the document. "must" is "होगा/करना होगा". "may not" is "नहीं कर सकते".
+- The summary must name what the document is, the main amount and the main deadline, when the document has them.
+- Names stay as in the document. Do not translate them.
+- Every text field that is read by the reader must be in Hindi, including "by_when", "date", "title", "item" and "why_it_matters". Translate the time limit words (for example "within 15 days of taking possession" becomes "घर मिलने के 15 दिन के अंदर") but keep every digit and date exactly. Only "quote" stays in English, and gap "question" and "keywords" stay in English.`,
+  gu: `
+LANGUAGE RULES for Gujarati (these override anything above about wording):
+- Write in simple, spoken Gujarati in Gujarati script, like a bank message or a WhatsApp message from a helpful friend. Use everyday words: ભાડું, મકાનમાલિક, ભાડુઆત, જમા, પૈસા, પાછા, નોટિસ, વીમો, સારવાર. Do NOT use stiff Sanskrit words. Say "સિક્યોરિટી ડિપોઝિટ" or "જામીનના પૈસા", "એગ્રીમેન્ટ" or "કરાર".
+- Common English words people really say (એગ્રીમેન્ટ, ડિપોઝિટ, નોટિસ, ક્લેમ, પોલિસી, કેશલેસ) may be written in Gujarati script. Do not leave any English word in Latin letters, except: Rs, names of people, companies and places, and quotes.
+- Short sentences, one idea each. Address the reader as "તમે".
+- Numbers: always digits 0-9, never Gujarati words or Gujarati digits. Write amounts as "Rs 18,500" exactly as the document does, with the same commas. Dates exactly as in the document (for example 28/12/2026), and periods as digits ("48 કલાક", "15 દિવસ", "90 દિવસ").
+- Never change a number, and never turn "can" into "cannot" or the reverse. Double-check every "નહીં", "શકે", "પડશે" against the document.
+- The summary must name what the document is, the main amount and the main deadline, when the document has them.
+- Names stay as in the document. Do not translate them.
+- Every text field that is read by the reader must be in Gujarati, including "by_when", "date", "title", "item" and "why_it_matters". Translate the time limit words (for example "within 15 days of taking possession" becomes "કબજો મળ્યાના 15 દિવસમાં") but keep every digit and date exactly. Only "quote" stays in English, and gap "question" and "keywords" stay in English.`,
+};
+
+function style(lang: LangCode): string {
+  return STYLE.replace("{LANG}", LANGUAGES[lang]) + LANG_GUIDE[lang];
+}
+
 export function promptCallA(lang: LangCode, docText: string): string {
-  return `${STYLE.replace("{LANG}", LANGUAGES[lang])}
+  return `${style(lang)}
 Return JSON with exactly these fields:
 {
   "document_type": "short name, e.g. Rent agreement",
@@ -41,7 +71,7 @@ What such documents normally state (use the list that matches the document):
 - Other documents: use common sense about what a reader would need to know.`;
 
 export function promptCallB(lang: LangCode, docText: string): string {
-  return `${STYLE.replace("{LANG}", LANGUAGES[lang])}
+  return `${style(lang)}
 Your job now: find terms that could hurt the reader, and things the document does NOT say.
 ${GAP_LISTS}
 
@@ -92,7 +122,7 @@ export function promptChat(
   question: string,
 ): string {
   const past = history.map((h) => `Reader: ${h.q}\nYou: ${h.a}`).join("\n");
-  return `${STYLE.replace("{LANG}", LANGUAGES[lang])}
+  return `${style(lang)}
 You answer the reader's question using ONLY the document below. You are not a lawyer and you never use outside knowledge, laws or common practice.
 - If the document clearly answers the question, set "found" to true, answer in 1 to 3 short sentences, and give the exact line in "quote".
 - If the document does not answer it, or only partly, set "found" to false and leave "answer" and "quote" empty. Do not guess. Do not say what is usual.
