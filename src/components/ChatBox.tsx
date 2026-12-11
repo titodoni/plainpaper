@@ -1,0 +1,118 @@
+"use client";
+
+import { useState } from "react";
+import Icon from "./Icon";
+
+type Msg = { q: string; a?: string; quote?: string; found?: boolean; error?: string };
+
+type Props = { docText: string; lang: string; suggestions: string[] };
+
+export default function ChatBox({ docText, lang, suggestions }: Props) {
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [q, setQ] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function ask(question: string) {
+    const clean = question.trim();
+    if (!clean || busy) return;
+    setQ("");
+    setBusy(true);
+    const history = msgs.filter((m) => m.a).map((m) => ({ q: m.q, a: m.a }));
+    setMsgs((m) => [...m, { q: clean }]);
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: docText, lang, question: clean, history }),
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error ?? "Something went wrong.");
+      setMsgs((m) => m.map((x, i) => (i === m.length - 1 ? { ...x, a: d.answer, quote: d.quote, found: d.found } : x)));
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "Something went wrong.";
+      setMsgs((m) => m.map((x, i) => (i === m.length - 1 ? { ...x, error: msg } : x)));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="no-print rounded-2xl border border-line bg-card p-5 sm:p-6" aria-labelledby="ask-h">
+      <h2 id="ask-h" className="flex items-center gap-2 text-xl font-bold">
+        <Icon name="chat" /> Ask this document
+      </h2>
+      <p className="text-sm text-muted">Answers come only from your document, with the line they come from.</p>
+
+      {msgs.length === 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {suggestions.map((s) => (
+            <button
+              type="button"
+              key={s}
+              onClick={() => ask(s)}
+              disabled={busy}
+              className="min-h-12 rounded-full border border-brand bg-brand-soft px-4 py-2 text-left text-sm font-semibold text-brand-dark hover:bg-card disabled:opacity-60"
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="mt-3 space-y-4" aria-live="polite">
+        {msgs.map((m, i) => (
+          <div key={i}>
+            <p className="ml-auto w-fit max-w-[90%] rounded-2xl bg-brand px-4 py-2 text-white">{m.q}</p>
+            {!m.a && !m.error && <p className="mt-2 text-muted">Looking in your document…</p>}
+            {m.error && (
+              <p role="alert" className="mt-2 rounded-xl bg-red-soft p-3 text-red">
+                {m.error} Please try again.
+              </p>
+            )}
+            {m.a && (
+              <div className={`mt-2 rounded-2xl border p-3 ${m.found ? "border-line bg-paper" : "border-amber/30 bg-amber-soft"}`}>
+                <p className="font-semibold">{m.a}</p>
+                {m.found && m.quote && (
+                  <>
+                    <blockquote className="mt-2 rounded bg-mark/70 p-2 text-sm">{m.quote}</blockquote>
+                    <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-green">
+                      <Icon name="check" size={14} /> From your document
+                    </p>
+                  </>
+                )}
+                {!m.found && (
+                  <p className="mt-1 text-sm text-muted">The document doesn&apos;t say. You could ask the sender, or a professional you trust.</p>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <form
+        className="mt-4 flex gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          ask(q);
+        }}
+      >
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          maxLength={500}
+          placeholder="Type your question"
+          aria-label="Your question"
+          disabled={busy}
+          className="min-h-12 min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 disabled:opacity-60"
+        />
+        <button
+          type="submit"
+          disabled={busy || q.trim().length < 2}
+          className="min-h-12 rounded-xl bg-brand px-5 font-bold text-white hover:bg-brand-dark disabled:opacity-50"
+        >
+          Ask
+        </button>
+      </form>
+    </section>
+  );
+}
