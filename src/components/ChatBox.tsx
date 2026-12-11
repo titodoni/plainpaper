@@ -37,8 +37,8 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
   }
 
   return (
-    <section className="no-print rounded-2xl border border-line bg-card p-5 sm:p-6" aria-labelledby="ask-h">
-      <h2 id="ask-h" className="flex items-center gap-2 text-xl font-bold">
+    <section id="ask" className="no-print card anchor-offset" aria-labelledby="ask-h">
+      <h2 id="ask-h" className="sec-h flex items-center gap-2">
         <Icon name="chat" /> Ask this document
       </h2>
       <p className="text-sm text-muted">Answers come only from your document, with the line they come from.</p>

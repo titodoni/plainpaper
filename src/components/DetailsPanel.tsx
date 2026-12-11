@@ -27,12 +27,12 @@ export default function DetailsPanel({ docText, lang }: { docText: string; lang:
 
   return (
     <details
-      className="rounded-2xl border border-line bg-card p-5 sm:p-6"
+      className="card"
       onToggle={(e) => {
         if (e.currentTarget.open && (state.status === "idle" || state.status === "error")) load();
       }}
     >
-      <summary className="min-h-12 cursor-pointer text-xl font-bold">Show all details</summary>
+      <summary className="min-h-12 cursor-pointer sec-h">Show all details</summary>
       <div className="mt-3" aria-live="polite">
         {state.status === "loading" && <p className="text-muted">Getting all the details from your document…</p>}
         {state.status === "error" && (

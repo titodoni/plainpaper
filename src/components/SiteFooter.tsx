@@ -5,7 +5,7 @@ const YEAR = 2026;
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="site-footer__inner">
+      <div className="wrap site-footer__inner">
         <Logo size={26} />
         <p className="site-footer__meta">
           <span>

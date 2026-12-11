@@ -26,23 +26,32 @@ function relative(dateText: string): string | null {
   return "this date has passed";
 }
 
-function Card({ c }: { c: KeyCard }) {
+function Card({ c, wide }: { c: KeyCard; wide: boolean }) {
   const k = KINDS[c.kind] ?? KINDS.action;
   const when = c.kind === "deadline" ? relative(c.value) : null;
   return (
-    <div className={`flex flex-col rounded-2xl border p-5 sm:p-6 ${k.tone}`}>
-      <p className={`flex items-center gap-2 text-sm font-extrabold uppercase tracking-widest ${k.label}`}>
-        <Icon name={k.icon} size={18} /> {c.label}
-      </p>
-      <p className="num mt-2 text-2xl font-bold leading-snug sm:text-[28px]">{c.value}</p>
-      {when && <p className="mt-1 text-base font-semibold text-amber">{when}</p>}
-      {c.note && <p className="mt-1 text-base text-muted">{c.note}</p>}
-      {c.kind === "deadline" && parseDate(c.value) && (
-        <div className="mt-2">
-          <AddToCalendar title={c.label} dateText={c.value} />
+    <div className={`flex flex-col rounded-2xl border p-5 md:p-6 ${wide ? "md:flex-row md:items-center md:gap-10" : ""} ${k.tone}`}>
+      <div className={wide ? "md:w-2/5 md:shrink-0" : ""}>
+        <p className={`flex items-start gap-2 text-[0.95rem] font-bold leading-snug ${k.label}`}>
+          <span className="mt-0.5 shrink-0">
+            <Icon name={k.icon} size={18} />
+          </span>
+          {c.label}
+        </p>
+        <p className="num key-value mt-2 text-balance">{c.value}</p>
+        {when && <p className="mt-1 font-semibold text-amber">{when}</p>}
+      </div>
+      <div className="flex flex-1 flex-col">
+        {c.note && <p className="mt-1 text-[0.95rem] leading-snug text-muted">{c.note}</p>}
+        {c.kind === "deadline" && parseDate(c.value) && (
+          <div className="mt-2">
+            <AddToCalendar title={c.label} dateText={c.value} />
+          </div>
+        )}
+        <div className="mt-auto pt-1">
+          <QuoteLine c={c} />
         </div>
-      )}
-      <QuoteLine c={c} />
+      </div>
     </div>
   );
 }
@@ -51,11 +60,12 @@ function Card({ c }: { c: KeyCard }) {
 export default function KeyCards({ r }: { r: Result }) {
   const cards = (r.key_cards ?? []).filter((c) => c.value && c.label);
   if (cards.length === 0) return null;
-  const cols = cards.length === 1 ? "" : cards.length === 2 || cards.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3";
+  const cols =
+    cards.length === 1 ? "" : cards.length === 3 ? "md:grid-cols-3" : cards.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-2";
   return (
-    <section aria-label="The key points" className={`grid gap-3 ${cols} ${cards.length === 4 ? "xl:grid-cols-4" : ""}`}>
+    <section aria-label="The key points" className={`grid gap-3 md:gap-4 ${cols}`}>
       {cards.map((c, i) => (
-        <Card key={i} c={c} />
+        <Card key={i} c={c} wide={cards.length === 1} />
       ))}
     </section>
   );

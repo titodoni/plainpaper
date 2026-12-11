@@ -36,9 +36,9 @@ export default function SummaryCard({ summary, lang }: { summary: string; lang: 
   }
 
   return (
-    <section className="rounded-2xl border border-line bg-card p-5 sm:p-6" aria-labelledby="short-h">
+    <section className="card" aria-labelledby="short-h">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="short-h" className="text-xl font-bold">
+        <h2 id="short-h" className="sec-h">
           In short
         </h2>
         <button
@@ -50,8 +50,8 @@ export default function SummaryCard({ summary, lang }: { summary: string; lang: 
           <Icon name={speaking ? "stop" : "speaker"} /> {speaking ? "Stop" : "Read aloud"}
         </button>
       </div>
-      <p className="mt-2 max-w-[680px] whitespace-pre-line">{summary}</p>
-      <p role="status" className="mt-2 text-sm text-muted">
+      <p className="mt-3 max-w-[68ch] whitespace-pre-line">{summary}</p>
+      <p role="status" className="text-sm text-muted empty:hidden mt-2">
         {note}
       </p>
     </section>
