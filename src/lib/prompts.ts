@@ -18,6 +18,7 @@ const LANG_GUIDE: Record<LangCode, string> = {
   en: "",
   hi: `
 LANGUAGE RULES for Hindi (these override anything above about wording):
+- FINAL CHECK before you answer: look at every value of "by_when", "date", "consequence", "title", "item", "step", "what", "how_much" and "why_it_matters". If any of them contains an English sentence or phrase, translate it into Hindi now. Only "quote", "question" and "keywords" may be English. Digits, Rs and names stay as they are.
 - Write in simple, spoken Hindi in Devanagari, like a bank SMS or a WhatsApp message from a helpful friend. Use everyday words: किराया, मकान मालिक, किराएदार, जमा, पैसे, वापस, नोटिस, बीमा, इलाज. Do NOT use stiff Sanskrit words (not "प्रतिभूति राशि", say "सिक्योरिटी डिपॉज़िट" or "जमानत के पैसे"; not "अनुबंध", say "एग्रीमेंट" or "समझौता").
 - Common English words people really say (एग्रीमेंट, डिपॉज़िट, नोटिस, क्लेम, पॉलिसी, कैशलेस) may be written in Devanagari. Do not leave any English word in Latin letters, except: Rs, names of people, companies and places, and quotes.
 - Short sentences, one idea each. Address the reader as "आप".
@@ -33,6 +34,7 @@ LANGUAGE RULES for Hindi (these override anything above about wording):
 - Every text field that is read by the reader must be in Hindi, including "by_when", "date", "title", "item" and "why_it_matters". Translate the time limit words (for example "within 15 days of taking possession" becomes "घर मिलने के 15 दिन के अंदर") but keep every digit and date exactly. This includes "by_when" even though the field list says "in the document's own words": write it in Hindi, never copy the English phrase. Only "quote" stays in English, and gap "question" and "keywords" stay in English.`,
   gu: `
 LANGUAGE RULES for Gujarati (these override anything above about wording):
+- FINAL CHECK before you answer: look at every value of "by_when", "date", "consequence", "title", "item", "step", "what", "how_much" and "why_it_matters". If any of them contains an English sentence or phrase, translate it into Gujarati now. Only "quote", "question" and "keywords" may be English. Digits, Rs and names stay as they are.
 - Write in simple, spoken Gujarati in Gujarati script, like a bank message or a WhatsApp message from a helpful friend. Use everyday words: ભાડું, મકાનમાલિક, ભાડુઆત, જમા, પૈસા, પાછા, નોટિસ, વીમો, સારવાર. Do NOT use stiff Sanskrit words. Say "સિક્યોરિટી ડિપોઝિટ" or "જામીનના પૈસા", "એગ્રીમેન્ટ" or "કરાર".
 - Common English words people really say (એગ્રીમેન્ટ, ડિપોઝિટ, નોટિસ, ક્લેમ, પોલિસી, કેશલેસ) may be written in Gujarati script. Do not leave any English word in Latin letters, except: Rs, names of people, companies and places, and quotes.
 - Short sentences, one idea each. Address the reader as "તમે".
