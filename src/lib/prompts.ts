@@ -78,3 +78,30 @@ Mark unreadable words as [unclear]. Start each photo with a line like [Page 1].
 Return JSON: {"is_document": true or false, "text": "the full text"}.
 If the photos are not an official or business document (for example a face, a landscape, or a blank page), return {"is_document": false, "text": ""}.`;
 }
+
+export const NOT_SAID: Record<LangCode, string> = {
+  en: "The document doesn't say.",
+  hi: "दस्तावेज़ में यह नहीं बताया गया है।",
+  gu: "દસ્તાવેજમાં આ જણાવ્યું નથી.",
+};
+
+export function promptChat(
+  lang: LangCode,
+  docText: string,
+  history: { q: string; a: string }[],
+  question: string,
+): string {
+  const past = history.map((h) => `Reader: ${h.q}\nYou: ${h.a}`).join("\n");
+  return `${STYLE.replace("{LANG}", LANGUAGES[lang])}
+You answer the reader's question using ONLY the document below. You are not a lawyer and you never use outside knowledge, laws or common practice.
+- If the document clearly answers the question, set "found" to true, answer in 1 to 3 short sentences, and give the exact line in "quote".
+- If the document does not answer it, or only partly, set "found" to false and leave "answer" and "quote" empty. Do not guess. Do not say what is usual.
+- Never invent amounts or dates.
+Return JSON: {"found": true or false, "answer": "...", "quote": "exact line from the document"}
+
+${past ? `Earlier in this chat:\n${past}\n` : ""}
+QUESTION: ${question}
+
+DOCUMENT:
+${docText}`;
+}
