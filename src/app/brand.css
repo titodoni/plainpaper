@@ -57,12 +57,12 @@
 }
 
 /* Devanagari and Gujarati sit lower on the line and look smaller at equal size. */
-:lang(hi) .display, :lang(gu) .display, .display:lang(hi), .display:lang(gu) { font-size: 2.0625rem; line-height: 1.35; letter-spacing: 0; }
-:lang(hi) .h2, :lang(gu) .h2, .h2:lang(hi), .h2:lang(gu) { font-size: 1.5rem; line-height: 1.45; }
+:lang(hi) .display, :lang(gu) .display, .display:lang(hi), .display:lang(gu) { font-size: 1.9375rem; line-height: 1.4; letter-spacing: 0; font-weight: 500; }
+:lang(hi) .h2, :lang(gu) .h2, .h2:lang(hi), .h2:lang(gu) { font-size: 1.4375rem; line-height: 1.5; font-weight: 500; }
 :lang(hi) .body, :lang(gu) .body, .body:lang(hi), .body:lang(gu) { font-size: 1.125rem; line-height: 1.75; }
 :lang(hi) .small, :lang(gu) .small { font-size: 0.9375rem; line-height: 1.6; }
 @media (min-width: 768px) {
-  :lang(hi) .display, :lang(gu) .display, .display:lang(hi), .display:lang(gu) { font-size: 2.75rem; }
+  :lang(hi) .display, :lang(gu) .display, .display:lang(hi), .display:lang(gu) { font-size: 2.5rem; }
 }
 
 /* Signature: the highlighter line. Wrap the exact words or number in .hl */
