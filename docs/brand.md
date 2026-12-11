@@ -58,7 +58,7 @@ One yellow band, used only for the exact words that matter: the quote under "See
 
 ## For the README
 > **PlainPaper** explains any official document in plain words: what to do, by when, how much, and where it comes from.
-> Built for people in India reading rent agreements, policies and letters, in English, हिन्दी and ગુજરાતી.
+> Built for anyone reading rent agreements, policies and letters they cannot fully read, in English, हिन्दी and ગુજરાતી.
 > Every quote is checked against the original text before you see it.
 > Calm teal and warm paper, a serif headline, and one yellow highlighter line for the exact words that matter.
 > Built for the Edvinci AI Hackathon 2026.

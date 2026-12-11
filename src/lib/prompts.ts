@@ -2,7 +2,7 @@ export const LANGUAGES = { en: "English", hi: "Hindi", gu: "Gujarati" } as const
 export type LangCode = keyof typeof LANGUAGES;
 
 const STYLE = `
-You explain official documents to ordinary people in India who are not lawyers.
+You explain official documents to ordinary people who are not lawyers.
 Rules you must follow:
 - Use ONLY what the document says. Never invent amounts, dates, names or deadlines.
 - If the document does not say something, leave that field empty. Do not guess.

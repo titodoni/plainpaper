@@ -10,7 +10,7 @@ Built solo for the **Edvinci AI Hackathon 2026**, problem **PS-03: Explain any o
 
 ## Who it is for
 
-An ordinary person in India who receives a rental agreement, a school fee circular, an insurance policy or a notice in formal English, and is more comfortable in Hindi or Gujarati. Parents, tenants, first-time employees and older people who cannot easily ask a lawyer. They need three answers fast: what must I do, by when, and how much.
+Anyone who receives a rental agreement, a school fee circular, an insurance policy or a notice in formal language they cannot fully read, or in a language that is not their first. Parents, tenants, first-time employees, migrants, international students and older people who cannot easily ask a lawyer. They need three answers fast: what must I do, by when, and how much.
 
 ## What it does
 

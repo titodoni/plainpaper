@@ -4,7 +4,7 @@ Record on the live site, https://plainpaper.asmorodonitito.my.id, with a screen 
 
 | Time | Screen | Say |
 | --- | --- | --- |
-| 0:00 | A printed rental agreement, dense clauses, close-up. | "Every day, people in India sign papers they cannot fully read. This is a rent agreement. I just need three answers: what do I do, by when, how much. And I want them in my own language." |
+| 0:00 | A printed rental agreement, dense clauses, close-up. | "Every day, people sign papers they cannot fully read. This is a rent agreement. I just need three answers: what do I do, by when, how much. And I want them in my own language." |
 | 0:20 | PlainPaper home. Pick **हिन्दी**. Press **Try a rent agreement**. | "This is PlainPaper. I pick Hindi and open a sample agreement. It is a real 2-page PDF I wrote for this demo." |
 | 0:35 | Progress steps, then the result. Key cards. | "In a few seconds: pay Rs 55,500 deposit by 28/12/2026, monthly rent, and a risk card: the deposit is lost if I leave in the first 6 months. The cards are chosen for this document, so a court order or an insurance policy gets different cards." |
 | 1:00 | Open **See the exact line** on one card. Point at the green tick. | "Every fact shows the exact line it came from. The server checks that line really is in the document. If it is not, the app says so." |
@@ -12,7 +12,7 @@ Record on the live site, https://plainpaper.asmorodonitito.my.id, with a screen 
 | 1:50 | Tick two checklist items. Press **Add to calendar** on the deposit date. | "A checklist I can tick off, and the deadline goes to my calendar." |
 | 2:00 | **Ask this document.** Type "How much is the deposit?" then "What is the late fee?" | "I can ask questions. The deposit answer quotes the clause. The late fee: the document doesn't say, so the app says exactly that. It never guesses." |
 | 2:25 | Phone (or phone width). Press **Take a photo**, photograph a printed page. Result appears. | "It also works from a photo of a printed page." |
-| 2:40 | Press **Copy summary**, show the footer. Show the repo URL. | "I can share a plain summary with my family on WhatsApp. PlainPaper: official documents in plain words. Built for India, free to use. Live link and code are in the submission." |
+| 2:40 | Press **Copy summary**, show the footer. Show the repo URL. | "I can share a plain summary with my family on WhatsApp. PlainPaper: official documents in plain words. Free to use. Live link and code are in the submission." |
 
 ## Before recording
 
