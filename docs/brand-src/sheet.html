@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf-8>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Noto+Serif+Devanagari:wght@600;700&family=Noto+Serif+Gujarati:wght@600;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel=stylesheet>
+<link rel=stylesheet href="../../src/app/brand.css">
+<style>
+:root{--font-latin:'Noto Sans';--font-deva:'Noto Sans Devanagari';--font-guj:'Noto Sans Gujarati';--font-serif-latin:'Noto Serif';--font-serif-deva:'Noto Serif Devanagari';--font-serif-guj:'Noto Serif Gujarati'}
+*{box-sizing:border-box}body{margin:0;width:1400px;background:var(--paper);color:var(--ink);font-family:var(--font-text);padding:56px 64px 64px}
+h6{margin:0 0 16px;font:600 14px var(--font-text);color:var(--muted)}
+section{margin-bottom:48px}.row{display:flex;gap:24px;align-items:stretch}
+.tile{border-radius:16px;padding:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.sw{flex:1;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:#fff}.sw div{height:72px}.sw p{margin:0;padding:10px 12px;font-size:13px;line-height:1.4}.sw b{display:block;font-size:14px}
+.cols{display:flex;gap:32px}.cols>div{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.cols>div.w{max-width:390px}
+.top{display:flex;align-items:center;gap:20px;margin-bottom:40px}
+</style>
+<div class=top><img src="../../public/brand/logo-wordmark.svg" height=64><span class=small style="margin-left:auto">Brand sheet · v1</span></div>
+<section><h6>Logo: mark, lockups, mono, and small sizes</h6><div class=row>
+<div class=tile style="background:#fff;flex:1"><img src="../../public/brand/logo-mark.svg" width=150></div>
+<div class=tile style="background:#fff;flex:2;flex-direction:column;gap:28px"><img src="../../public/brand/logo-wordmark.svg" height=64>
+<div style="display:flex;gap:28px;align-items:flex-end"><img src="../../src/app/icon.svg" width=16><img src="../../src/app/icon.svg" width=32><img src="../../src/app/icon.svg" width=64><span class=small>16, 32, 64 px</span></div></div>
+<div class=tile style="background:#0f3f3b;flex:2"><img src="../../public/brand/logo-wordmark-light.svg" height=64></div>
+<div class=tile style="background:#fff;flex:1"><img src="../../public/brand/logo-mono.svg" width=110></div></div></section>
+<section><h6>Palette</h6><div class=row>
+<div class=sw><div style="background:#faf8f4"></div><p><b>Paper</b>#FAF8F4</p></div>
+<div class=sw><div style="background:#fff"></div><p><b>Card</b>#FFFFFF</p></div>
+<div class=sw><div style="background:#1b1f23"></div><p><b>Ink</b>#1B1F23 · 15.6:1</p></div>
+<div class=sw><div style="background:#5b6470"></div><p><b>Muted</b>#5B6470 · 5.7:1</p></div>
+<div class=sw><div style="background:#0f766e"></div><p><b>Brand</b>#0F766E · 5.2:1</p></div>
+<div class=sw><div style="background:#115e59"></div><p><b>Brand dark</b>#115E59</p></div>
+<div class=sw><div style="background:#e6f4f1"></div><p><b>Brand soft</b>#E6F4F1</p></div>
+<div class=sw><div style="background:#b42318"></div><p><b>Red</b>#B42318 · risk</p></div>
+<div class=sw><div style="background:#b54708"></div><p><b>Amber</b>#B54708 · check</p></div>
+<div class=sw><div style="background:#067647"></div><p><b>Green</b>#067647 · normal</p></div>
+<div class=sw><div style="background:#fff1a8"></div><p><b>Mark</b>#FFF1A8 · the line</p></div></div></section>
+<section><h6>Type: Noto Serif for headlines and numbers, Noto Sans for text</h6><div class=cols>
+<div><p class=eyebrow>Your document</p><h2 class="display" style="margin:4px 0 12px">Any official document, <span class=hl>in plain words.</span></h2><p class=body>You must pay <span class=hl>Rs 18,500</span> by 5 January. The document doesn’t say when you get your deposit back.</p><p class=small>Checked against your document</p><p class=num style="margin:12px 0 0">₹18,500 · 5 Jan</p></div>
+<div lang=hi><p class=eyebrow>आपका दस्तावेज़</p><h2 class="display" style="margin:4px 0 12px">कोई भी सरकारी कागज़, <span class=hl>सरल शब्दों में।</span></h2><p class=body>आपको 5 जनवरी तक <span class=hl>₹18,500</span> देने होंगे। दस्तावेज़ में नहीं लिखा है कि जमानत कब वापस मिलेगी।</p><p class=small>आपके दस्तावेज़ से मिलाया गया</p></div>
+<div lang=gu><p class=eyebrow>તમારો દસ્તાવેજ</p><h2 class="display" style="margin:4px 0 12px">કોઈપણ સરકારી કાગળ, <span class=hl>સરળ શબ્દોમાં.</span></h2><p class=body>તમારે 5 જાન્યુઆરી સુધીમાં <span class=hl>₹18,500</span> ચૂકવવા પડશે. દસ્તાવેજમાં જામીન રકમ ક્યારે મળશે તે લખેલું નથી.</p><p class=small>તમારા દસ્તાવેજ સાથે ચકાસેલ</p></div></div></section>
+<section><h6>Footer at 1280 and at 360 px, and the share image</h6><div class=row style="align-items:flex-start">
+<div style="flex:1">
+<div style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)"><footer class=site-footer style="margin-top:0;width:100%"><div class=site-footer__inner style="flex-direction:row;justify-content:space-between"><span class=site-footer__brand><img src="../../public/brand/logo-wordmark.svg" height=26></span><p class=site-footer__meta style="text-align:right"><span>© 2026 Tito · <a href=#>asmorodonitito.my.id</a></span><span>Built for the Edvinci AI Hackathon 2026</span><span><a href=#>Source code on GitHub</a></span></p></div></footer></div>
+<div style="margin-top:24px;width:360px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)"><footer class=site-footer style="margin-top:0"><div class=site-footer__inner style="flex-direction:column"><span class=site-footer__brand><img src="../../public/brand/logo-wordmark.svg" height=26></span><p class=site-footer__meta style="text-align:left"><span>© 2026 Tito · <a href=#>asmorodonitito.my.id</a></span><span>Built for the Edvinci AI Hackathon 2026</span><span><a href=#>Source code on GitHub</a></span></p></div></footer></div></div>
+<img src="../../src/app/opengraph-image.png" width=560 style="border-radius:12px;border:1px solid var(--line)"></div></section>

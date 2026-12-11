@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PlainPaper">
+<title>PlainPaper</title>
+<path d="M16 4H41L53 16V55A5 5 0 0 1 48 60H16A5 5 0 0 1 11 55V9A5 5 0 0 1 16 4Z" fill="#0F766E"/><path d="M41 4V13A3 3 0 0 0 44 16H53Z" fill="#9AD4CC"/>
+<rect x="18" y="22" width="20" height="4.5" rx="2.25" fill="#FFFFFF"/>
+<rect x="6" y="31" width="52" height="13" rx="2.5" fill="#FFE27A"/>
+<rect x="18" y="35.25" width="26" height="4.5" rx="2.25" fill="#0F766E"/>
+<rect x="18" y="49" width="16" height="4.5" rx="2.25" fill="#FFFFFF"/>
+</svg>
