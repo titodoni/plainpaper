@@ -48,7 +48,7 @@ PDF / photo / pasted text
 - **Plan for when the AI is wrong.** `src/lib/verify.ts` checks each quote against the extracted text (ignoring case, spacing, hyphenation, `...` joins). A failed check shows "Please check this line yourself". A chat answer whose quote cannot be found becomes "The document doesn't say." Numbers in a value must appear in their quote.
 - **"Not stated" is not left to the model.** `src/lib/gaps.ts` searches the text for what a rental agreement, school circular or insurance policy normally contains. Missing items are told to the model and always shown.
 - **Languages.** English, Hindi and Gujarati. Quotes stay in English so you can match them to the paper. Prompts for Hindi and Gujarati use everyday spoken words. `scripts/lang-check.mjs` checks that every number in the English result survives translation.
-- **Failure handling.** Retries with backoff, a fallback model (and an optional second key) when the free tier is busy, a friendly error, and the sample buttons stay visible.
+- **Failure handling.** When the free tier is busy the app retries, then switches to a second Gemini model (and an optional second key), then to Groq as a last resort. Groq's free tier allows about 8,000 tokens a minute per model, so the backup serves short documents and spreads the load over three Groq models; photos always use Gemini. Errors are friendly and the sample buttons stay visible.
 - **Model.** Google Gemini (`gemini-3.5-flash-lite`, fallback `gemini-3.1-flash-lite`) through the Gemini API free tier.
 
 ## Privacy
@@ -77,6 +77,8 @@ Environment variables (names only):
 | --- | --- | --- |
 | `GEMINI_API_KEY` | yes | Gemini API key |
 | `GEMINI_API_KEY_2` | no | second key, used when the first is rate limited |
+| `GROQ_API_KEY` | no | Groq key, last-resort backup when Gemini is busy (text only) |
+| `GROQ_MODELS` | no | comma-separated Groq models, default `openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b` |
 | `GEMINI_MODEL` | no | main model, default `gemini-3.5-flash-lite` |
 | `GEMINI_FALLBACK_MODEL` | no | fallback model, default `gemini-3.1-flash-lite` |
 
