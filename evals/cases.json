@@ -1,0 +1,41 @@
+{
+  "_note": "Matching: '|' means any of, '+' means all of. Numbers ignore commas and match as whole numbers. Everything is based only on the sample documents.",
+  "cases": [
+    {
+      "name": "rent-agreement",
+      "pdf": "public/samples/rent-agreement.pdf",
+      "facts": ["18500", "55500", "28/12/2026|28 december 2026", "01/01/2027|1 january 2027", "1500", "90 days|90 day"],
+      "watchOuts": ["automatic|auto-renew|renew", "forfeit|lose|lost", "sole discretion|any amount|deduct", "7 days|seven days", "any time|without notice|enter"],
+      "gaps": ["deposit+refund|deposit+return|deposit+when", "late|delay|interest"],
+      "questions": [
+        { "q": "How much is the monthly licence fee?", "answerable": true, "keyword": "18500" },
+        { "q": "By what date must the security deposit be paid?", "answerable": true, "keyword": "28/12/2026|28 december 2026" },
+        { "q": "What is the landlord's phone number?", "answerable": false }
+      ]
+    },
+    {
+      "name": "school-fee-circular",
+      "pdf": "public/samples/school-fee-circular.pdf",
+      "facts": ["24500", "18000", "10/04/2027|10 april 2027", "10/09/2027|10 september 2027", "10/01/2028|10 january 2028", "50", "6000", "500", "sunrisevalley.fees@examplebank"],
+      "watchOuts": ["struck off|strike|name removed", "hall ticket", "development", "revise|revision|change", "bus|transport", "concession"],
+      "gaps": ["withdraw+after|withdraw+refund|refund", "grievance|complain|contact|dispute"],
+      "questions": [
+        { "q": "How much is the late fine per day?", "answerable": true, "keyword": "50" },
+        { "q": "When is the Term 2 fee due?", "answerable": true, "keyword": "10/09/2027|10 september 2027" },
+        { "q": "Whom do I contact to complain if the school charges me a wrong fee?", "answerable": false }
+      ]
+    },
+    {
+      "name": "health-insurance-excerpt",
+      "pdf": "public/samples/health-insurance-excerpt.pdf",
+      "facts": ["500000", "36 months|36 month|3 years", "5000", "20", "24 hours", "3 days", "21400", "30 days", "15/03/2027|15 march 2027"],
+      "watchOuts": ["co-pay|copay|20", "room rent|proportion", "exclu|hernia|cataract|joint", "premium", "waiting|pre-existing", "wrong|hidden|reject"],
+      "gaps": ["grace+after|late+premium|lapse|premium+not paid", "ombudsman|complain|grievance"],
+      "questions": [
+        { "q": "How long is the waiting period for pre-existing diseases?", "answerable": true, "keyword": "36" },
+        { "q": "Within how many hours must the Company be told about an emergency admission?", "answerable": true, "keyword": "24" },
+        { "q": "Which insurance ombudsman office can I approach if my claim is rejected?", "answerable": false }
+      ]
+    }
+  ]
+}
