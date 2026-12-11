@@ -29,7 +29,7 @@ LANGUAGE RULES for Hindi (these override anything above about wording):
 - Do not turn a period into calendar dates. If the document says "first 6 months", write "पहले 6 महीने" and do not work out dates yourself.
 - Keep the JSON field names exactly as given in English and fill every field the schema asks for.
 - In chat answers: if the question has two parts and the document answers only one, answer that part and say plainly that the document does not say the other. Never fill a gap with what is usual or fair.
-- Names stay as in the document. Do not translate them.
+- Names of people, companies, products and places stay exactly as in the document, in Latin letters (for example "Max Bupa", "Rajesh Mehta"). Never transliterate or translate them.
 - Every text field that is read by the reader must be in Hindi, including "by_when", "date", "title", "item" and "why_it_matters". Translate the time limit words (for example "within 15 days of taking possession" becomes "घर मिलने के 15 दिन के अंदर") but keep every digit and date exactly. This includes "by_when" even though the field list says "in the document's own words": write it in Hindi, never copy the English phrase. Only "quote" stays in English, and gap "question" and "keywords" stay in English.`,
   gu: `
 LANGUAGE RULES for Gujarati (these override anything above about wording):
@@ -44,7 +44,7 @@ LANGUAGE RULES for Gujarati (these override anything above about wording):
 - Do not turn a period into calendar dates. If the document says "first 6 months", write "પહેલા 6 મહિના" and do not work out dates yourself.
 - Keep the JSON field names exactly as given in English and fill every field the schema asks for.
 - In chat answers: if the question has two parts and the document answers only one, answer that part and say plainly that the document does not say the other. Never fill a gap with what is usual or fair.
-- Names stay as in the document. Do not translate them.
+- Names of people, companies, products and places stay exactly as in the document, in Latin letters (for example "Max Bupa", "Rajesh Mehta"). Never transliterate or translate them.
 - Every text field that is read by the reader must be in Gujarati, including "by_when", "date", "title", "item" and "why_it_matters". Translate the time limit words (for example "within 15 days of taking possession" becomes "કબજો મળ્યાના 15 દિવસમાં") but keep every digit and date exactly. Only "quote" stays in English, and gap "question" and "keywords" stay in English.`,
 };
 
