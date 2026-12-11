@@ -29,12 +29,12 @@ const toAscii = (s) =>
 const numbersIn = (s) => toAscii(s).replace(/(\d),(?=\d)/g, "$1").match(/\d+(?:\.\d+)?/g) ?? [];
 
 // Retries when the model service is busy (HTTP 502), which happens when many calls run at once.
-async function post(path, body, tries = 4) {
+async function post(path, body, tries = 8) {
   const res = await fetch(base + path, { method: "POST", ...body });
   const json = await res.json().catch(() => ({}));
   if (res.ok) return json;
   if (res.status === 502 && tries > 1) {
-    await new Promise((r) => setTimeout(r, 4000));
+    await new Promise((r) => setTimeout(r, 8000));
     return post(path, body, tries - 1);
   }
   throw new Error(`${path}: ${json.error ?? res.status}`);
