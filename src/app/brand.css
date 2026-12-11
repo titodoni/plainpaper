@@ -111,6 +111,6 @@
 .site-footer a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 768px) {
   .site-footer__inner { flex-direction: row; justify-content: space-between; align-items: flex-start; }
-  .site-footer__meta { text-align: right; }
+  .site-footer__meta { text-align: right; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 1.25rem; max-width: 48rem; }
 }
 @media print { .site-footer { display: none; } }

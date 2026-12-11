@@ -174,7 +174,7 @@ export default function Analyzer() {
         {showHome && (
           <header>
             <Logo size={36} />
-            <h1 className="display mt-3 max-w-[16ch] text-balance sm:max-w-[18ch]">
+            <h1 className="display mt-3 max-w-[20ch] text-balance">
               Understand any official paper. In your language.
             </h1>
             <p className="mt-4 max-w-[34ch] text-lg text-muted sm:text-xl">

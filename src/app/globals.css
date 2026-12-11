@@ -101,7 +101,7 @@ summary:focus-visible { border-radius: 6px; }
 @media (min-width: 1280px) { .result-grid { grid-template-columns: minmax(0, 1fr) 24rem; } }
 .result-main, .result-rail { display: grid; gap: 1.25rem; min-width: 0; align-content: start; }
 /* Compact tiles that fill the row: 1 column when narrow, 2 when the area is wide enough. */
-.tile-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); }
+.tile-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
 
 .anchor-offset { scroll-margin-top: 6rem; }
 

@@ -39,9 +39,10 @@ export default function ResultHeader({ documentType, pages, fromPhoto, getText, 
         <button
           type="button"
           onClick={onStartOver}
-          className="no-print inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-red/40 bg-card px-3 font-semibold text-red hover:bg-red-soft"
+          aria-label="Start over"
+          className="no-print inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-xl border border-red/40 bg-card px-3 font-semibold text-red hover:bg-red-soft"
         >
-          <Icon name="reset" /> Start over
+          <Icon name="reset" /> <span className="hidden sm:inline">Start over</span>
         </button>
       </div>
       <p role="status" className="text-sm font-semibold text-green empty:hidden">
