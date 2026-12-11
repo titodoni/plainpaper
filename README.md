@@ -90,7 +90,7 @@ node evals/run.mjs            # scores the three samples against hand-written ex
 node scripts/lang-check.mjs hi   # Hindi (or gu) side-by-side check of numbers and wording
 ```
 
-First full eval run: **83%** (86 of 103 checks), with quote checks at 44 of 47 and 3 of 3 unanswerable questions refused. Wording of the model output varies between runs. Known weak spots are in [`docs/evals.md`](docs/evals.md) and [`docs/language-notes.md`](docs/language-notes.md) if present.
+First full eval run: **83%** (86 of 103 checks), with quote checks at 44 of 47 and 3 of 3 unanswerable questions refused. Wording of the model output varies between runs. Known weak spots are listed in [`docs/evals.md`](docs/evals.md). The eval ran before the dynamic key cards and the text-search gaps; a re-run is planned before the deadline.
 
 ## Project layout
 
