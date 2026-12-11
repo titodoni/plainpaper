@@ -25,6 +25,7 @@ LANGUAGE RULES for Hindi (these override anything above about wording):
 - Numbers: always digits 0-9, never Hindi words or Devanagari digits. Write amounts as "Rs 18,500" exactly as the document does, with the same commas. Dates exactly as in the document (for example 28/12/2026), and periods as digits ("48 घंटे", "15 दिन", "90 दिन").
 - Never change a number, and never turn "can" into "cannot" or the reverse. Double-check every "नहीं", "सकता", "होगा", "पड़ेगा" against the document. "must" is "होगा/करना होगा". "may not" is "नहीं कर सकते".
 - The summary must name what the document is, the main amount and the main deadline, when the document has them.
+- Units after a digit are translated too: "15 days" is "15 दिन", "48 hours" is "48 घंटे", "7 days prior notice" is "7 दिन पहले का नोटिस", "3 months" is "3 महीने". Never leave "days", "hours" or "months" in English.
 - Amounts: use only an amount that is written in the document. Never add or subtract amounts to make a new total ("how_much" is the amount as the document gives it).
 - Examples of time limits: "5th day of every month" becomes "हर महीने की 5 तारीख"; "at least 90 days before the expiry date" becomes "खत्म होने की तारीख से कम से कम 90 दिन पहले"; "On or before 28/12/2026" becomes "28/12/2026 तक या उससे पहले". Never copy such English phrases as they are.
 - Do not turn a period into calendar dates. If the document says "first 6 months", write "पहले 6 महीने" and do not work out dates yourself.
@@ -41,6 +42,7 @@ LANGUAGE RULES for Gujarati (these override anything above about wording):
 - Numbers: always digits 0-9, never Gujarati words or Gujarati digits. Write amounts as "Rs 18,500" exactly as the document does, with the same commas. Dates exactly as in the document (for example 28/12/2026), and periods as digits ("48 કલાક", "15 દિવસ", "90 દિવસ").
 - Never change a number, and never turn "can" into "cannot" or the reverse. Double-check every "નહીં", "શકે", "પડશે" against the document.
 - The summary must name what the document is, the main amount and the main deadline, when the document has them.
+- Units after a digit are translated too: "15 days" is "15 દિવસ", "48 hours" is "48 કલાક", "7 days prior notice" is "7 દિવસ પહેલાંની નોટિસ", "3 months" is "3 મહિના". Never leave "days", "hours" or "months" in English, not even in "by_when" or "date".
 - Amounts: use only an amount that is written in the document. Never add or subtract amounts to make a new total ("how_much" is the amount as the document gives it).
 - Examples of time limits: "5th day of every month" becomes "દર મહિનાની 5 તારીખ"; "at least 90 days before the expiry date" becomes "પૂરું થવાની તારીખથી ઓછામાં ઓછા 90 દિવસ પહેલાં"; "On or before 28/12/2026" becomes "28/12/2026 સુધી અથવા તે પહેલાં". Never copy such English phrases as they are.
 - Do not turn a period into calendar dates. If the document says "first 6 months", write "પહેલા 6 મહિના" and do not work out dates yourself.
