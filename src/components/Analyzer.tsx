@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { shrinkPhoto } from "@/lib/image";
 
 type Checked = { checked: boolean; quote?: string };
 type Result = {
@@ -37,8 +38,10 @@ export default function Analyzer() {
   const [risksError, setRisksError] = useState("");
   const [done, setDone] = useState<Record<number, boolean>>({});
   const fileRef = useRef<HTMLInputElement>(null);
+  const photoRef = useRef<HTMLInputElement>(null);
+  const [reading, setReading] = useState("Reading your document…");
 
-  async function run(file?: File | Blob, name?: string) {
+  async function run(file?: File | Blob, name?: string, photos?: File[]) {
     setBusy(true);
     setError("");
     setResult(null);
@@ -49,7 +52,18 @@ export default function Analyzer() {
       // Step 1: get the text of the document.
       let docText = text;
       let pages = 1;
-      if (file) {
+      if (photos && photos.length > 0) {
+        setReading("Preparing your photo…");
+        const fd = new FormData();
+        for (const p of photos) fd.append("images", await shrinkPhoto(p));
+        setReading("Reading the text from your photo…");
+        const ex = await fetch("/api/extract", { method: "POST", body: fd });
+        const exData = await ex.json();
+        if (!ex.ok) throw new Error(exData.error ?? "We could not read this photo.");
+        docText = exData.text;
+        pages = exData.pages;
+      } else if (file) {
+        setReading("Reading your document…");
         const fd = new FormData();
         fd.set("file", file, name ?? "document.pdf");
         const ex = await fetch("/api/extract", { method: "POST", body: fd });
@@ -138,6 +152,26 @@ export default function Analyzer() {
           <span className="text-sm text-muted">Up to 50 pages and 20 MB</span>
         </button>
 
+        <input
+          ref={photoRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className="hidden"
+          onChange={(e) => {
+            const files = Array.from(e.target.files ?? []);
+            e.target.value = "";
+            if (files.length) run(undefined, undefined, files);
+          }}
+        />
+        <button
+          onClick={() => photoRef.current?.click()}
+          disabled={busy}
+          className="mt-3 min-h-12 w-full rounded-xl border border-brand bg-brand-soft px-4 font-semibold text-brand-dark disabled:opacity-60"
+        >
+          Take or choose a photo of the page
+        </button>
+
         <label className="mt-4 block text-sm font-semibold text-muted" htmlFor="paste">
           Or paste the text
         </label>
@@ -175,7 +209,7 @@ export default function Analyzer() {
       </section>
 
       <div aria-live="polite" className="mt-6">
-        {busy && <p className="rounded-xl bg-brand-soft p-4 font-semibold text-brand-dark">Reading your document…</p>}
+        {busy && <p className="rounded-xl bg-brand-soft p-4 font-semibold text-brand-dark">{reading}</p>}
         {error && (
           <p role="alert" className="rounded-xl bg-red-soft p-4 font-semibold text-red">
             {error}
