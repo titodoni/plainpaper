@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
 import ActionCards from "./ActionCards";
 import ChatBox from "./ChatBox";
 import Checklist from "./Checklist";
 import DeadlinesList from "./DeadlinesList";
+import DetailsPanel from "./DetailsPanel";
 import GapsList from "./GapsList";
 import ResultHeader from "./ResultHeader";
 import SummaryCard from "./SummaryCard";
@@ -21,8 +21,6 @@ type Props = {
   lang: string;
   fromPhoto: boolean;
   onStartOver: () => void;
-  /** The "Show all details" content (the Details component). Section is hidden while this is empty. */
-  details?: ReactNode;
 };
 
 export default function ResultView(p: Props) {
@@ -49,13 +47,7 @@ export default function ResultView(p: Props) {
       <DeadlinesList deadlines={r.deadlines} />
       <GapsList risks={p.risks} busy={p.risksBusy} />
 
-      {/* INTEGRATION POINT: the Details component renders here (see Analyzer.tsx `details`). */}
-      {p.details && (
-        <details className="rounded-2xl border border-line bg-card p-5 sm:p-6">
-          <summary className="min-h-12 cursor-pointer text-xl font-bold">Show all details</summary>
-          <div className="mt-3">{p.details}</div>
-        </details>
-      )}
+      <DetailsPanel docText={p.docText} lang={p.lang} />
 
       <ChatBox docText={p.docText} lang={p.lang} suggestions={suggestions} />
     </div>

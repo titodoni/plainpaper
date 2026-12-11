@@ -65,11 +65,8 @@ export default function Details({ data }: { data: DetailsData }) {
     !data.key_facts.length && !data.amounts.length && !data.obligations.length && !data.says_vs_means.length;
 
   return (
-    <details className="rounded-2xl border border-line bg-card">
-      <summary className="flex min-h-12 cursor-pointer items-center px-4 py-3 text-lg font-semibold text-brand">
-        Show all details
-      </summary>
-      <div className="border-t border-line">
+    <div className="rounded-xl border border-line bg-card">
+      <div>
         {empty && <p className="px-4 py-4 text-muted">No extra details were found in this document.</p>}
 
         <Section title="Key facts" count={data.key_facts.length}>
@@ -151,6 +148,6 @@ export default function Details({ data }: { data: DetailsData }) {
           </ul>
         </Section>
       </div>
-    </details>
+    </div>
   );
 }

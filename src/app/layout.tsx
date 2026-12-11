@@ -1,10 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans, Noto_Sans_Devanagari, Noto_Sans_Gujarati } from "next/font/google";
+import {
+  Noto_Sans,
+  Noto_Sans_Devanagari,
+  Noto_Sans_Gujarati,
+  Noto_Serif,
+  Noto_Serif_Devanagari,
+  Noto_Serif_Gujarati,
+} from "next/font/google";
 import "./globals.css";
+import "./brand.css";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const latin = Noto_Sans({ variable: "--font-latin", subsets: ["latin"], display: "swap" });
 const deva = Noto_Sans_Devanagari({ variable: "--font-deva", subsets: ["devanagari"], display: "swap" });
 const guj = Noto_Sans_Gujarati({ variable: "--font-guj", subsets: ["gujarati"], display: "swap" });
+const serif = Noto_Serif({ variable: "--font-serif-latin", subsets: ["latin"], weight: ["600", "700"], display: "swap" });
+const serifDeva = Noto_Serif_Devanagari({
+  variable: "--font-serif-deva",
+  subsets: ["devanagari"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  preload: false,
+});
+const serifGuj = Noto_Serif_Gujarati({
+  variable: "--font-serif-guj",
+  subsets: ["gujarati"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   title: "PlainPaper: understand any official paper",
@@ -21,7 +45,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${latin.variable} ${deva.variable} ${guj.variable}`}>
+    <html lang="en" className={`${latin.variable} ${deva.variable} ${guj.variable} ${serif.variable} ${serifDeva.variable} ${serifGuj.variable}`}>
       <body className="min-h-screen">
         <a
           href="#main"
@@ -30,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

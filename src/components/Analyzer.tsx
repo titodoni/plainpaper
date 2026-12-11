@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { shrinkPhoto } from "@/lib/image";
 import Disclaimer from "./Disclaimer";
 import ErrorCard from "./ErrorCard";
 import LanguagePicker from "./LanguagePicker";
+import { Logo } from "./Logo";
 import ProgressSteps from "./ProgressSteps";
 import ResultView from "./ResultView";
 import { ResultSkeleton } from "./Skeleton";
@@ -37,9 +38,6 @@ export default function Analyzer() {
   const [docText, setDocText] = useState("");
   const [done, setDone] = useState<Record<number, boolean>>({});
   const [resultLang, setResultLang] = useState<LangCode>("en");
-
-  // INTEGRATION POINT: set this to <Details .../> (it is shown inside a closed "Show all details" section).
-  const details: ReactNode = null;
 
   const runId = useRef(0);
   const controller = useRef<AbortController | null>(null);
@@ -168,7 +166,7 @@ export default function Analyzer() {
     <div className={showHome || busy ? "mx-auto max-w-2xl px-5 pb-10 pt-8 sm:pt-12" : "mx-auto max-w-3xl px-5 pb-10 pt-0"}>
       {(showHome || busy) && (
         <header>
-          <p className="text-lg font-bold text-brand-dark">PlainPaper</p>
+          <Logo size={36} />
           <h1 className="mt-2 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
             Understand any official paper. In your language.
           </h1>
@@ -214,7 +212,6 @@ export default function Analyzer() {
             lang={resultLang}
             fromPhoto={fromPhoto}
             onStartOver={startOver}
-            details={details}
           />
         )}
       </main>
