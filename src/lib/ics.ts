@@ -13,9 +13,9 @@ function valid(y: number, m: number, d: number): SimpleDate | null {
   return d <= last ? { y, m, d } : null;
 }
 
-/** Accepts exactly "DD/MM/YYYY" (also "-" or "."), or "5 January 2026". Anything else returns null. */
+/** Accepts exactly "DD/MM/YYYY", optionally after "on", "by" or "on or before" (also "-" or "."), or "5 January 2026". Anything else returns null. */
 export function parseDate(text: string): SimpleDate | null {
-  const t = text.trim();
+  const t = text.trim().replace(/^(on or before|on or by|on|before|by)\s+/i, "");
   const numeric = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(t);
   if (numeric) return valid(Number(numeric[3]), Number(numeric[2]), Number(numeric[1]));
   const words = /^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})$/.exec(t);

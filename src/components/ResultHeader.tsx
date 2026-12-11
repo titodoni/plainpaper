@@ -22,10 +22,10 @@ export default function ResultHeader({ documentType, pages, fromPhoto, getText, 
     <div className="sticky top-0 z-20 -mx-5 border-b border-line bg-paper/95 px-5 py-2 backdrop-blur sm:-mx-0 sm:rounded-b-xl">
       <div className="flex items-center gap-2">
         <div className="min-w-0 flex-1">
-          <p className="truncate font-bold">{documentType}</p>
+          <p className="line-clamp-2 font-bold leading-snug">{documentType}</p>
           <p className="text-sm text-muted">
             {pages} {pages === 1 ? "page" : "pages"}
-            {fromPhoto && " · read from your photo"}
+            {fromPhoto && " · from photo"}
           </p>
         </div>
         <button

@@ -67,7 +67,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
         onDragLeave={() => setOver(false)}
         onDrop={drop}
         className={`flex flex-col gap-3 rounded-xl border-2 border-dashed p-4 text-center sm:p-8 ${
-          over ? "border-brand bg-brand-soft" : "border-line bg-paper"
+          over ? "border-brand bg-brand-soft" : "border-muted/40 bg-paper"
         }`}
       >
         <p className="hidden text-lg font-semibold sm:block">Drop a PDF here, or choose a file</p>
@@ -76,7 +76,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
             type="button"
             onClick={() => photoRef.current?.click()}
             disabled={disabled}
-            className="order-1 inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-lg font-bold text-white hover:bg-brand-dark disabled:opacity-60 sm:order-2 sm:min-h-12 sm:border sm:border-brand sm:bg-brand-soft sm:text-base sm:text-brand-dark sm:hover:bg-brand-soft"
+            className="order-1 inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-base font-bold whitespace-nowrap text-white hover:bg-brand-dark disabled:opacity-60 sm:order-2 sm:min-h-12 sm:border sm:border-brand sm:bg-brand-soft sm:text-base sm:text-brand-dark sm:hover:bg-brand-soft"
           >
             <Icon name="camera" /> Take or choose a photo
           </button>

@@ -22,7 +22,7 @@ export function ResultSkeleton() {
     <div className="space-y-5" aria-hidden="true">
       <div className="grid gap-3 sm:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="h-32 animate-pulse rounded-2xl border border-line bg-card" />
+          <div key={i} className="h-32 animate-pulse rounded-2xl border border-line bg-line/50" />
         ))}
       </div>
       <SkeletonCard lines={3} />

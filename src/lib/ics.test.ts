@@ -7,6 +7,11 @@ test("parses DD/MM/YYYY", () => {
   assert.deepEqual(parseDate(" 5-1-2026 "), { y: 2026, m: 1, d: 5 });
 });
 
+test("allows a leading on / by / on or before", () => {
+  assert.deepEqual(parseDate("On or before 28/12/2026"), { y: 2026, m: 12, d: 28 });
+  assert.equal(parseDate("within 15 days of 28/12/2026"), null);
+});
+
 test("parses day, month name, year", () => {
   assert.deepEqual(parseDate("5 January 2026"), { y: 2026, m: 1, d: 5 });
   assert.deepEqual(parseDate("5th Jan 2026"), { y: 2026, m: 1, d: 5 });
