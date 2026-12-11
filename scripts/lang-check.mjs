@@ -28,11 +28,16 @@ const toAscii = (s) =>
   }).join("");
 const numbersIn = (s) => toAscii(s).replace(/(\d),(?=\d)/g, "$1").match(/\d+(?:\.\d+)?/g) ?? [];
 
-async function post(path, body) {
+// Retries when the model service is busy (HTTP 502), which happens when many calls run at once.
+async function post(path, body, tries = 4) {
   const res = await fetch(base + path, { method: "POST", ...body });
-  const json = await res.json();
-  if (!res.ok) throw new Error(`${path}: ${json.error ?? res.status}`);
-  return json;
+  const json = await res.json().catch(() => ({}));
+  if (res.ok) return json;
+  if (res.status === 502 && tries > 1) {
+    await new Promise((r) => setTimeout(r, 4000));
+    return post(path, body, tries - 1);
+  }
+  throw new Error(`${path}: ${json.error ?? res.status}`);
 }
 const asJson = (o) => ({ headers: { "content-type": "application/json" }, body: JSON.stringify(o) });
 
@@ -77,7 +82,8 @@ function show(title, en, tr) {
 
 const text = await getText();
 console.log(`Document: ${file} (${text.length} characters), language: ${lang}`);
-const [en, tr] = await Promise.all([runAll(text, "en"), runAll(text, lang)]);
+const en = await runAll(text, "en");
+const tr = await runAll(text, lang);
 
 show("Summary", en.a.plain_summary, tr.a.plain_summary);
 for (const k of ["what", "by_when", "how_much"]) show(`Action card: ${k}`, en.a.action_card?.[k], tr.a.action_card?.[k]);
