@@ -5,14 +5,15 @@ import type { Risks } from "./types";
 
 type Props = { risks: Risks | null; busy: boolean; error: string };
 
+/** Compact tiles, high risk first. Wide areas show two tiles per row. */
 export default function WatchOuts({ risks, busy, error }: Props) {
   if (busy && !risks) return <SkeletonCard title="Watch out" lines={3} />;
 
   const items = [...(risks?.watch_outs ?? [])].sort((a, b) => (a.level === b.level ? 0 : a.level === "high" ? -1 : 1));
 
   return (
-    <section className="rounded-2xl border border-line bg-card p-5 sm:p-6" aria-labelledby="watch-h">
-      <h2 id="watch-h" className="text-xl font-bold">
+    <section className="card" aria-labelledby="watch-h">
+      <h2 id="watch-h" className="sec-h">
         Watch out
       </h2>
       {error && (
@@ -25,26 +26,23 @@ export default function WatchOuts({ risks, busy, error }: Props) {
           <Icon name="check" /> We did not find unusual or risky terms.
         </p>
       )}
-      <ul className="mt-3 space-y-3">
+      <ul className="tile-grid mt-3">
         {items.map((w, i) => {
           const high = w.level === "high";
           return (
             <li
               key={i}
-              className={`rounded-xl border p-4 ${high ? "border-red/30 bg-red-soft" : "border-amber/30 bg-amber-soft"}`}
+              className={`flex flex-col rounded-xl border p-4 ${high ? "border-red/30 bg-red-soft" : "border-amber/30 bg-amber-soft"}`}
             >
-              <p className={`flex items-center gap-2 text-sm font-extrabold uppercase ${high ? "text-red" : "text-amber"}`}>
+              <p className={`flex items-center gap-1.5 text-sm font-bold ${high ? "text-red" : "text-amber"}`}>
                 <Icon name={high ? "warn" : "info"} size={18} />
-                {high ? "High risk: could cost you money or rights" : "Check this"}
+                {high ? "High risk" : "Check this"}
               </p>
-              <p className="mt-1 text-lg font-bold">{w.title}</p>
-              {w.why_it_matters && (
-                <p className="mt-1">
-                  <span className="font-semibold">Why it matters to you: </span>
-                  {w.why_it_matters}
-                </p>
-              )}
-              <QuoteLine c={w} />
+              <h3 className="mt-1 text-base font-bold leading-snug">{w.title}</h3>
+              {w.why_it_matters && <p className="mt-1 text-[0.95rem] leading-relaxed">{w.why_it_matters}</p>}
+              <div className="mt-auto pt-1">
+                <QuoteLine c={w} />
+              </div>
             </li>
           );
         })}

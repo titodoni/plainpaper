@@ -9,9 +9,9 @@ export default function Checklist({ actions, done, onToggle }: Props) {
   if (total === 0) return null;
   const count = actions.filter((_, i) => done[i]).length;
   return (
-    <section className="rounded-2xl border border-line bg-card p-5 sm:p-6" aria-labelledby="check-h">
+    <section className="card" aria-labelledby="check-h">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h2 id="check-h" className="text-xl font-bold">
+        <h2 id="check-h" className="sec-h">
           Your checklist
         </h2>
         <p className="text-sm font-semibold text-muted" aria-live="polite">
@@ -28,10 +28,10 @@ export default function Checklist({ actions, done, onToggle }: Props) {
       >
         <div className="h-full rounded-full bg-green transition-[width]" style={{ width: `${(count / total) * 100}%` }} />
       </div>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-3 divide-y divide-line">
         {actions.map((s, i) => (
-          <li key={i}>
-            <label className="flex min-h-12 cursor-pointer items-start gap-3 py-1">
+          <li key={i} className="py-2 first:pt-0 last:pb-0">
+            <label className="flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
                 className="mt-1 h-6 w-6 shrink-0 accent-brand"
@@ -41,13 +41,13 @@ export default function Checklist({ actions, done, onToggle }: Props) {
               <span className={done[i] ? "text-muted line-through" : ""}>
                 {s.step}
                 {s.by_when && (
-                  <span className="ml-2 align-middle">
+                  <span className="mt-1 block">
                     <Chip tone="date">{s.by_when}</Chip>
                   </span>
                 )}
               </span>
             </label>
-            <div className="pl-9">
+            <div className="pl-9 -mt-1">
               <QuoteLine c={s} />
             </div>
           </li>

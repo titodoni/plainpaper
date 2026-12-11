@@ -19,8 +19,8 @@ export default function ResultHeader({ documentType, pages, fromPhoto, getText, 
   }
 
   return (
-    <div className="sticky top-0 z-20 -mx-5 border-b border-line bg-paper/95 px-5 py-2 backdrop-blur sm:-mx-0 sm:rounded-b-xl">
-      <div className="flex items-center gap-2">
+    <div className="sticky top-0 z-20 -mb-1 border-b border-line bg-paper/95 py-2 backdrop-blur">
+      <div className="flex items-center gap-2 sm:gap-3">
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 font-bold leading-snug">{documentType}</p>
           <p className="text-sm text-muted">
@@ -39,9 +39,10 @@ export default function ResultHeader({ documentType, pages, fromPhoto, getText, 
         <button
           type="button"
           onClick={onStartOver}
-          className="no-print inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-red/40 bg-card px-3 font-semibold text-red hover:bg-red-soft"
+          aria-label="Start over"
+          className="no-print inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-xl border border-red/40 bg-card px-3 font-semibold text-red hover:bg-red-soft"
         >
-          <Icon name="reset" /> Start over
+          <Icon name="reset" /> <span className="hidden sm:inline">Start over</span>
         </button>
       </div>
       <p role="status" className="text-sm font-semibold text-green empty:hidden">

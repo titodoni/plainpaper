@@ -4,11 +4,11 @@ import Icon from "./Icon";
 export default function QuoteLine({ c }: { c: Checked }) {
   if (!c.quote) return null;
   return (
-    <details className="mt-2 text-sm text-muted">
-      <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-brand-dark underline-offset-2 hover:underline">
+    <details className="mt-1 text-sm text-muted">
+      <summary className="inline-flex min-h-10 cursor-pointer items-center font-semibold text-brand-dark underline-offset-2 hover:underline">
         See the exact line
       </summary>
-      <blockquote className="rounded bg-mark/70 p-2 text-ink">{c.quote}</blockquote>
+      <blockquote className="quote-line mb-1 text-ink">{c.quote}</blockquote>
       {c.checked ? (
         <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-green">
           <Icon name="check" size={14} /> Checked against your document

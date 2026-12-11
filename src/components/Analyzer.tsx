@@ -163,68 +163,69 @@ export default function Analyzer() {
   const showHome = !busy && !result;
 
   return (
-    <div
-      className={
-        showHome || busy
-          ? "mx-auto max-w-2xl px-5 pb-10 pt-8 sm:pt-12 lg:grid lg:max-w-6xl lg:grid-cols-2 lg:items-start lg:gap-x-14 lg:px-8 lg:pt-16"
-          : "mx-auto max-w-3xl px-5 pb-10 pt-0 lg:max-w-6xl lg:px-8"
-      }
-    >
-      {(showHome || busy) && (
-        <header className="lg:sticky lg:top-12">
-          <Logo size={36} />
-          <h1 className="mt-2 text-balance text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-            Understand any official paper. In your language.
-          </h1>
-          <p className="mt-3 text-lg text-muted">
-            Upload it, take a photo, or paste the text. See what to do, by when, and how much.
-          </p>
-        </header>
-      )}
-
-      <main id="main" tabIndex={-1} className="outline-none lg:mt-0">
+    <div className="wrap flex flex-1 flex-col pb-4 pt-0">
+      <div
+        className={
+          showHome
+            ? "flex flex-1 flex-col justify-center gap-8 py-8 sm:py-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:py-16"
+            : "flex-1"
+        }
+      >
         {showHome && (
-          <div className="mt-6 space-y-6 lg:mt-0">
-            <LanguagePicker lang={lang} onChange={chooseLang} />
-            {error && <ErrorCard message={error} />}
-            <UploadPanel
-              disabled={busy}
-              text={text}
-              onText={setText}
-              onPdf={(f) => run(f, f.name)}
-              onPhotos={(files) => run(undefined, undefined, files)}
-              onPasted={() => run()}
-              onSample={runSample}
+          <header>
+            <Logo size={36} />
+            <h1 className="display mt-3 max-w-[20ch] text-balance">
+              Understand any official paper. In your language.
+            </h1>
+            <p className="mt-4 max-w-[34ch] text-lg text-muted sm:text-xl">
+              Upload it, take a photo, or paste the text. See what to do, by when, and how much.
+            </p>
+          </header>
+        )}
+
+        <main id="main" tabIndex={-1} className="min-w-0 outline-none">
+          {showHome && (
+            <div className="space-y-6">
+              <LanguagePicker lang={lang} onChange={chooseLang} />
+              {error && <ErrorCard message={error} />}
+              <UploadPanel
+                disabled={busy}
+                text={text}
+                onText={setText}
+                onPdf={(f) => run(f, f.name)}
+                onPhotos={(files) => run(undefined, undefined, files)}
+                onPasted={() => run()}
+                onSample={runSample}
+              />
+            </div>
+          )}
+
+          {busy && (
+            <div className="space-y-5 pt-6">
+              <div className="mx-auto max-w-2xl">
+                <ProgressSteps analyzing={analyzing} fromPhoto={fromPhoto} onCancel={startOver} />
+              </div>
+              <ResultSkeleton />
+            </div>
+          )}
+
+          {result && !busy && (
+            <ResultView
+              result={result}
+              risks={risks}
+              risksBusy={risksBusy}
+              risksError={risksError}
+              done={done}
+              onToggle={(i, v) => setDone((d) => ({ ...d, [i]: v }))}
+              docText={docText}
+              lang={resultLang}
+              fromPhoto={fromPhoto}
+              onStartOver={startOver}
             />
-          </div>
-        )}
-
-        {busy && (
-          <div className="mt-6 space-y-5 lg:mt-0">
-            <ProgressSteps analyzing={analyzing} fromPhoto={fromPhoto} onCancel={startOver} />
-            <ResultSkeleton />
-          </div>
-        )}
-
-        {result && !busy && (
-          <ResultView
-            result={result}
-            risks={risks}
-            risksBusy={risksBusy}
-            risksError={risksError}
-            done={done}
-            onToggle={(i, v) => setDone((d) => ({ ...d, [i]: v }))}
-            docText={docText}
-            lang={resultLang}
-            fromPhoto={fromPhoto}
-            onStartOver={startOver}
-          />
-        )}
-      </main>
-
-      <div className={showHome || busy ? "lg:col-span-2" : ""}>
-        <Disclaimer />
+          )}
+        </main>
       </div>
+      {!showHome && <Disclaimer />}
     </div>
   );
 }
