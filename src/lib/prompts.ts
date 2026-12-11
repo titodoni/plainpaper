@@ -30,7 +30,7 @@ LANGUAGE RULES for Hindi (these override anything above about wording):
 - Keep the JSON field names exactly as given in English and fill every field the schema asks for.
 - In chat answers: if the question has two parts and the document answers only one, answer that part and say plainly that the document does not say the other. Never fill a gap with what is usual or fair.
 - Names stay as in the document. Do not translate them.
-- Every text field that is read by the reader must be in Hindi, including "by_when", "date", "title", "item" and "why_it_matters". Translate the time limit words (for example "within 15 days of taking possession" becomes "घर मिलने के 15 दिन के अंदर") but keep every digit and date exactly. Only "quote" stays in English, and gap "question" and "keywords" stay in English.`,
+- Every text field that is read by the reader must be in Hindi, including "by_when", "date", "title", "item" and "why_it_matters". Translate the time limit words (for example "within 15 days of taking possession" becomes "घर मिलने के 15 दिन के अंदर") but keep every digit and date exactly. This includes "by_when" even though the field list says "in the document's own words": write it in Hindi, never copy the English phrase. Only "quote" stays in English, and gap "question" and "keywords" stay in English.`,
   gu: `
 LANGUAGE RULES for Gujarati (these override anything above about wording):
 - Write in simple, spoken Gujarati in Gujarati script, like a bank message or a WhatsApp message from a helpful friend. Use everyday words: ભાડું, મકાનમાલિક, ભાડુઆત, જમા, પૈસા, પાછા, નોટિસ, વીમો, સારવાર. Do NOT use stiff Sanskrit words. Say "સિક્યોરિટી ડિપોઝિટ" or "જામીનના પૈસા", "એગ્રીમેન્ટ" or "કરાર".
@@ -49,7 +49,12 @@ LANGUAGE RULES for Gujarati (these override anything above about wording):
 };
 
 function style(lang: LangCode): string {
-  return STYLE.replace("{LANG}", LANGUAGES[lang]) + LANG_GUIDE[lang];
+  return STYLE.replace("{LANG}", LANGUAGES[lang]);
+}
+
+// Placed after the field list, right before the document, so it wins over "in the document's own words".
+function langTail(lang: LangCode): string {
+  return LANG_GUIDE[lang] ? `${LANG_GUIDE[lang]}\n` : "";
 }
 
 export function promptCallA(lang: LangCode, docText: string): string {
@@ -69,7 +74,7 @@ Return JSON with exactly these fields:
 }
 Limits: at most 6 deadlines and 8 actions. Put the most important first.
 
-DOCUMENT:
+${langTail(lang)}DOCUMENT:
 ${docText}`;
 }
 
@@ -107,7 +112,7 @@ Return JSON with exactly these fields:
 Rules for watch_outs: include terms that are unusual, one-sided, automatic (auto-renewal), cost the reader money or rights (forfeited deposit, penalties, unlimited deductions, entry without notice, one-sided termination, reader pays everything). "high" = could cost money or rights. "check" = worth a second look. Do not list normal, fair terms. At most 7 items, most serious first. If there are none, return an empty list.
 Rules for gaps: only things the document truly does not say. At most 6, most important first.
 
-DOCUMENT:
+${langTail(lang)}DOCUMENT:
 ${docText}`;
 }
 
@@ -142,6 +147,6 @@ Return JSON: {"found": true or false, "answer": "...", "quote": "exact line from
 ${past ? `Earlier in this chat:\n${past}\n` : ""}
 QUESTION: ${question}
 
-DOCUMENT:
+${langTail(lang)}DOCUMENT:
 ${docText}`;
 }
