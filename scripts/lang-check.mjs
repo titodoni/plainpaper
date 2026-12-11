@@ -113,5 +113,12 @@ for (const [label, value] of enFields) {
 // Quotes must be identical in meaning: report any the server could not verify in the document.
 const unchecked = [tr.a.action_card, ...tr.a.deadlines, ...tr.a.actions].filter((x) => x && x.quote && x.checked === false).length;
 console.log(`Quotes not found verbatim in the document (translated run): ${unchecked}`);
+// Warning only: Latin-letter words left in the explanation text (names and Rs are expected).
+const explain = [
+  tr.a.plain_summary, ...numberFields(tr.a).map(([, v]) => v),
+  ...tr.b.watch_outs.map((w) => `${w.title} ${w.why_it_matters}`), tr.c.answer,
+].join(" ");
+const latin = [...new Set((explain.match(/[A-Za-z][A-Za-z'-]+/g) ?? []).filter((w) => w !== "Rs"))];
+console.log(`English words left in explanation (check by eye, names are fine): ${latin.join(", ") || "none"}`);
 console.log(missing ? `\nFAIL: ${missing} number(s) missing` : "\nPASS: all numbers present");
 process.exit(missing ? 1 : 0);
