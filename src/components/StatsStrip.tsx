@@ -94,6 +94,19 @@ export default function StatsStrip() {
   const docs = useCountUp(s?.documents ?? 0);
   if (!s) return null;
 
+  // Too few papers for a meaningful chart: show a short line instead.
+  if (s.documents < 10) {
+    return (
+      <section aria-label="PlainPaper so far" className="rounded-2xl border border-line bg-card p-5 lg:col-span-2">
+        <p className="text-lg font-semibold">
+          <span className="num text-brand-dark">{fmt(docs)}</span>{" "}
+          {s.documents === 1 ? "paper explained" : "papers explained"} so far. Yours could be the next one.
+        </p>
+        <p className="text-sm text-muted">We count papers. We never keep them.</p>
+      </section>
+    );
+  }
+
   return (
     <section aria-label="PlainPaper so far" className="rounded-2xl border border-line bg-card p-5 sm:p-6 lg:col-span-2">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_minmax(0,1.2fr)] lg:items-center">
