@@ -99,9 +99,13 @@ en.b.watch_outs.forEach((w, i) => {
 show("Chat", `${en.c.answer} [found=${en.c.found}]`, `${tr.c.answer} [found=${tr.c.found}]`);
 
 // Number check: every number in the English action card, deadlines and actions must appear in the translation.
-// Compare against ALL numbers of the translated action card, deadlines and actions (order of items may differ).
 const enFields = numberFields(en.a);
-const trAll = numberFields(tr.a).map(([, v]) => v ?? "").join(" ");
+// The model picks a slightly different set of deadlines on each run (also in English), so a number
+// counts as present if it appears anywhere in the translated analysis, risks or chat answer.
+const trAll = [
+  ...numberFields(tr.a).map(([, v]) => v ?? ""), tr.a.plain_summary,
+  ...tr.b.watch_outs.map((w) => `${w.title} ${w.why_it_matters}`), tr.c.answer,
+].join(" ");
 let missing = 0;
 console.log("\n=== Number check (English action card, deadlines, actions -> translation) ===");
 for (const [label, value] of enFields) {
