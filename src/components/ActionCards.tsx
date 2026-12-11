@@ -35,6 +35,9 @@ function BigCard({ label, icon, value, tone, children }: CardProps) {
 
 export default function ActionCards({ r }: { r: Result }) {
   const a = r.action_card;
+  // Documents with no deadline and no amount (a court order, a notice, a law) have nothing to act on:
+  // skip the three cards and let the summary speak.
+  if (!a.by_when && !a.how_much) return null;
   const when = a.by_when ? relative(a.by_when) : null;
   return (
     <section aria-label="The 10-second answer">
