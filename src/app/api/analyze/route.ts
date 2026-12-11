@@ -3,6 +3,7 @@ import { generateJson, GeminiError } from "@/lib/gemini";
 import { InputError, MAX_BYTES, textFromPdf } from "@/lib/extract";
 import { LANGUAGES, promptCallA, type LangCode } from "@/lib/prompts";
 import { checkItem } from "@/lib/verify";
+import { bump, kindOf, record } from "@/lib/stats";
 
 export const maxDuration = 60;
 
@@ -14,6 +15,12 @@ type CallA = {
   deadlines: Item[];
   actions: Item[];
 };
+
+/** A headline card whose quote cannot be found in the document is left out, unless nothing else is left. */
+function headlineCards<T extends { checked: boolean }>(cards: T[]): T[] {
+  const ok = cards.filter((c) => c.checked);
+  return ok.length > 0 ? ok : cards;
+}
 
 export async function POST(req: Request) {
   try {
@@ -40,12 +47,18 @@ export async function POST(req: Request) {
     const result = {
       ...a,
       text,
-      key_cards: (a.key_cards ?? []).slice(0, 4).map((c) => checkItem(c, text)),
+      key_cards: headlineCards((a.key_cards ?? []).slice(0, 4).map((c) => checkItem(c, text))),
       deadlines: (a.deadlines ?? []).map((d) => checkItem(d, text)),
       actions: (a.actions ?? []).map((d) => checkItem(d, text)),
       pages,
       lang,
     };
+    await record((st) => {
+      st.documents++;
+      bump(st.languages, lang);
+      bump(st.kinds, kindOf(text));
+      st.deadlines += result.deadlines.length;
+    });
     return NextResponse.json(result);
   } catch (e) {
     if (e instanceof InputError) return NextResponse.json({ error: e.message }, { status: 400 });

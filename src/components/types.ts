@@ -30,6 +30,7 @@ export const LANGS = [
   { code: "en", label: "English" },
   { code: "hi", label: "हिन्दी" },
   { code: "gu", label: "ગુજરાતી" },
+  { code: "id", label: "Bahasa Indonesia" },
 ] as const;
 
 export type LangCode = (typeof LANGS)[number]["code"];

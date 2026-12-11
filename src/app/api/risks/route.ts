@@ -3,6 +3,7 @@ import { generateJson, GeminiError } from "@/lib/gemini";
 import { LANGUAGES, promptCallB, type LangCode } from "@/lib/prompts";
 import { checkItem, normalizeText } from "@/lib/verify";
 import { missingItems, missingPromptNote } from "@/lib/gaps";
+import { record } from "@/lib/stats";
 
 export const maxDuration = 60;
 
@@ -43,6 +44,12 @@ export async function POST(req: Request) {
       if (!covered) gaps.push({ item: m.item, why_it_matters: m.why_it_matters, question: m.question });
     }
 
+    const high = watch_outs.filter((w) => w.level === "high").length;
+    await record((st) => {
+      st.warnings += high;
+      st.gaps += gaps.length;
+      st.riskBuckets[Math.min(high, st.riskBuckets.length - 1)]++;
+    });
     return NextResponse.json({ watch_outs, gaps });
   } catch (e) {
     if (e instanceof GeminiError) return NextResponse.json({ error: e.message }, { status: 502 });

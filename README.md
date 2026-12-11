@@ -1,6 +1,6 @@
 # PlainPaper
 
-**Any official document, in plain words.** Upload a PDF, take a photo, or paste the text. PlainPaper tells you what to do, by when, how much, and what to watch out for, in English, Hindi or Gujarati. Every point shows the exact line it came from, and the app says "The document doesn't say" when the document is silent.
+**Any official document, in plain words.** Upload a PDF, take a photo, or paste the text. PlainPaper explains it in plain words, pulls out what matters (what to do, dates, amounts, risks), flags risky terms, and answers questions from the document, in English, Hindi, Gujarati or Indonesian. Every point shows the exact line it came from, and the app says "The document doesn't say" when the document is silent.
 
 Built solo for the **Edvinci AI Hackathon 2026**, problem **PS-03: Explain any official document in plain words, in the reader's own language**, track *AI for local communities*.
 
@@ -10,7 +10,7 @@ Built solo for the **Edvinci AI Hackathon 2026**, problem **PS-03: Explain any o
 
 ## Who it is for
 
-Anyone who receives a rental agreement, a school fee circular, an insurance policy or a notice in formal language they cannot fully read, or in a language that is not their first. Parents, tenants, first-time employees, migrants, international students and older people who cannot easily ask a lawyer. They need three answers fast: what must I do, by when, and how much.
+Anyone who receives a rental agreement, a school fee circular, an insurance policy or a notice in formal language they cannot fully read, or in a language that is not their first. Parents, tenants, first-time employees, migrants, international students and older people who cannot easily ask a lawyer. They need to know fast what the paper means for them, what to do next, and what could go wrong.
 
 ## What it does
 
@@ -47,13 +47,13 @@ PDF / photo / pasted text
 - **Grounding.** Prompts allow only what the document says. Every item carries a verbatim quote.
 - **Plan for when the AI is wrong.** `src/lib/verify.ts` checks each quote against the extracted text (ignoring case, spacing, hyphenation, `...` joins). A failed check shows "Please check this line yourself". A chat answer whose quote cannot be found becomes "The document doesn't say." Numbers in a value must appear in their quote.
 - **"Not stated" is not left to the model.** `src/lib/gaps.ts` searches the text for what a rental agreement, school circular or insurance policy normally contains. Missing items are told to the model and always shown.
-- **Languages.** English, Hindi and Gujarati. Quotes stay in English so you can match them to the paper. Prompts for Hindi and Gujarati use everyday spoken words. `scripts/lang-check.mjs` checks that every number in the English result survives translation.
+- **Languages.** English, Hindi, Gujarati and Indonesian. Quotes stay in the document's language so you can match them to the paper. Prompts for Hindi and Gujarati use everyday spoken words. `scripts/lang-check.mjs` checks that every number in the English result survives translation.
 - **Failure handling.** When the free tier is busy the app retries, then switches to a second Gemini model (and an optional second key), then to Groq as a last resort. Groq's free tier allows about 8,000 tokens a minute per model, so the backup serves short documents and spreads the load over three Groq models; photos always use Gemini. Errors are friendly and the sample buttons stay visible.
 - **Model.** Google Gemini (`gemini-3.5-flash-lite`, fallback `gemini-3.1-flash-lite`) through the Gemini API free tier.
 
 ## Privacy
 
-PlainPaper has no database and no accounts. Your document is held in your browser while you use the page and sent to Google's Gemini API for analysis. **It is not stored by us.** "Start over" clears everything on screen. Google's free tier may use API inputs to improve its products, so use made-up or non-sensitive documents when testing. The server logs no document text.
+PlainPaper has no accounts and keeps no documents. Your document is held in your browser while you use the page and sent to an AI service for analysis: Google Gemini, or Groq when Gemini is busy. **It is not stored by us.** The only thing the server keeps is a file of anonymous counters (how many papers were read, in which language, what kind, how many warnings), shown on the home page. No text, names or addresses. "Start over" clears everything on screen. Google's free tier may use API inputs to improve its products, so use made-up or non-sensitive documents when testing. The server logs no document text.
 
 ## Not advice
 

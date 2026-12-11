@@ -6,6 +6,7 @@ import DetailsPanel from "./DetailsPanel";
 import GapsList from "./GapsList";
 import KeyCards from "./KeyCards";
 import ResultHeader from "./ResultHeader";
+import ResultInsight from "./ResultInsight";
 import SummaryCard from "./SummaryCard";
 import WatchOuts from "./WatchOuts";
 import { summaryText } from "./summaryText";
@@ -27,8 +28,8 @@ type Props = {
 export default function ResultView(p: Props) {
   const r = p.result;
   const suggestions = [
-    "How much do I need to pay, and when?",
-    "Can I leave early, and what happens if I do?",
+    "What do I need to do?",
+    "What happens if I do nothing?",
     ...(p.risks?.gaps.slice(0, 1).map((g) => `Does the document say: ${(g.item ?? "").toLowerCase()}?`) ?? []),
   ];
 
@@ -42,6 +43,7 @@ export default function ResultView(p: Props) {
         onStartOver={p.onStartOver}
       />
       <KeyCards r={r} />
+      <ResultInsight high={p.risks?.watch_outs.filter((w) => w.level === "high").length ?? 0} ready={!!p.risks} />
 
       {/* Wide screens: understanding in the main column, doing and asking in the side rail.
           The DOM order is the reading order, so keyboard order matches what you see. */}

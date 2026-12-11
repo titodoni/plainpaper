@@ -7,6 +7,7 @@ import ErrorCard from "./ErrorCard";
 import LanguagePicker from "./LanguagePicker";
 import { Logo } from "./Logo";
 import ProgressSteps from "./ProgressSteps";
+import StatsStrip from "./StatsStrip";
 import ResultView from "./ResultView";
 import { ResultSkeleton } from "./Skeleton";
 import UploadPanel from "./UploadPanel";
@@ -178,7 +179,7 @@ export default function Analyzer() {
               Understand any official paper. In your language.
             </h1>
             <p className="mt-4 max-w-[34ch] text-lg text-muted sm:text-xl">
-              Upload it, take a photo, or paste the text. See what to do, by when, and how much.
+              Upload it, take a photo, or paste the text. We explain it in plain words, flag risky terms, and show the exact line behind every answer.
             </p>
           </header>
         )}
@@ -224,6 +225,8 @@ export default function Analyzer() {
             />
           )}
         </main>
+
+        {showHome && <StatsStrip />}
       </div>
       {!showHome && <Disclaimer />}
     </div>

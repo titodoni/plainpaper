@@ -4,7 +4,7 @@ export default function LanguagePicker({ lang, onChange }: { lang: LangCode; onC
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-semibold text-muted">Explain it in</legend>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-4">
         {LANGS.map((l) => (
           <label
             key={l.code}

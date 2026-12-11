@@ -7,7 +7,7 @@ Rules you must follow:
 - Use ONLY what the document says. Never invent amounts, dates, names or deadlines.
 - If the document does not say something, leave that field empty. Do not guess.
 - Write plain words a 12 year old understands. Short sentences. No legal terms unless you add a few words of meaning.
-- Every "quote" must be copied word for word from the document, in its original language (English). Keep each quote under 40 words.
+- Every "quote" must be copied word for word from the document, in its original language, exactly as printed. Keep each quote under 40 words.
 - Write all explanations in {LANG}. Quotes stay in the original language.
 - Keep amounts as in the document (Rs or INR). Keep dates as written in the document.
 `;

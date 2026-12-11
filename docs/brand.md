@@ -6,7 +6,7 @@
 **PlainPaper**: plain words about paper. The name says what the product does and who it is for: someone holding an official document who wants it said simply.
 
 Tagline: **Any official document, in plain words.**
-Promise: what to do, by when, how much, and where it comes from.
+Promise: what the paper means, what to do, what to watch out for, and the exact line it comes from.
 
 ## Voice and tone
 Calm, clear, warm. A patient clerk explaining a form. Short sentences, everyday words, the reader is "you". Say what the document says; say plainly when it does not say. No hype, no jargon, no alarm.
@@ -57,8 +57,8 @@ Scale (mobile / 768px and up): `.display` 30 / 40 px, `.h2` 22 / 26, `.body` 17 
 One yellow band, used only for the exact words that matter: the quote under "See the exact line", the key number on the three cards (`<span class="hl">`), and the share image. If everything is highlighted, nothing is. Classes: `.hl` (inline), `.quote-line` (block quote).
 
 ## For the README
-> **PlainPaper** explains any official document in plain words: what to do, by when, how much, and where it comes from.
-> Built for anyone reading rent agreements, policies and letters they cannot fully read, in English, हिन्दी and ગુજરાતી.
+> **PlainPaper** explains any official document in plain words: what it means, what to do, what to watch out for, and the exact line it comes from.
+> Built for anyone reading rent agreements, policies and letters they cannot fully read, in English, हिन्दी, ગુજરાતી and Bahasa Indonesia.
 > Every quote is checked against the original text before you see it.
 > Calm teal and warm paper, a serif headline, and one yellow highlighter line for the exact words that matter.
 > Built for the Edvinci AI Hackathon 2026.

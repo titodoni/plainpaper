@@ -131,7 +131,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
       </div>
 
       <div className="mt-4 border-t border-line pt-4">
-        <p className="mb-2 text-sm font-semibold text-muted">No document at hand? See how it works</p>
+        <p className="mb-2 text-sm font-semibold text-muted">No paper with you? Try a sample</p>
         <div className="flex flex-wrap gap-2">
           {SAMPLES.map((s) => (
             <button
@@ -148,7 +148,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
       </div>
 
       <p className="mt-4 text-sm text-muted">
-        We do not store your document. It is sent to Google&apos;s Gemini API to be analyzed.
+        We do not keep your document. It is sent to an AI service (Google Gemini, or Groq when Gemini is busy) to be read, then forgotten.
       </p>
     </section>
   );

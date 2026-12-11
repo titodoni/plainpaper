@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Icon from "./Icon";
 
-const VOICE_LANG: Record<string, string> = { en: "en", hi: "hi", gu: "gu" };
-const NAMES: Record<string, string> = { en: "English", hi: "Hindi", gu: "Gujarati" };
+const VOICE_LANG: Record<string, string> = { en: "en", hi: "hi", gu: "gu", id: "id" };
+const NAMES: Record<string, string> = { en: "English", hi: "Hindi", gu: "Gujarati", id: "Indonesian" };
 
 export default function SummaryCard({ summary, lang }: { summary: string; lang: string }) {
   const [speaking, setSpeaking] = useState(false);

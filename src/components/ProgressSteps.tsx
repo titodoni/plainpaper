@@ -5,7 +5,7 @@ import Icon from "./Icon";
 
 const STEPS = [
   "Reading your document",
-  "Finding dates and amounts",
+  "Finding what matters",
   "Checking every line against the original",
   "Writing it in your language",
 ];

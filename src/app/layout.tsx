@@ -33,10 +33,10 @@ const serifGuj = Noto_Serif_Gujarati({
 export const metadata: Metadata = {
   title: "PlainPaper: understand any official paper",
   description:
-    "Upload or paste an official document. See what you must do, by when, and how much, in plain words and in your language.",
+    "Upload, photograph or paste an official document. Get it in plain words in your language, with risky terms flagged and the exact line behind every answer.",
   openGraph: {
     title: "PlainPaper: understand any official paper",
-    description: "See what to do, by when, and how much, in English, Hindi or Gujarati.",
+    description: "Official papers in plain words: English, Hindi, Gujarati or Indonesian. Risky terms flagged, every answer with its source line.",
     type: "website",
   },
 };

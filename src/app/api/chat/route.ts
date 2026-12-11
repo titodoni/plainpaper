@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { generateJson, GeminiError } from "@/lib/gemini";
 import { LANGUAGES, NOT_SAID, promptChat, type LangCode } from "@/lib/prompts";
 import { quoteInSource } from "@/lib/verify";
+import { record } from "@/lib/stats";
 
 export const maxDuration = 60;
 
@@ -24,6 +25,10 @@ export async function POST(req: Request) {
 
     // An answer is shown only when its quote is really in the document.
     const grounded = r.found === true && !!r.answer && !!r.quote && quoteInSource(r.quote, text);
+    await record((st) => {
+      st.questions++;
+      if (!grounded) st.refused++;
+    });
     if (!grounded) return NextResponse.json({ found: false, answer: NOT_SAID[lang], quote: "" });
     return NextResponse.json({ found: true, answer: r.answer, quote: r.quote });
   } catch (e) {
