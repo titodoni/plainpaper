@@ -40,7 +40,7 @@ let queue: Promise<unknown> = Promise.resolve();
 async function load(): Promise<Stats> {
   if (cache) return cache;
   try {
-    const raw = JSON.parse(await fs.readFile(FILE, "utf8"));
+    const raw = JSON.parse(await fs.readFile(/* turbopackIgnore: true */ FILE, "utf8"));
     cache = { ...empty(), ...raw };
   } catch {
     cache = empty();
@@ -49,10 +49,10 @@ async function load(): Promise<Stats> {
 }
 
 async function save(s: Stats) {
-  await fs.mkdir(path.dirname(FILE), { recursive: true });
+  await fs.mkdir(/* turbopackIgnore: true */ path.dirname(FILE), { recursive: true });
   const tmp = `${FILE}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(s));
-  await fs.rename(tmp, FILE);
+  await fs.writeFile(/* turbopackIgnore: true */ tmp, JSON.stringify(s));
+  await fs.rename(/* turbopackIgnore: true */ tmp, /* turbopackIgnore: true */ FILE);
 }
 
 /** Changes are applied one after another so two requests never overwrite each other. */
