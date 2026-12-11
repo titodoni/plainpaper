@@ -26,7 +26,7 @@ Return JSON with exactly these fields:
 Rules:
 - key_facts: names of the parties, the property or policy, start and end dates, duration, document number. At most 8.
 - amounts: every sum of money the document states (rent, deposit, fees, premium, sum insured, limits, penalties). The number in "value" must appear in "quote". Never calculate or round. At most 8, most important first.
-- obligations: "you" means the reader (the person the document is addressed to, such as the tenant, borrower or policyholder). "other side" means the landlord, lender, insurer or company. At most 8, most important first.
+- obligations: "you" means the reader (the person the document is addressed to, such as the tenant, borrower or policyholder). "other side" means the landlord, lender, insurer or company. Only things a side MUST do. A right ("may terminate", "may enter") is not a duty. Include duties of the other side only if the document states them. At most 8, most important first.
 - says_vs_means: at most 6 clauses people most often misread (hard words, exceptions, one-sided terms). Skip clauses that are already plain.
 - If a list has nothing, return an empty list.
 
