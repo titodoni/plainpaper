@@ -28,12 +28,12 @@ const toAscii = (s) =>
   }).join("");
 const numbersIn = (s) => toAscii(s).replace(/(\d),(?=\d)/g, "$1").match(/\d+(?:\.\d+)?/g) ?? [];
 
-// Retries when the model service is busy (HTTP 502), which happens when many calls run at once.
+// Retries when the model service is busy (HTTP 502, or 400 with a "busy" message from analyze), which happens when many calls run at once.
 async function post(path, body, tries = 8) {
   const res = await fetch(base + path, { method: "POST", ...body });
   const json = await res.json().catch(() => ({}));
   if (res.ok) return json;
-  if (res.status === 502 && tries > 1) {
+  if ((res.status === 502 || /busy/i.test(json.error ?? "")) && tries > 1) {
     await new Promise((r) => setTimeout(r, 8000));
     return post(path, body, tries - 1);
   }
@@ -55,11 +55,10 @@ async function runAll(text, l) {
     f.set("lang", l);
     return f;
   };
-  const [a, b, c] = await Promise.all([
-    post("/api/analyze", { body: form() }),
-    post("/api/risks", asJson({ text, lang: l })),
-    post("/api/chat", asJson({ text, lang: l, question, history: [] })),
-  ]);
+  // One call at a time: the model service rate-limits when calls run in parallel.
+  const a = await post("/api/analyze", { body: form() });
+  const b = await post("/api/risks", asJson({ text, lang: l }));
+  const c = await post("/api/chat", asJson({ text, lang: l, question, history: [] }));
   return { a, b, c };
 }
 
