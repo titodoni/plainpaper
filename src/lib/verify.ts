@@ -7,13 +7,18 @@ export function normalizeText(s: string): string {
     .toLowerCase()
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/[\u201c\u201d]/g, '"')
-    .replace(/-\s*\n\s*/g, "") // join words hyphenated across lines
+    .replace(/[-\u2010\u2011]\s*\n\s*/g, "") // word split across lines
+    .replace(/[-\u2010\u2011\u00ad]/g, "") // "pre-existing", "pre-\nexisting" and "preexisting" all match
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 }
 
 /** True when the quote appears in the source (exact after normalising, or at least `threshold` of its words in order). */
 export function quoteInSource(quote: string, source: string, threshold = 0.9): boolean {
+  // A quote joined with "..." is accepted when every piece is in the source.
+  const pieces = quote.split(/\.{3,}|\u2026/).filter((p) => normalizeText(p).length >= 8);
+  if (pieces.length > 1) return pieces.every((p) => quoteInSource(p, source, threshold));
+
   const q = normalizeText(quote);
   if (q.length < 8) return false;
   const s = normalizeText(source);
