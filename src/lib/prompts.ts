@@ -26,6 +26,8 @@ LANGUAGE RULES for Hindi (these override anything above about wording):
 - The summary must name what the document is, the main amount and the main deadline, when the document has them.
 - Amounts: use only an amount that is written in the document. Never add or subtract amounts to make a new total ("how_much" is the amount as the document gives it).
 - Examples of time limits: "5th day of every month" becomes "हर महीने की 5 तारीख"; "at least 90 days before the expiry date" becomes "खत्म होने की तारीख से कम से कम 90 दिन पहले"; "On or before 28/12/2026" becomes "28/12/2026 तक या उससे पहले". Never copy such English phrases as they are.
+- Do not turn a period into calendar dates. If the document says "first 6 months", write "पहले 6 महीने" and do not work out dates yourself.
+- Keep the JSON field names exactly as given in English and fill every field the schema asks for.
 - Names stay as in the document. Do not translate them.
 - Every text field that is read by the reader must be in Hindi, including "by_when", "date", "title", "item" and "why_it_matters". Translate the time limit words (for example "within 15 days of taking possession" becomes "घर मिलने के 15 दिन के अंदर") but keep every digit and date exactly. Only "quote" stays in English, and gap "question" and "keywords" stay in English.`,
   gu: `
@@ -38,6 +40,8 @@ LANGUAGE RULES for Gujarati (these override anything above about wording):
 - The summary must name what the document is, the main amount and the main deadline, when the document has them.
 - Amounts: use only an amount that is written in the document. Never add or subtract amounts to make a new total ("how_much" is the amount as the document gives it).
 - Examples of time limits: "5th day of every month" becomes "દર મહિનાની 5 તારીખ"; "at least 90 days before the expiry date" becomes "પૂરું થવાની તારીખથી ઓછામાં ઓછા 90 દિવસ પહેલાં"; "On or before 28/12/2026" becomes "28/12/2026 સુધી અથવા તે પહેલાં". Never copy such English phrases as they are.
+- Do not turn a period into calendar dates. If the document says "first 6 months", write "પહેલા 6 મહિના" and do not work out dates yourself.
+- Keep the JSON field names exactly as given in English and fill every field the schema asks for.
 - Names stay as in the document. Do not translate them.
 - Every text field that is read by the reader must be in Gujarati, including "by_when", "date", "title", "item" and "why_it_matters". Translate the time limit words (for example "within 15 days of taking possession" becomes "કબજો મળ્યાના 15 દિવસમાં") but keep every digit and date exactly. Only "quote" stays in English, and gap "question" and "keywords" stay in English.`,
 };
