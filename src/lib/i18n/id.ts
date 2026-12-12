@@ -22,9 +22,9 @@ export const id: Dict = {
   "up.pasteMore": "Tempel sedikit lagi teksnya (minimal 40 karakter).",
   "up.cancel": "Batal",
   "up.explain": "Jelaskan teks ini",
-  "up.samples": "Tidak bawa kertasnya? Coba contoh",
+  "up.samples": "Belum ada dokumen? Coba contoh",
   "up.privacy":
-    "Kami tidak menyimpan dokumen Anda. Dokumen dikirim ke layanan AI (Google Gemini, atau Groq saat Gemini sibuk) untuk dibaca, lalu dilupakan.",
+    "Kami tidak menyimpan dokumen Anda. Dokumen dikirim ke layanan AI (Google Gemini, atau Groq saat Gemini sibuk) untuk dibaca, lalu langsung dihapus.",
   "sample.rent": "Sewa",
   "sample.rent.long": "Coba perjanjian sewa",
   "sample.school": "Uang sekolah",
@@ -46,7 +46,7 @@ export const id: Dict = {
   "prog.s3": "Mencocokkan setiap baris dengan aslinya",
   "prog.s4": "Menulisnya dalam bahasa Anda",
   "prog.done": "(selesai)",
-  "prog.now": "(sedang)",
+  "prog.now": "(sedang berjalan)",
   "prog.long": "Dokumen yang panjang butuh waktu lebih lama.",
 
   "res.copy": "Salin ringkasan",
@@ -61,9 +61,9 @@ export const id: Dict = {
   "tab.details": "Semua rincian",
   "todo.empty": "Kami tidak menemukan tanggal atau langkah di dokumen ini.",
   "notice.scanOne":
-    "Halaman {pages} tidak berisi teks yang bisa dibaca (mungkin hasil pindai), jadi dilewati. Tambahkan foto halaman itu agar ikut terbaca.",
+    "Halaman {pages} tidak berisi teks yang bisa dibaca (mungkin hasil scan), jadi dilewati. Tambahkan foto halaman itu agar ikut terbaca.",
   "notice.scanMany":
-    "Halaman {pages} tidak berisi teks yang bisa dibaca (mungkin hasil pindai), jadi dilewati. Tambahkan foto halaman-halaman itu agar ikut terbaca.",
+    "Halaman {pages} tidak berisi teks yang bisa dibaca (mungkin hasil scan), jadi dilewati. Tambahkan foto halaman-halaman itu agar ikut terbaca.",
   "notice.incomplete": "Kami belum bisa memeriksa semua halaman. Mungkin ada peringatan yang terlewat. Coba lagi untuk memeriksa seluruh dokumen.",
 
   "keys.aria": "Poin penting",
@@ -82,9 +82,9 @@ export const id: Dict = {
   "sum.noSpeech": "Fitur membacakan tidak tersedia di browser ini.",
   "sum.noVoice": "Perangkat ini tidak punya suara {lang}, jadi kami tidak bisa membacakannya.",
 
-  "ins.high1": "Dokumen ini punya 1 syarat berisiko tinggi. Lebih dari {p}% dari {d} dokumen yang dibaca di sini punya lebih sedikit.",
-  "ins.highN": "Dokumen ini punya {n} syarat berisiko tinggi. Lebih dari {p}% dari {d} dokumen yang dibaca di sini punya lebih sedikit.",
-  "ins.none": "Tidak ada syarat berisiko tinggi. Itu juga berlaku untuk {p}% dari {d} dokumen yang dibaca di sini.",
+  "ins.high1": "Dokumen ini punya 1 syarat berisiko tinggi—lebih banyak dibanding {p}% dari {d} dokumen yang dibaca di sini.",
+  "ins.highN": "Dokumen ini punya {n} syarat berisiko tinggi—lebih banyak dibanding {p}% dari {d} dokumen yang dibaca di sini.",
+  "ins.none": "Tidak ada syarat berisiko tinggi—sama seperti {p}% dari {d} dokumen yang dibaca di sini.",
   "ins.one": "Anda salah satu dari {d} orang yang dokumennya sudah dijelaskan di sini.",
 
   "watch.title": "Waspada",
@@ -97,7 +97,7 @@ export const id: Dict = {
   "gaps.ask": "Tanyakan: ",
   "check.title": "Daftar langkah Anda",
   "check.count": "{n} dari {total} selesai",
-  "check.progress": "Kemajuan daftar langkah",
+  "check.progress": "Progres daftar langkah",
   "dates.title": "Tanggal yang perlu diingat",
   "dates.miss": "Kalau terlewat: {what}",
 
@@ -119,7 +119,7 @@ export const id: Dict = {
   "det.retry": "Coba lagi",
   "det.empty": "Tidak ada rincian tambahan di dokumen ini.",
   "det.facts": "Fakta utama",
-  "det.amounts": "Jumlah uang",
+  "det.amounts": "Biaya & nominal",
   "det.duties": "Kewajiban Anda dan kewajiban pihak lain",
   "det.youMust": "Anda wajib",
   "det.theyMust": "Pihak lain wajib",
@@ -131,7 +131,7 @@ export const id: Dict = {
   "err.title": "Kami tidak bisa menyelesaikannya",
   "err.hint": "Anda bisa mencoba lagi di bawah, atau buka contoh untuk melihat cara kerjanya.",
   "err.offline": "Sepertinya Anda sedang offline. Periksa koneksi lalu coba lagi.",
-  "err.generic": "Ada masalah di pihak kami. Coba lagi.",
+  "err.generic": "Terjadi kendala di sistem kami. Coba lagi.",
   "err.photo": "Kami tidak bisa membaca foto ini. Coba foto yang lebih jelas, kertas rata dan cukup terang.",
   "err.file": "Kami tidak bisa membaca file ini.",
   "err.risks": "Tidak bisa memeriksa syarat yang berisiko.",
@@ -158,7 +158,7 @@ export const id: Dict = {
   "stats.left": "hal yang tidak disebut dokumen",
   "stats.refused": "kali kami menjawab \"dokumen tidak menyebutkannya\" daripada menebak",
   "stats.languages": "Bahasa",
-  "stats.kinds": "Dokumen yang dibawa orang",
+  "stats.kinds": "Jenis dokumen yang sering dicek",
   "kind.rent": "Sewa",
   "kind.school": "Sekolah",
   "kind.insurance": "Asuransi",
