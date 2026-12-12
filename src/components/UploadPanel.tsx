@@ -159,7 +159,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
                 title={t(`sample.${s.key}.long`)}
                 className="inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-full border border-brand bg-brand-soft px-3.5 text-sm font-semibold text-brand-dark transition hover:bg-card disabled:opacity-60 lg:px-3 lg:text-[0.8125rem]"
               >
-                <Icon name="file" size={15} className="lg:hidden" />
+                <Icon name="file" size={15} />
                 <span className="truncate">{t(`sample.${s.key}`)}</span>
               </button>
             ))}

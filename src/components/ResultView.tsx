@@ -117,9 +117,9 @@ export default function ResultView(p: Props) {
             {t(p.emptyPages.length === 1 ? "notice.scanOne" : "notice.scanMany", { pages: p.emptyPages.join(", ") })}
           </Notice>
         )}
+        <SummaryCard summary={r.plain_summary} lang={p.lang} />
         <KeyCards r={r} />
         <ResultInsight high={high} ready={!!p.risks} />
-        <SummaryCard summary={r.plain_summary} lang={p.lang} />
       </div>
 
       <div role="tabpanel" id="panel-watch" aria-labelledby="tab-watch" className={panel(1)}>
