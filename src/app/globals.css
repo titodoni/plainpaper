@@ -160,7 +160,6 @@ summary:focus-visible { border-radius: 6px; }
 .draw path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw .35s ease forwards; }
 
 .dotty { width: 7px; height: 7px; border-radius: 50%; background: #a9a395; animation: dots 1.1s infinite; }
-.drop:hover .bob, .drop.over .bob { animation: bob 1s ease-in-out infinite; }
 .rise { animation: rise .5s cubic-bezier(.2,.8,.3,1) both; }
 .fade { animation: fade .3s ease; }
 .pop { animation: pop .3s cubic-bezier(.2,.8,.3,1) both; }
@@ -171,7 +170,6 @@ summary:focus-visible { border-radius: 6px; }
 @keyframes hl { to { background-size: 100% 100%; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes bob { 50% { transform: translateY(-6px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -228,3 +226,13 @@ summary:focus-visible { border-radius: 6px; }
   .desk-bg::before, .desk-bg::after { width: 140px; height: 180px; }
 }
 @media print { .desk-bg::before, .desk-bg::after { display: none; } }
+
+/* Upload zone art: nothing leaves the box, so nothing is clipped. */
+.drop-art { height: clamp(56px, 15vh, 112px); width: auto; overflow: visible; }
+.drop-art .paper-lift { transition: transform .35s cubic-bezier(.3, .8, .3, 1); }
+.drop-art .hl-bar { transform-box: fill-box; transform-origin: left; transform: scaleX(.3); transition: transform .5s ease; }
+.drop-art .tray { transition: fill .2s; }
+.drop:hover .paper-lift, .drop.over .paper-lift, .drop:focus-visible .paper-lift { transform: translateY(-9px); }
+.drop:hover .hl-bar, .drop.over .hl-bar, .drop:focus-visible .hl-bar { transform: scaleX(1); }
+.drop.over .tray { fill: #cfeae5; }
+@media (prefers-reduced-motion: reduce) { .drop-art .hl-bar { transform: scaleX(1); } }

@@ -14,6 +14,22 @@ type Props = {
   onSample: (file: string) => void;
 };
 
+/** A sheet of paper in a tray. On hover or drag it lifts out and the highlighter sweeps across a line. */
+function DropArt() {
+  return (
+    <svg className="drop-art" viewBox="0 0 120 100" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <g className="paper-lift">
+        <path d="M34 14h34l18 18v50H34z" fill="#fff" stroke="#d9d3c7" strokeWidth="2" />
+        <path d="M68 14v18h18" stroke="#d9d3c7" strokeWidth="2" />
+        <path d="M42 30h18M42 42h36M42 54h30" stroke="#e1dccf" strokeWidth="4" />
+        <rect className="hl-bar" x="40" y="60" width="42" height="8" rx="2" fill="#ffe27a" />
+      </g>
+      <path className="tray" d="M16 58h88v26a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#e6f4f1" stroke="#0f766e" strokeWidth="2" />
+      <path d="M60 82V68M53 74l7-7 7 7" stroke="#0f766e" strokeWidth="3" />
+    </svg>
+  );
+}
+
 /** "Try a school fee circular" becomes "School fee": short enough to sit three to a row. */
 function shortName(label: string): string {
   const t = label.replace(/^Try an? /, "").replace(/ (agreement|circular|policy|excerpt)$/i, "");
@@ -105,15 +121,14 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
           }}
           onDragLeave={() => setOver(false)}
           onDrop={drop}
-          className={`drop group flex min-h-44 flex-1 flex-col overflow-hidden lg:min-h-0 items-center justify-center gap-2 rounded-xl border-2 border-dashed p-5 text-center transition duration-200 disabled:opacity-60 ${
-            over ? "over -translate-y-1 border-brand bg-brand-soft" : "border-muted/40 bg-paper hover:-translate-y-1 hover:border-brand hover:bg-brand-soft"
+          className={`drop group flex min-h-44 flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border p-5 text-center transition-colors duration-200 disabled:opacity-60 lg:min-h-0 ${
+            over ? "over border-brand bg-brand-soft" : "border-line bg-paper hover:border-brand hover:bg-brand-soft"
           }`}
         >
-          <span className="bob grid h-14 w-14 place-items-center rounded-full bg-brand-soft text-brand group-hover:bg-card">
-            <Icon name="upload" size={26} />
-          </span>
-          <span className="text-lg font-bold">Drop a PDF or photos here, or choose files</span>
-          <span className="text-sm text-muted">PDF or photo, up to 50 pages, 20 MB.</span>
+          <DropArt />
+          <span className="mt-2 text-lg font-bold leading-snug">Drop a PDF or photos here</span>
+          <span className="font-semibold text-brand-dark">or click to choose files</span>
+          <span className="short-hide mt-1 text-sm text-muted">PDF or photo, up to 50 pages, 20 MB.</span>
         </button>
       )}
 
