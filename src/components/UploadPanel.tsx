@@ -14,6 +14,12 @@ type Props = {
   onSample: (file: string) => void;
 };
 
+/** "Try a school fee circular" becomes "School fee": short enough to sit three to a row. */
+function shortName(label: string): string {
+  const t = label.replace(/^Try an? /, "").replace(/ (agreement|circular|policy|excerpt)$/i, "");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, onPasted, onSample }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const photoRef = useRef<HTMLInputElement>(null);
@@ -49,7 +55,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
   );
 
   return (
-    <section className="flex min-h-0 flex-1 flex-col gap-3" aria-label="Your document">
+    <section className="flex min-h-0 flex-1 flex-col gap-3 lg:overflow-hidden" aria-label="Your document">
       <input
         ref={fileRef}
         type="file"
@@ -68,7 +74,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
       {photoInput(photoRef, { multiple: true })}
 
       {showPaste ? (
-        <div id="paste-area" className="fade flex min-h-48 flex-1 flex-col">
+        <div id="paste-area" className="fade flex min-h-48 flex-1 flex-col lg:min-h-0">
           <label className="text-sm font-semibold text-muted" htmlFor="paste">
             Text of your document
           </label>
@@ -77,7 +83,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
             autoFocus
             value={text}
             onChange={(e) => onText(e.target.value)}
-            className="mt-1 min-h-40 w-full flex-1 resize-none rounded-xl border border-line bg-paper p-3"
+            className="mt-1 min-h-40 w-full flex-1 resize-none rounded-xl lg:min-h-0 border border-line bg-paper p-3"
             placeholder="Paste the text of your document here"
           />
           {text.trim().length < 40 && text.length > 0 && (
@@ -95,7 +101,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
           }}
           onDragLeave={() => setOver(false)}
           onDrop={drop}
-          className={`drop group flex min-h-44 flex-1 flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-5 text-center transition duration-200 disabled:opacity-60 ${
+          className={`drop group flex min-h-44 flex-1 flex-col overflow-hidden lg:min-h-0 items-center justify-center gap-2 rounded-xl border-2 border-dashed p-5 text-center transition duration-200 disabled:opacity-60 ${
             over ? "over -translate-y-1 border-brand bg-brand-soft" : "border-muted/40 bg-paper hover:-translate-y-1 hover:border-brand hover:bg-brand-soft"
           }`}
         >
@@ -143,19 +149,24 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
       )}
 
       {!showPaste && (
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <span className="w-full text-center text-sm font-semibold text-muted">No paper with you? Try a sample</span>
-          {SAMPLES.map((s) => (
-            <button
-              type="button"
-              key={s.file}
-              onClick={() => onSample(s.file)}
-              disabled={disabled}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-brand bg-brand-soft px-3.5 text-sm font-semibold text-brand-dark transition hover:bg-card disabled:opacity-60"
-            >
-              <Icon name="file" size={15} /> {s.label.replace(/^Try an? /, "").replace(/^./, (c) => c.toUpperCase())}
-            </button>
-          ))}
+        <div className="flex flex-col gap-2">
+          <span className="short-hide text-center text-sm font-semibold text-muted">No paper with you? Try a sample</span>
+          <div className="flex flex-wrap justify-center gap-2 lg:flex-nowrap">
+            {SAMPLES.map((s) => (
+              <button
+                type="button"
+                key={s.file}
+                onClick={() => onSample(s.file)}
+                disabled={disabled}
+                aria-label={s.label}
+                title={s.label}
+                className="inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-full border border-brand bg-brand-soft px-3.5 text-sm font-semibold text-brand-dark transition hover:bg-card disabled:opacity-60 lg:px-3 lg:text-[0.8125rem]"
+              >
+                <Icon name="file" size={15} className="lg:hidden" />
+                <span className="truncate">{shortName(s.label)}</span>
+              </button>
+            ))}
+          </div>
         </div>
       )}
 

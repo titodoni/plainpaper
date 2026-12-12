@@ -172,7 +172,7 @@ export default function Analyzer() {
   const hero = (
     <>
       <h1 className="display max-w-[20ch] text-balance">Understand any official paper. In your language.</h1>
-      <p className="mt-3 max-w-[40ch] text-lg text-muted">
+      <p className="hero-tag mt-3 max-w-[40ch] text-lg text-muted">
         Upload it, take a photo, or paste the text. We explain it in plain words, flag risky terms, and show the exact line behind every answer.
       </p>
     </>
@@ -293,7 +293,7 @@ function Pane({
       </h2>
       <div
         className={`flex min-h-0 flex-1 flex-col ${
-          flush ? "" : `gap-3 p-4 lg:overflow-auto ${bare ? "max-lg:p-0" : ""}`
+          flush ? "" : `gap-3 p-4 lg:overflow-hidden ${bare ? "max-lg:p-0" : ""}`
         }`}
       >
         {children}
@@ -304,7 +304,7 @@ function Pane({
 
 function EmptyArt() {
   return (
-    <svg className="mb-3 h-auto w-28" viewBox="0 0 160 120" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="hero-art mb-3 h-auto w-28" viewBox="0 0 160 120" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="38" y="10" width="84" height="100" rx="6" fill="#fff" stroke="#d9d3c7" strokeWidth="2" />
       <path d="M52 34h40M52 48h56M52 62h30" stroke="#e1dccf" strokeWidth="5" />
       <rect x="44" y="70" width="60" height="9" rx="2" fill="#ffe27a" />
