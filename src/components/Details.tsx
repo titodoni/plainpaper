@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { DetailsData } from "@/lib/details";
+import { useT } from "./LangProvider";
 
 export type { DetailsData } from "@/lib/details";
 
@@ -18,23 +19,25 @@ function Chip({ children, tone = "amber" }: { children: ReactNode; tone?: "amber
 }
 
 function Verified({ checked }: { checked: boolean }) {
+  const t = useT();
   return checked ? (
     <span className="text-sm font-medium text-green">
-      <span aria-hidden>✓ </span>Checked against your document
+      <span aria-hidden>✓ </span>{t("quote.checked")}
     </span>
   ) : (
     <span className="text-sm font-medium text-amber">
-      <span aria-hidden>! </span>Please check this line yourself
+      <span aria-hidden>! </span>{t("quote.unchecked")}
     </span>
   );
 }
 
 function Quote({ quote, checked }: { quote: string; checked: boolean }) {
+  const t = useT();
   if (!quote) return null;
   return (
     <details className="mt-2">
       <summary className="flex min-h-12 cursor-pointer items-center text-base font-medium text-brand">
-        See the exact line
+        {t("quote.see")}
       </summary>
       <blockquote className="mt-1 rounded-lg bg-mark/60 px-3 py-2 text-base text-ink">&ldquo;{quote}&rdquo;</blockquote>
       <p className="mt-1 mb-2">
@@ -59,6 +62,7 @@ const Card = ({ children }: { children: ReactNode }) => (
 );
 
 export default function Details({ data }: { data: DetailsData }) {
+  const t = useT();
   const mine = data.obligations.filter((o) => o.who === "you");
   const theirs = data.obligations.filter((o) => o.who !== "you");
   const empty =
@@ -67,9 +71,9 @@ export default function Details({ data }: { data: DetailsData }) {
   return (
     <div className="rounded-xl border border-line bg-card">
       <div>
-        {empty && <p className="px-4 py-4 text-muted">No extra details were found in this document.</p>}
+        {empty && <p className="px-4 py-4 text-muted">{t("det.empty")}</p>}
 
-        <Section title="Key facts" count={data.key_facts.length}>
+        <Section title={t("det.facts")} count={data.key_facts.length}>
           <ul className="space-y-3">
             {data.key_facts.map((f, i) => (
               <Card key={i}>
@@ -81,7 +85,7 @@ export default function Details({ data }: { data: DetailsData }) {
           </ul>
         </Section>
 
-        <Section title="Amounts" count={data.amounts.length}>
+        <Section title={t("det.amounts")} count={data.amounts.length}>
           <ul className="space-y-3">
             {data.amounts.map((a, i) => (
               <Card key={i}>
@@ -91,7 +95,7 @@ export default function Details({ data }: { data: DetailsData }) {
                 </p>
                 {a.consequence && (
                   <p className="mt-2">
-                    <span className="font-semibold">If not paid: </span>
+                    <span className="font-semibold">{t("det.ifNotPaid")}</span>
                     {a.consequence}
                   </p>
                 )}
@@ -101,10 +105,10 @@ export default function Details({ data }: { data: DetailsData }) {
           </ul>
         </Section>
 
-        <Section title="Your duties and their duties" count={data.obligations.length}>
+        <Section title={t("det.duties")} count={data.obligations.length}>
           {[
-            { heading: "You must", items: mine },
-            { heading: "The other side must", items: theirs },
+            { heading: t("det.youMust"), items: mine },
+            { heading: t("det.theyMust"), items: theirs },
           ].map(
             (g) =>
               g.items.length > 0 && (
@@ -128,16 +132,16 @@ export default function Details({ data }: { data: DetailsData }) {
           )}
         </Section>
 
-        <Section title="What it says / What it means" count={data.says_vs_means.length}>
+        <Section title={t("det.saysMeans")} count={data.says_vs_means.length}>
           <ul className="space-y-3">
             {data.says_vs_means.map((m, i) => (
               <li key={i} className="grid gap-2 md:grid-cols-2 md:gap-4">
                 <div className="rounded-xl bg-paper p-3 text-muted">
-                  <p className="mb-1 text-sm font-semibold uppercase tracking-wide">What it says</p>
+                  <p className="mb-1 text-sm font-semibold uppercase tracking-wide">{t("det.says")}</p>
                   <p>&ldquo;{m.quote}&rdquo;</p>
                 </div>
                 <div className="rounded-xl bg-brand-soft p-3 text-ink">
-                  <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-brand-dark">What it means</p>
+                  <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-brand-dark">{t("det.means")}</p>
                   <p>{m.plain_meaning}</p>
                   <p className="mt-2">
                     <Verified checked={m.checked} />

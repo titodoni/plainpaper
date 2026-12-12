@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { InputError, MAX_BYTES, textFromPdf } from "@/lib/extract";
 import { generateJson, GeminiError } from "@/lib/gemini";
-import { promptTranscribe } from "@/lib/prompts";
+import { promptTranscribe } from "@/lib/prompts/transcribe";
 
 export const maxDuration = 60;
 

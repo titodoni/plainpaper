@@ -24,3 +24,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **One component per file** in `src/components/`. A component that needs a second component's state is a sign to split or lift, not to merge.
 - **Pure logic is testable logic.** Keep text, window, merge and verification code free of network calls so `npm test` covers it.
 - Before you add to an existing file, ask whether the new code is a new responsibility. If yes, make a new file.
+- **Interface words live in the dictionaries.** Never write user-facing text in a component. Add the key to `src/lib/i18n/en.ts`, then to `hi.ts`, `gu.ts` and `id.ts` (TypeScript fails if one is missing) and use `t("key")` from `useT()`.

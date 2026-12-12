@@ -36,9 +36,9 @@ export const LANGS = [
 
 export type LangCode = (typeof LANGS)[number]["code"];
 
-/** Add a sample here and it shows up as a button on the home screen. */
+/** Add a sample here and it shows up as a button on the home screen. `key` names its words in the dictionary (sample.<key>). */
 export const SAMPLES = [
-  { label: "Try a rent agreement", file: "/samples/rent-agreement.pdf" },
-  { label: "Try a school fee circular", file: "/samples/school-fee-circular.pdf" },
-  { label: "Try a health insurance policy", file: "/samples/health-insurance-excerpt.pdf" },
-];
+  { key: "rent", file: "/samples/rent-agreement.pdf" },
+  { key: "school", file: "/samples/school-fee-circular.pdf" },
+  { key: "insurance", file: "/samples/health-insurance-excerpt.pdf" },
+] as const;

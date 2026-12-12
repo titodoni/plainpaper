@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { generateJson, GeminiError } from "@/lib/gemini";
 import { InputError, MAX_BYTES, textFromPdf } from "@/lib/extract";
-import { LANGUAGES, promptCallA, type LangCode } from "@/lib/prompts";
+import { LANGUAGES, type LangCode } from "@/lib/prompts/languages";
+import { promptCallA } from "@/lib/prompts/call-a";
 import { checkItem } from "@/lib/verify";
 import { detectKind } from "@/lib/rubrics";
 import { bump, kindOf, record } from "@/lib/stats";

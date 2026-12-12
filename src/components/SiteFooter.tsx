@@ -1,8 +1,12 @@
+"use client";
+
+import { useT } from "./LangProvider";
 import { Logo } from "./Logo";
 
 const YEAR = 2026;
 
 export function SiteFooter() {
+  const t = useT();
   return (
     <footer className="site-footer">
       <div className="wrap site-footer__inner">
@@ -14,10 +18,10 @@ export function SiteFooter() {
               asmorodonitito.my.id
             </a>
           </span>
-          <span>Built for the Edvinci AI Hackathon {YEAR}</span>
+          <span>{t("foot.built", { year: YEAR })}</span>
           <span>
             <a href="https://github.com/titodoni/plainpaper" rel="noopener">
-              Source code on GitHub
+              {t("foot.source")}
             </a>
           </span>
         </p>

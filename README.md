@@ -27,6 +27,7 @@ Anyone who receives a rental agreement, a school fee circular, an insurance poli
 | **Ask this document** | Scope-locked chat. Every answer shows the line it comes from. Off-topic questions are declined, and if the document does not answer, the app says so. |
 | **Show all details** | Key facts, amounts and consequences, duties on each side, and what a clause says versus what it means. |
 | **Copy summary** | WhatsApp-ready text for family. |
+| **Your language, everywhere** | Pick English, Hindi, Gujarati or Indonesian and the whole interface changes, not only the explanation. |
 
 Photos work too: take a picture of a printed page and PlainPaper reads the text first, then analyses it.
 

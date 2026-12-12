@@ -1,10 +1,12 @@
 import Chip from "./Chip";
+import { useT } from "./LangProvider";
 import QuoteLine from "./QuoteLine";
 import type { Result } from "./types";
 
 type Props = { actions: Result["actions"]; done: Record<number, boolean>; onToggle: (i: number, v: boolean) => void };
 
 export default function Checklist({ actions, done, onToggle }: Props) {
+  const t = useT();
   const total = actions.length;
   if (total === 0) return null;
   const count = actions.filter((_, i) => done[i]).length;
@@ -12,15 +14,15 @@ export default function Checklist({ actions, done, onToggle }: Props) {
     <section className="card" aria-labelledby="check-h">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <h2 id="check-h" className="sec-h">
-          Your checklist
+          {t("check.title")}
         </h2>
         <p className="text-sm font-semibold text-muted" aria-live="polite">
-          {count} of {total} done
+          {t("check.count", { n: count, total })}
         </p>
       </div>
       <div
         role="progressbar"
-        aria-label="Checklist progress"
+        aria-label={t("check.progress")}
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={count}

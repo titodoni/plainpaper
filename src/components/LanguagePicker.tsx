@@ -1,11 +1,13 @@
+import { useT } from "./LangProvider";
 import { LANGS, type LangCode } from "./types";
 
 /** Segmented control. Real radio inputs underneath, so the keyboard and screen readers work as before. */
 export default function LanguagePicker({ lang, onChange }: { lang: LangCode; onChange: (l: LangCode) => void }) {
+  const t = useT();
   const idx = Math.max(0, LANGS.findIndex((l) => l.code === lang));
   return (
     <fieldset className="min-w-0">
-      <legend className="sr-only">Explain it in</legend>
+      <legend className="sr-only">{t("lang.legend")}</legend>
       <div className="relative grid grid-cols-4 rounded-full bg-[#efebe3] p-[3px]">
         <span
           aria-hidden="true"

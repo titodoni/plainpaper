@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { generateJson, GeminiError } from "@/lib/gemini";
-import { LANGUAGES, NOT_SAID, promptChat, type LangCode } from "@/lib/prompts";
+import { LANGUAGES, NOT_SAID, type LangCode } from "@/lib/prompts/languages";
+import { promptChat } from "@/lib/prompts/chat";
 import { quoteInSource } from "@/lib/verify";
 import { relevantExcerpt } from "@/lib/excerpt";
 import { record } from "@/lib/stats";

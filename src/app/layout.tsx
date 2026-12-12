@@ -9,6 +9,9 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import "./brand.css";
+import "./desk.css";
+import LangProvider from "@/components/LangProvider";
+import SkipLink from "@/components/SkipLink";
 import { SiteFooter } from "@/components/SiteFooter";
 
 const latin = Noto_Sans({ variable: "--font-latin", subsets: ["latin"], display: "swap" });
@@ -47,14 +50,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${latin.variable} ${deva.variable} ${guj.variable} ${serif.variable} ${serifDeva.variable} ${serifGuj.variable}`}>
       <body className="flex min-h-screen flex-col lg:h-dvh lg:overflow-hidden">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-3 focus:font-bold focus:text-white"
-        >
-          Skip to content
-        </a>
-        {children}
-        <SiteFooter />
+        <LangProvider>
+          <SkipLink />
+          {children}
+          <SiteFooter />
+        </LangProvider>
       </body>
     </html>
   );

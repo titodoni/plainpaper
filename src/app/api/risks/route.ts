@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { GeminiError } from "@/lib/gemini";
 import { huntRisks } from "@/lib/hunt";
-import { LANGUAGES, type LangCode } from "@/lib/prompts";
+import { LANGUAGES, type LangCode } from "@/lib/prompts/languages";
 import { record } from "@/lib/stats";
 
 export const maxDuration = 60;

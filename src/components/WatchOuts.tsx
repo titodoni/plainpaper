@@ -1,4 +1,5 @@
 import Icon from "./Icon";
+import { useT } from "./LangProvider";
 import Notice from "./Notice";
 import QuoteLine from "./QuoteLine";
 import { SkeletonCard } from "./Skeleton";
@@ -8,24 +9,25 @@ type Props = { risks: Risks | null; busy: boolean; error: string };
 
 /** Compact tiles, high risk first. Wide areas show two tiles per row. */
 export default function WatchOuts({ risks, busy, error }: Props) {
-  if (busy && !risks) return <SkeletonCard title="Watch out" lines={3} />;
+  const t = useT();
+  if (busy && !risks) return <SkeletonCard title={t("watch.title")} lines={3} />;
 
   const items = [...(risks?.watch_outs ?? [])].sort((a, b) => (a.level === b.level ? 0 : a.level === "high" ? -1 : 1));
 
   return (
     <section className="card" aria-labelledby="watch-h">
       <h2 id="watch-h" className="sec-h">
-        Watch out
+        {t("watch.title")}
       </h2>
-      {risks?.incomplete && <Notice>We could not check every page just now. Some warnings may be missing. Try again to check the whole document.</Notice>}
+      {risks?.incomplete && <Notice>{t("notice.incomplete")}</Notice>}
       {error && (
         <p role="alert" className="mt-2 flex items-start gap-2 rounded-xl bg-red-soft p-3 text-red">
-          <Icon name="warn" /> <span>We could not check this part. {error}</span>
+          <Icon name="warn" /> <span>{t("watch.error", { error })}</span>
         </p>
       )}
       {risks && items.length === 0 && (
         <p className="mt-2 flex items-center gap-2 rounded-xl bg-green-soft p-3 font-semibold text-green">
-          <Icon name="check" /> We did not find unusual or risky terms.
+          <Icon name="check" /> {t("watch.none")}
         </p>
       )}
       <ul className="tile-grid mt-3">
@@ -38,7 +40,7 @@ export default function WatchOuts({ risks, busy, error }: Props) {
             >
               <p className={`flex items-center gap-1.5 text-sm font-bold ${high ? "text-red" : "text-amber"}`}>
                 <Icon name={high ? "warn" : "info"} size={18} />
-                {high ? "High risk" : "Check this"}
+                {high ? t("watch.high") : t("watch.check")}
               </p>
               <h3 className="mt-1 text-base font-bold leading-snug">{w.title}</h3>
               {w.why_it_matters && <p className="mt-1 text-[0.95rem] leading-relaxed">{w.why_it_matters}</p>}

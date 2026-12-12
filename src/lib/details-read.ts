@@ -2,8 +2,8 @@
 import { markChecked, mergeRawDetails, type DetailsData, type RawDetails } from "./details.ts";
 import { generateJson } from "./gemini.ts";
 import { pageCount } from "./pages.ts";
-import type { LangCode } from "./prompts.ts";
-import { promptCallC } from "./prompts-details.ts";
+import type { LangCode } from "./prompts/languages.ts";
+import { promptCallC } from "./prompts/details.ts";
 import { detectKind } from "./rubrics/index.ts";
 import { mapLimit, splitWindows } from "./windows.ts";
 

@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Details, { type DetailsData } from "./Details";
+import { useT } from "./LangProvider";
 
 type State = { status: "idle" | "loading" | "error" | "ready"; data?: DetailsData; error?: string };
 
 /** All the details of the document. Fetched the first time the tab is shown, then kept. */
 export default function DetailsPanel({ docText, lang, active }: { docText: string; lang: string; active: boolean }) {
+  const t = useT();
   const [state, setState] = useState<State>({ status: "idle" });
   const started = useRef(false);
 
@@ -37,11 +39,11 @@ export default function DetailsPanel({ docText, lang, active }: { docText: strin
   return (
     <section aria-labelledby="details-h" aria-live="polite">
       <h2 id="details-h" className="sec-h mb-3">
-        All the details
+        {t("det.title")}
       </h2>
       {state.status === "loading" && (
         <p className="flex items-center gap-2 text-muted">
-          <span className="step-dot run" aria-hidden="true" /> Getting all the details from your document…
+          <span className="step-dot run" aria-hidden="true" /> {t("det.loading")}
         </p>
       )}
       {state.status === "error" && (
@@ -52,7 +54,7 @@ export default function DetailsPanel({ docText, lang, active }: { docText: strin
             onClick={load}
             className="mt-2 min-h-12 rounded-xl border border-line bg-card px-5 font-semibold text-ink hover:border-brand"
           >
-            Try again
+            {t("det.retry")}
           </button>
         </div>
       )}
