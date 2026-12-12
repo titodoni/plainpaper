@@ -14,40 +14,72 @@ type Props = {
   onSample: (file: string) => void;
 };
 
+/** A sheet of paper in a tray. On hover or drag it lifts out and the highlighter sweeps across a line. */
+function DropArt() {
+  return (
+    <svg className="drop-art" viewBox="0 0 120 100" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <g className="paper-lift">
+        <path d="M34 14h34l18 18v50H34z" fill="#fff" stroke="#d9d3c7" strokeWidth="2" />
+        <path d="M68 14v18h18" stroke="#d9d3c7" strokeWidth="2" />
+        <path d="M42 30h18M42 42h36M42 54h30" stroke="#e1dccf" strokeWidth="4" />
+        <rect className="hl-bar" x="40" y="60" width="42" height="8" rx="2" fill="#ffe27a" />
+      </g>
+      <path className="tray" d="M16 58h88v26a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="#e6f4f1" stroke="#0f766e" strokeWidth="2" />
+      <path d="M60 82V68M53 74l7-7 7 7" stroke="#0f766e" strokeWidth="3" />
+    </svg>
+  );
+}
+
+/** "Try a school fee circular" becomes "School fee": short enough to sit three to a row. */
+function shortName(label: string): string {
+  const t = label.replace(/^Try an? /, "").replace(/ (agreement|circular|policy|excerpt)$/i, "");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
 export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, onPasted, onSample }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
-  const photoRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [showPaste, setShowPaste] = useState(false);
+
+  /** Photos go together as one document. Otherwise the first file is read as a PDF. */
+  function route(files: File[]) {
+    if (disabled || files.length === 0) return;
+    const photos = files.filter((f) => f.type.startsWith("image/"));
+    if (photos.length > 0) onPhotos(photos);
+    else onPdf(files[0]);
+  }
 
   function drop(e: React.DragEvent) {
     e.preventDefault();
     setOver(false);
-    const f = e.dataTransfer.files[0];
-    if (!f || disabled) return;
-    if (f.type.startsWith("image/")) onPhotos(Array.from(e.dataTransfer.files));
-    else onPdf(f);
+    route(Array.from(e.dataTransfer.files));
   }
 
+  const photoInput = (ref: React.RefObject<HTMLInputElement | null>, opts: { multiple?: boolean; capture?: "environment" }) => (
+    <input
+      ref={ref}
+      type="file"
+      accept="image/*"
+      multiple={opts.multiple}
+      capture={opts.capture}
+      className="hidden"
+      tabIndex={-1}
+      aria-hidden="true"
+      onChange={(e) => {
+        const files = Array.from(e.target.files ?? []);
+        e.target.value = "";
+        if (files.length) onPhotos(files);
+      }}
+    />
+  );
+
   return (
-    <section className="rounded-2xl border border-line bg-card p-5 sm:p-7" aria-label="Your document">
+    <section className="flex min-h-0 flex-1 flex-col gap-3 lg:overflow-hidden" aria-label="Your document">
       <input
         ref={fileRef}
         type="file"
-        accept="application/pdf"
-        className="hidden"
-        tabIndex={-1}
-        aria-hidden="true"
-        onChange={(e) => {
-          const f = e.target.files?.[0];
-          e.target.value = "";
-          if (f) onPdf(f);
-        }}
-      />
-      <input
-        ref={photoRef}
-        type="file"
-        accept="image/*"
+        accept="application/pdf,image/*"
         multiple
         className="hidden"
         tabIndex={-1}
@@ -55,99 +87,107 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
         onChange={(e) => {
           const files = Array.from(e.target.files ?? []);
           e.target.value = "";
-          if (files.length) onPhotos(files);
+          if (files.length) route(files);
         }}
       />
+      {/* Camera button opens the rear camera directly. The drop zone picks saved PDFs or photos. */}
+      {photoInput(cameraRef, { capture: "environment" })}
 
-      <div
-        onDragOver={(e) => {
-          e.preventDefault();
-          setOver(true);
-        }}
-        onDragLeave={() => setOver(false)}
-        onDrop={drop}
-        className={`flex flex-col gap-3 rounded-xl border-2 border-dashed p-4 text-center sm:p-8 ${
-          over ? "border-brand bg-brand-soft" : "border-muted/40 bg-paper"
-        }`}
-      >
-        <p className="hidden text-lg font-semibold sm:block">Drop a PDF here, or choose a file</p>
-        <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <button
-            type="button"
-            onClick={() => photoRef.current?.click()}
-            disabled={disabled}
-            className="order-1 inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-base font-bold whitespace-nowrap text-white hover:bg-brand-dark disabled:opacity-60 sm:order-2 sm:min-h-12 sm:border sm:border-brand sm:bg-brand-soft sm:text-base sm:text-brand-dark sm:hover:bg-brand-soft"
-          >
-            <Icon name="camera" /> Take or choose a photo
-          </button>
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            disabled={disabled}
-            className="order-2 inline-flex min-h-12 items-center whitespace-nowrap justify-center gap-2 rounded-xl border border-brand bg-card px-6 font-bold text-brand-dark hover:bg-brand-soft disabled:opacity-60 sm:order-1 sm:bg-brand sm:text-white sm:hover:bg-brand-dark"
-          >
-            <Icon name="file" /> Choose a PDF
-          </button>
+      {showPaste ? (
+        <div id="paste-area" className="fade flex min-h-48 flex-1 flex-col lg:min-h-0">
+          <label className="text-sm font-semibold text-muted" htmlFor="paste">
+            Text of your document
+          </label>
+          <textarea
+            id="paste"
+            autoFocus
+            value={text}
+            onChange={(e) => onText(e.target.value)}
+            className="mt-1 min-h-40 w-full flex-1 resize-none rounded-xl lg:min-h-0 border border-line bg-paper p-3"
+            placeholder="Paste the text of your document here"
+          />
+          {text.trim().length < 40 && text.length > 0 && (
+            <p className="mt-1 text-sm text-muted">Paste a little more text (at least 40 characters).</p>
+          )}
         </div>
-        <p className="text-sm text-muted">PDF or photo, up to 50 pages, 20 MB.</p>
-      </div>
-
-      <div className="mt-4">
+      ) : (
         <button
           type="button"
-          onClick={() => setShowPaste((v) => !v)}
-          aria-expanded={showPaste}
-          aria-controls="paste-area"
-          className="min-h-12 font-semibold text-brand-dark underline underline-offset-4"
+          disabled={disabled}
+          onClick={() => fileRef.current?.click()}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setOver(true);
+          }}
+          onDragLeave={() => setOver(false)}
+          onDrop={drop}
+          className={`drop group flex min-h-44 flex-1 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border p-5 text-center transition-colors duration-200 disabled:opacity-60 lg:min-h-0 ${
+            over ? "over border-brand bg-brand-soft" : "border-line bg-paper hover:border-brand hover:bg-brand-soft"
+          }`}
         >
-          {showPaste ? "Hide paste box" : "Paste text instead"}
+          <DropArt />
+          <span className="mt-2 text-lg font-bold leading-snug">Drop a PDF or photos here</span>
+          <span className="font-semibold text-brand-dark">or click to choose files</span>
+          <span className="short-hide mt-1 text-sm text-muted">PDF or photo, up to 50 pages, 20 MB.</span>
         </button>
-        {showPaste && (
-          <div id="paste-area">
-            <label className="block text-sm font-semibold text-muted" htmlFor="paste">
-              Text of your document
-            </label>
-            <textarea
-              id="paste"
-              value={text}
-              onChange={(e) => onText(e.target.value)}
-              rows={5}
-              className="mt-1 w-full rounded-xl border border-line bg-paper p-3"
-              placeholder="Paste the text of your document here"
-            />
-            <button
-              type="button"
-              onClick={onPasted}
-              disabled={disabled || text.trim().length < 40}
-              className="mt-2 min-h-12 w-full rounded-xl bg-brand px-4 font-bold text-white hover:bg-brand-dark disabled:opacity-50 sm:w-auto"
-            >
-              Explain this text
-            </button>
-            {text.trim().length < 40 && text.length > 0 && (
-              <p className="mt-1 text-sm text-muted">Paste a little more text (at least 40 characters).</p>
-            )}
-          </div>
-        )}
-      </div>
+      )}
 
-      <div className="mt-4 border-t border-line pt-4">
-        <p className="mb-2 text-sm font-semibold text-muted">No paper with you? Try a sample</p>
-        <div className="flex flex-wrap gap-2">
-          {SAMPLES.map((s) => (
-            <button
-              type="button"
-              key={s.file}
-              onClick={() => onSample(s.file)}
-              disabled={disabled}
-              className="min-h-12 rounded-full border border-brand bg-brand-soft px-4 text-sm font-semibold text-brand-dark hover:bg-card disabled:opacity-60"
-            >
-              {s.label}
-            </button>
-          ))}
+      {showPaste ? (
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => setShowPaste(false)} className="btn">
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={onPasted}
+            disabled={disabled || text.trim().length < 40}
+            className="btn btn-primary"
+          >
+            Explain this text
+          </button>
         </div>
-      </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => cameraRef.current?.click()} disabled={disabled} className="btn btn-primary">
+            <Icon name="camera" /> Take a photo
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowPaste(true)}
+            disabled={disabled}
+            aria-expanded={showPaste}
+            aria-controls="paste-area"
+            className="btn"
+          >
+            <Icon name="type" /> Paste text
+          </button>
+        </div>
+      )}
 
-      <p className="mt-4 text-sm text-muted">
+      {!showPaste && (
+        <div className="flex flex-col gap-2">
+          <span className="short-hide text-center text-sm font-semibold text-muted">No paper with you? Try a sample</span>
+          <div className="flex flex-wrap justify-center gap-2 lg:flex-nowrap">
+            {SAMPLES.map((s) => (
+              <button
+                type="button"
+                key={s.file}
+                onClick={() => onSample(s.file)}
+                disabled={disabled}
+                aria-label={s.label}
+                title={s.label}
+                className="inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-full border border-brand bg-brand-soft px-3.5 text-sm font-semibold text-brand-dark transition hover:bg-card disabled:opacity-60 lg:px-3 lg:text-[0.8125rem]"
+              >
+                <Icon name="file" size={15} className="lg:hidden" />
+                <span className="truncate">{shortName(s.label)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <p className="flex items-start gap-1.5 text-xs text-muted">
+        <Icon name="lock" size={14} className="mt-0.5" />
         We do not keep your document. It is sent to an AI service (Google Gemini, or Groq when Gemini is busy) to be read, then forgotten.
       </p>
     </section>

@@ -30,7 +30,7 @@ function Card({ c, wide }: { c: KeyCard; wide: boolean }) {
   const k = KINDS[c.kind] ?? KINDS.action;
   const when = c.kind === "deadline" ? relative(c.value) : null;
   return (
-    <div className={`flex flex-col rounded-2xl border p-5 md:p-6 ${wide ? "md:flex-row md:items-center md:gap-10" : ""} ${k.tone}`}>
+    <div className={`rise flex flex-col rounded-2xl border p-4 md:p-5 ${wide ? "md:flex-row md:items-center md:gap-10" : ""} ${k.tone}`}>
       <div className={wide ? "md:w-2/5 md:shrink-0" : ""}>
         <p className={`flex items-start gap-2 text-[0.95rem] font-bold leading-snug ${k.label}`}>
           <span className="mt-0.5 shrink-0">
@@ -60,10 +60,10 @@ function Card({ c, wide }: { c: KeyCard; wide: boolean }) {
 export default function KeyCards({ r }: { r: Result }) {
   const cards = (r.key_cards ?? []).filter((c) => c.value && c.label);
   if (cards.length === 0) return null;
-  const cols =
-    cards.length === 1 ? "" : cards.length === 3 ? "md:grid-cols-3" : cards.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-2";
+  // Sized by the room each card has, not by the screen: the pane is narrower than the window.
+  const cols = cards.length === 1 ? "" : "grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]";
   return (
-    <section aria-label="The key points" className={`grid gap-3 md:gap-4 ${cols}`}>
+    <section aria-label="The key points" className={`grid gap-3 ${cols}`}>
       {cards.map((c, i) => (
         <Card key={i} c={c} wide={cards.length === 1} />
       ))}

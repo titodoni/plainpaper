@@ -1,16 +1,23 @@
 import { LANGS, type LangCode } from "./types";
 
+/** Segmented control. Real radio inputs underneath, so the keyboard and screen readers work as before. */
 export default function LanguagePicker({ lang, onChange }: { lang: LangCode; onChange: (l: LangCode) => void }) {
+  const idx = Math.max(0, LANGS.findIndex((l) => l.code === lang));
   return (
-    <fieldset>
-      <legend className="mb-2 text-sm font-semibold text-muted">Explain it in</legend>
-      <div className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-4">
+    <fieldset className="min-w-0">
+      <legend className="sr-only">Explain it in</legend>
+      <div className="relative grid grid-cols-4 rounded-full bg-[#efebe3] p-[3px]">
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-[3px] left-[3px] w-[calc((100%-6px)/4)] rounded-full bg-card shadow-sm transition-transform duration-300 ease-out"
+          style={{ transform: `translateX(${idx * 100}%)` }}
+        />
         {LANGS.map((l) => (
           <label
             key={l.code}
             lang={l.code}
-            className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl border px-3 text-center font-semibold has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${
-              lang === l.code ? "border-brand bg-brand text-white" : "border-line bg-card hover:border-brand"
+            className={`relative z-10 flex min-h-11 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-2.5 text-center text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand sm:px-3.5 ${
+              lang === l.code ? "text-ink" : "text-muted hover:text-ink"
             }`}
           >
             <input
@@ -21,7 +28,7 @@ export default function LanguagePicker({ lang, onChange }: { lang: LangCode; onC
               onChange={() => onChange(l.code)}
               className="sr-only"
             />
-            {l.label}
+            {l.code === "id" ? "Indonesia" : l.label}
           </label>
         ))}
       </div>

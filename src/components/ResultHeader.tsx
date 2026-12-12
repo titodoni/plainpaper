@@ -19,7 +19,7 @@ export default function ResultHeader({ documentType, pages, fromPhoto, getText, 
   }
 
   return (
-    <div className="sticky top-0 z-20 -mb-1 border-b border-line bg-paper/95 py-2 backdrop-blur">
+    <div className="sticky top-0 z-20 flex-none border-b border-line bg-card/95 px-4 py-2 backdrop-blur lg:static">
       <div className="flex items-center gap-2 sm:gap-3">
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 font-bold leading-snug">{documentType}</p>
