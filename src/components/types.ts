@@ -12,6 +12,7 @@ export type Result = {
   actions: (Checked & { step: string; by_when?: string })[];
   pages: number;
   lang: string;
+  kind?: string;
 };
 
 export type WatchOut = {
@@ -24,7 +25,7 @@ export type WatchOut = {
 
 export type Gap = { item?: string; why_it_matters?: string; question?: string };
 
-export type Risks = { watch_outs: WatchOut[]; gaps: Gap[] };
+export type Risks = { watch_outs: WatchOut[]; gaps: Gap[]; kind?: string; /** Some pages could not be checked. */ incomplete?: boolean };
 
 export const LANGS = [
   { code: "en", label: "English" },

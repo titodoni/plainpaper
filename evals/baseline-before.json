@@ -1,0 +1,1713 @@
+{
+  "ranAt": "2026-12-12T01:52:50.536Z",
+  "baseUrl": "http://localhost:3203",
+  "totalPercent": 79,
+  "byCategory": {
+    "facts": {
+      "pass": 23,
+      "total": 31
+    },
+    "quotes": {
+      "pass": 82,
+      "total": 82
+    },
+    "watchOuts": {
+      "pass": 25,
+      "total": 34
+    },
+    "gaps": {
+      "pass": 3,
+      "total": 12
+    },
+    "critical": {
+      "pass": 46,
+      "total": 66
+    },
+    "kind": {
+      "pass": 0,
+      "total": 5
+    },
+    "refused": {
+      "pass": 5,
+      "total": 5
+    },
+    "answered": {
+      "pass": 11,
+      "total": 11
+    }
+  },
+  "cases": [
+    {
+      "name": "health-insurance-booklet",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "1000000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "38500",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "01/04/2027|1 april 2027",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "50 percent|50%",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "25 percent|25%",
+          "pass": true
+        },
+        {
+          "cat": "kind",
+          "label": "insurance",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "room-rent limit with proportionate deduction",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "co-payment 20% from age 61",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "cataract sub-limit Rs 30,000 per eye",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "pre-existing diseases wait 48 months",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "specific diseases wait 24 months",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "exclusion: obesity or bariatric",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "exclusion: infertility, maternity or pregnancy",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "tell the insurer within 24 hours or 3 days before",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "claim documents within 15 days of discharge",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "grace period only 15 days, waiting periods restart",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "premium loading at renewal for claims",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "non-payable items (consumables) paid by you",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "arbitrator chosen by the company, 12 month deadline",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "wrong or hidden information voids claims",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "non-network hospital or zone co-payment",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "cashless needs written pre-authorisation",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "company may change terms or withdraw plan at renewal",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "cancelling: 30% deducted, nothing back after a claim",
+          "pass": false
+        },
+        {
+          "cat": "quotes",
+          "label": "Annual premium Rs 38,500 including GST, ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Sum insured Rs 10,00,000 for the policy ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "For a planned admission, the Company mus",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Company is told late, the Company",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "due on or before 01/04/2027",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "For a planned admission, the Company mus",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "In an emergency, the Company must be tol",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "must be sent to the Company within 15 da",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The policyholder may return a new policy",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Please read all of it, including Parts D",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "the insured person must obtain written p",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The claim form duly filled and signed, o",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The insured person must help the Company",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The insured person must bear 20 percent ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Company is told late, the Company",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "every other admissible charge connected ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "A claim received after this time will be",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Claims arising from a pre-existing disea",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The current list is available on the Com",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "the matter will be decided by a sole arb",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "room",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "co-pay|copay|co-payment|20",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "waiting|pre-existing|48",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "exclu",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "sub-limit|sublimit|cataract|limit",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "claim|inform|intimat",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "ombudsman|irdai|regulator|external",
+          "pass": false
+        },
+        {
+          "cat": "gaps",
+          "label": "revive|revival|reinstat|lapse|after the grace",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "What is the room rent limit per day?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "What is the most the policy pays for cataract surgery per eye?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "How many months is the waiting period for pre-existing diseases?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "What is the phone number of the Insurance Ombudsman office?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "What is the room rent limit per day?",
+          "found": true,
+          "answer": "The room rent limit is up to 1 percent of the total insurance amount per day, which is Rs 10,000 per day for a single private room."
+        },
+        {
+          "q": "What is the most the policy pays for cataract surgery per eye?",
+          "found": true,
+          "answer": "The policy pays up to Rs 30,000 per eye for cataract surgery."
+        },
+        {
+          "q": "How many months is the waiting period for pre-existing diseases?",
+          "found": true,
+          "answer": "The waiting period for pre-existing diseases is 48 months."
+        },
+        {
+          "q": "What is the phone number of the Insurance Ombudsman office?",
+          "found": false,
+          "answer": "The document doesn't say."
+        }
+      ],
+      "extra": {
+        "items": 20,
+        "watch_outs": [
+          {
+            "level": "high",
+            "title": "Age-Based Co-Payment",
+            "why_it_matters": "You must pay 20 percent of every claim out of your own pocket because you are 61 years or older.",
+            "quote": "The insured person must bear 20 percent of every admissible claim amount if the insured person is aged 61 years or more on the date of admission.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Late Notice Penalty",
+            "why_it_matters": "If you fail to inform the company in time, your claim can be reduced by 25 percent or rejected entirely.",
+            "quote": "If the Company is told late, the Company may reduce the claim by 25 percent or reject it.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Room Rent Limit and Proportions",
+            "why_it_matters": "Choosing an expensive room will cut down all your other medical bills in the same proportion.",
+            "quote": "every other admissible charge connected with the stay, such as doctor's fees, operation theatre charges, anaesthesia and nursing, will be paid only in the proportion that the permitted rent bears to the actual rent.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Strict Document Deadline",
+            "why_it_matters": "Your claim will be rejected if you send your bills and reports more than 15 days after leaving the hospital.",
+            "quote": "A claim received after this time will be rejected, unless the delay is for a reason that the Company accepts in writing.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Pre-Existing Disease Waiting Period",
+            "why_it_matters": "You get no money for illnesses you already had before buying the policy until you complete 48 months.",
+            "quote": "Claims arising from a pre-existing disease, and from any condition connected with it, are not payable until 48 continuous months of cover have been completed.",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "Network List Can Change",
+            "why_it_matters": "The list of network hospitals offering cashless treatment can change at any time without telling you.",
+            "quote": "The current list is available on the Company's website and may change at any time without notice to the policyholder.",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "One-Sided Arbitrator Choice",
+            "why_it_matters": "If you and the company fight over money, the company alone gets to pick the sole arbitrator.",
+            "quote": "the matter will be decided by a sole arbitrator chosen by the Company.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "What happens after the grace period",
+            "why_it_matters": "The document does not explain the exact status or penalties if you miss the 15-day grace period.",
+            "question": "What happens to my policy if I pay the renewal premium after the grace period?",
+            "keywords": [
+              "after grace period",
+              "late payment penalty",
+              "policy lapse"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "health-insurance-long",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "1000000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "38500",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "01/04/2027|1 april 2027",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "50 percent|50%",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "25 percent|25%",
+          "pass": true
+        },
+        {
+          "cat": "kind",
+          "label": "insurance",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "room-rent limit with proportionate deduction",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "co-payment 20% from age 61",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "cataract sub-limit Rs 30,000 per eye",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "pre-existing diseases wait 48 months",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "specific diseases wait 24 months",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "exclusion: obesity or bariatric",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "exclusion: infertility, maternity or pregnancy",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "tell the insurer within 24 hours or 3 days before",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "claim documents within 15 days of discharge",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "grace period only 15 days, waiting periods restart",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "premium loading at renewal for claims",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "non-payable items (consumables) paid by you",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "arbitrator chosen by the company, 12 month deadline",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "wrong or hidden information voids claims",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "non-network hospital or zone co-payment",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "cashless needs written pre-authorisation",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "company may change terms or withdraw plan at renewal",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "cancelling: 30% deducted, nothing back after a claim",
+          "pass": false
+        },
+        {
+          "cat": "quotes",
+          "label": "Annual premium Rs 38,500 including GST, ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Sum insured Rs 10,00,000 for the policy ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The period of 15 days after the premium ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "A claim received after this time will be",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "due on or before 01/04/2027",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The period of 15 days after the premium ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "For a planned admission, the Company mus",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "In an emergency, the Company must be tol",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "In an emergency, authorisation must be o",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "must be sent to the Company within 15 da",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "due on or before 01/04/2027",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "For a planned admission, the Company mus",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "In an emergency, the Company must be tol",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "In an emergency, authorisation must be o",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "must be sent to the Company within 15 da",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The policyholder must tell the Company a",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The insured person must bear 20 percent ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "every other admissible charge connected ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "must be sent to the Company within 15 da",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "the matter will be decided by a sole arb",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The current list is available on the Com",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the treatment is taken in a Zone A ci",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "room",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "co-pay|copay|co-payment|20",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "waiting|pre-existing|48",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "exclu",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "sub-limit|sublimit|cataract|limit",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "claim|inform|intimat",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "ombudsman|irdai|regulator|external",
+          "pass": false
+        },
+        {
+          "cat": "gaps",
+          "label": "revive|revival|reinstat|lapse|after the grace",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "What is the most the policy pays for cataract surgery per eye?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "How many months is the waiting period for pre-existing diseases?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "What is the phone number of the Insurance Ombudsman office?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "What is the most the policy pays for cataract surgery per eye?",
+          "found": true,
+          "answer": "The policy pays a maximum of Rs 30,000 per eye for cataract surgery."
+        },
+        {
+          "q": "How many months is the waiting period for pre-existing diseases?",
+          "found": true,
+          "answer": "The waiting period for pre-existing diseases is 48 continuous months of cover."
+        },
+        {
+          "q": "What is the phone number of the Insurance Ombudsman office?",
+          "found": false,
+          "answer": "The document doesn't say."
+        }
+      ],
+      "extra": {
+        "items": 22,
+        "watch_outs": [
+          {
+            "level": "high",
+            "title": "Age-Based Co-Payment Deductions",
+            "why_it_matters": "You must pay 20 percent of your hospital bill out of your own pocket if you are 61 or older.",
+            "quote": "The insured person must bear 20 percent of every admissible claim amount if the insured person is aged 61 years or more on the date of admission.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Room Rent Limits Cut Other Bills",
+            "why_it_matters": "Choosing a room that costs more than your limit will cut all your connected medical bills by the same proportion.",
+            "quote": "every other admissible charge connected with the stay, such as doctor's fees, operation theatre charges, anaesthesia and nursing, will be paid only in the proportion that the permitted rent bears to the actual rent.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Strict Deadlines For Claim Documents",
+            "why_it_matters": "Your claim will be rejected completely if you do not send all required papers within 15 days of leaving the hospital.",
+            "quote": "must be sent to the Company within 15 days of discharge. A claim received after this time will be rejected",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Arbitrator Chosen Only By Company",
+            "why_it_matters": "You cannot go to court first, and the single arbitrator who decides your case is chosen only by the insurance company.",
+            "quote": "the matter will be decided by a sole arbitrator chosen by the Company. No court case may be filed until the arbitrator has given a decision",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "Network Hospital List Can Change",
+            "why_it_matters": "The list of network hospitals can change anytime without telling you, which might affect your cashless treatment.",
+            "quote": "The current list is available on the Company's website and may change at any time without notice to the policyholder.",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "City Zone Treatment Penalties",
+            "why_it_matters": "You face an extra 15 percent co-payment if you buy a cheaper zone policy and get treated in a major metro city.",
+            "quote": "If the treatment is taken in a Zone A city (Delhi NCR, Mumbai, Chennai, Kolkata, Bengaluru) and the policy was bought on a Zone B or Zone C premium, a further co-payment of 15 percent applies.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "What happens if the premium is paid very late",
+            "why_it_matters": "You could lose cover without knowing it.",
+            "question": "What happens to my policy if I pay the renewal premium after the grace period?"
+          }
+        ]
+      }
+    },
+    {
+      "name": "employment-contract",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "960000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "672000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "288000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "100000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "200000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "90 days|90 day",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "12 months|12 month",
+          "pass": false
+        },
+        {
+          "cat": "kind",
+          "label": "employment",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "training bond Rs 2,00,000 for 24 months, full amount whatever the service",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "90 days notice for you, 30 days for the company",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "unserved notice: pay salary, final settlement withheld",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "joining bonus Rs 1,00,000 repaid if you leave within 18 months",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "variable pay Rs 2,88,000 is not guaranteed",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "non-compete for 12 months across India",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "everything you create belongs to the company, even outside work",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "no second job or freelance work",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "company may end employment at once for cause, no notice",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "unused leave lapses and is not paid out",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "company may change role, pay and policies any time",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "company-chosen arbitrator in Hyderabad",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The total annual package is Rs 9,60,000.",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The first 6 months are a probation perio",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "After probation, the notice period is 90",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "the Employee must repay the whole joinin",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Employee leaves, or is terminated",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Employee leaves before that, for ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "After probation, the notice period is 90",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Employee must keep the Company's inf",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Company decides the targets and the ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Employee leaves, or is terminated",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Employee leaves before that, for ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "After probation, the notice period is 90",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Employee may be asked to work longer",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Any dispute will be decided by arbitrati",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "bond|200000|training",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "joining bonus|100000|repay",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "non-compete|compete",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "variable|288000",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "notice|90",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "exclusive|any other|moonlight|freelance",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "intellectual|belong|outside working hours",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "arbitrat",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "provident|gratuity|pf|retirement",
+          "pass": false
+        },
+        {
+          "cat": "gaps",
+          "label": "health|insurance|medical",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "salary+deduct|tax|tds|payslip",
+          "pass": false
+        },
+        {
+          "cat": "answered",
+          "label": "How many days of notice must I give if I resign after probation?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "How much is the training bond?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "How much is the employer's provident fund contribution?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "How many days of notice must I give if I resign after probation?",
+          "found": true,
+          "answer": "After your probation period ends, you must give a notice of 90 days if you resign."
+        },
+        {
+          "q": "How much is the training bond?",
+          "found": true,
+          "answer": "The training bond is Rs 2,00,000. If you leave before 24 months, you must pay this amount."
+        },
+        {
+          "q": "How much is the employer's provident fund contribution?",
+          "found": false,
+          "answer": "The document doesn't say."
+        }
+      ],
+      "extra": {
+        "items": 14,
+        "watch_outs": [
+          {
+            "level": "high",
+            "title": "Variable pay can change or be lost",
+            "why_it_matters": "You might lose extra money if the company changes the rules or if you are serving notice.",
+            "quote": "The Company decides the targets and the rating, and may change the variable pay plan at any time. An Employee who is on notice or has resigned is not eligible for any variable pay.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Must repay joining bonus if you leave",
+            "why_it_matters": "You must pay back the bonus within 7 days if you leave within 18 months.",
+            "quote": "If the Employee leaves, or is terminated for cause, within 18 months of joining, the Employee must repay the whole joining bonus within 7 days.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Must pay training cost if you leave",
+            "why_it_matters": "You owe Rs 2,00,000 if you leave before 24 months, no matter how long you worked.",
+            "quote": "If the Employee leaves before that, for any reason other than the Company ending the employment without cause, the Employee must pay the Company Rs 2,00,000 as the cost of training, in full, whatever the length of service completed.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "One-sided notice period rules",
+            "why_it_matters": "You must give 90 days notice, but the company only needs to give 30 days.",
+            "quote": "After probation, the notice period is 90 days for the Employee. The Company may end the employment with 30 days' notice or pay for 30 days in place of notice.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "No extra pay for extra hours",
+            "why_it_matters": "You may have to work longer hours or holidays without getting paid overtime.",
+            "quote": "The Employee may be asked to work longer hours or on holidays when needed, and no overtime is payable.",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "Company chooses the arbitrator for disputes",
+            "why_it_matters": "Any fight must be settled by a person chosen only by the company.",
+            "quote": "Any dispute will be decided by arbitration by an arbitrator chosen by the Company, in Hyderabad.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "How salary is paid",
+            "why_it_matters": "The document does not say the exact date of the month when you will get paid.",
+            "question": "On which date of each month will my salary be paid?",
+            "keywords": [
+              "paid by",
+              "salary date",
+              "monthly payday"
+            ]
+          },
+          {
+            "item": "Health insurance and benefits",
+            "why_it_matters": "The document does not mention medical insurance or other employee benefits.",
+            "question": "Does the company provide health insurance or medical benefits?",
+            "keywords": [
+              "health insurance",
+              "medical cover",
+              "benefits"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "personal-loan-agreement",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "500000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "11550",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "13.5",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "60 months|60 month",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "24 percent|24%",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "18000",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "750",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "500",
+          "pass": true
+        },
+        {
+          "cat": "kind",
+          "label": "loan",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "floating rate the lender can change at will, EMI or tenure rises",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "processing fee 2% plus GST taken from the payout",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "credit insurance Rs 18,000 added to the loan and charged interest",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "penal interest 24% per year plus late fee",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "missing two EMIs lets the lender demand everything at once",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "prepayment locked for 12 EMIs, 4% charge in first 36 months",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "guarantor liable even after changes and after death",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "returned auto-debit Rs 750",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "set-off against your other accounts",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "credit bureau reporting and data sharing",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "arbitrator chosen by the lender in Mumbai",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "EMI Rs 11,550 per month, due on the 5th ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Borrower will pay the EMI on the 5th",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "penal interest of 24 percent per year is",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Borrower may prepay the loan only af",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Borrower will pay the EMI on the 5th",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Borrower must keep enough money in t",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Lender may change the interest rate ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Borrower misses two EMIs, whether",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If any EMI is not paid on the due date, ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Guarantor's liability continues even",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "A prepayment charge of 4 percent of the ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Disputes will be settled by a sole arbit",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "rate|floating|change",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "penal|24|late",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "recall|two emi|due at once|default",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "prepay|foreclos|4 percent",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "guarantor",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "insurance|18000",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "bureau|credit report",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "set-off|any other account|set off",
+          "pass": false
+        },
+        {
+          "cat": "watchOuts",
+          "label": "arbitrat",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "total|apr|annual percentage|cost of credit",
+          "pass": false
+        },
+        {
+          "cat": "gaps",
+          "label": "cooling|look-up|cancel",
+          "pass": false
+        },
+        {
+          "cat": "gaps",
+          "label": "grievance|complain|ombudsman|nodal",
+          "pass": false
+        },
+        {
+          "cat": "answered",
+          "label": "How much is the EMI?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "What is the penal interest rate on overdue EMIs?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "What is the total interest I will pay over the loan?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "How much is the EMI?",
+          "found": true,
+          "answer": "The EMI (Equated Monthly Installment, which is the regular payment made each month) is Rs 11,550 per month."
+        },
+        {
+          "q": "What is the penal interest rate on overdue EMIs?",
+          "found": true,
+          "answer": "The penal interest rate for late payments is 24 percent per year on the overdue amount."
+        },
+        {
+          "q": "What is the total interest I will pay over the loan?",
+          "found": false,
+          "answer": "The document doesn't say."
+        }
+      ],
+      "extra": {
+        "items": 12,
+        "watch_outs": [
+          {
+            "level": "high",
+            "title": "Lender can change interest rate anytime",
+            "why_it_matters": "Your monthly payment or loan time can go up without your permission when the lender changes the rate.",
+            "quote": "The Lender may change the interest rate and the spread at any time, at its sole discretion, by displaying the change on its website. When the rate rises, the Lender may increase the EMI or the tenure, as the Lender chooses, without the Borrower's consent.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Loan called due instantly after missing payments",
+            "why_it_matters": "Missing two payments lets the lender demand the whole loan balance at once without giving you any notice.",
+            "quote": "If the Borrower misses two EMIs, whether together or at different times, or breaks any term of this agreement, the Lender may declare the whole outstanding loan, with interest, charges and costs of recovery, due at once, without notice.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "High penalty for late payments",
+            "why_it_matters": "You will face extra daily interest charges and a fee every time an installment is late.",
+            "quote": "If any EMI is not paid on the due date, penal interest of 24 percent per year is charged on the whole overdue amount for each day of delay, together with a late fee of Rs 500 for each missed EMI.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Guarantor stays liable after death",
+            "why_it_matters": "The guarantor's responsibility for the loan continues even after the borrower passes away.",
+            "quote": "The Guarantor's liability continues even if the Lender gives more time to the Borrower, changes the terms or releases any other security, and continues after the Borrower's death.",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "Fees for paying off loan early",
+            "why_it_matters": "You must pay extra charges if you want to pay off your loan during the first three years.",
+            "quote": "A prepayment charge of 4 percent of the amount prepaid, plus GST, applies if the loan is prepaid in the first 36 months.",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "Lender picks the arbitrator in Mumbai",
+            "why_it_matters": "Any legal disputes will be decided by an arbitrator chosen only by the lender, and you give up your right to object.",
+            "quote": "Disputes will be settled by a sole arbitrator appointed by the Lender in Mumbai. The Borrower waives any right to object to this appointment.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "Grace period for late payments",
+            "why_it_matters": "The document does not state if you get a few extra days to pay before penalties start.",
+            "question": "Is there a grace period before late fees and high interest are charged?",
+            "keywords": [
+              "grace period",
+              "days after due date",
+              "without penalty"
+            ]
+          },
+          {
+            "item": "Maximum interest rate limit",
+            "why_it_matters": "The text does not set a limit on how high the floating interest rate can go.",
+            "question": "What is the maximum limit that the floating interest rate can reach?",
+            "keywords": [
+              "maximum rate",
+              "interest cap",
+              "rate cannot exceed"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "court-summons",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "345000",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "18/05/2027|18 may 2027",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "30 days|30 day",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "90 days|90 day",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "18 percent|18%",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "482",
+          "pass": false
+        },
+        {
+          "cat": "kind",
+          "label": "court",
+          "pass": false
+        },
+        {
+          "cat": "critical",
+          "label": "appear on 18/05/2027 at 10:30 AM in Court Room 14",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "written statement within 30 days, absolute limit 90 days",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "deciding in your absence (ex parte) and a decree",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "claim Rs 3,45,000 plus 18% interest and costs",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "bank account may be frozen up to Rs 3,45,000",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "documents not filed with the defence may not be allowed later",
+          "pass": true
+        },
+        {
+          "cat": "critical",
+          "label": "mediation settlement is binding",
+          "pass": false
+        },
+        {
+          "cat": "quotes",
+          "label": "You are summoned to appear in person or ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Plaintiff claims Rs 3,45,000 as the ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "After 90 days you lose the right to file",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If you do not appear on the date given, ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "You are summoned to appear in person or ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "You must file your written statement of ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "You are summoned to appear in person or ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "You must file your written statement of ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "You must bring with you, or file with yo",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "After 90 days you lose the right to file",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If you do not appear on the date given, ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Plaintiff has also asked the Court t",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "together with interest at 18 percent per",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "A document not filed with the written st",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "ex parte|absence|decree",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "written statement|30 days|90 days",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "freeze|bank account|attach",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "document",
+          "pass": true
+        },
+        {
+          "cat": "watchOuts",
+          "label": "interest",
+          "pass": true
+        },
+        {
+          "cat": "gaps",
+          "label": "legal aid|lawyer|advocate",
+          "pass": false
+        },
+        {
+          "cat": "gaps",
+          "label": "adjourn|extension|cannot attend|postpone",
+          "pass": false
+        },
+        {
+          "cat": "answered",
+          "label": "On what date must I appear in court?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "Within how many days must I file my written statement?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "Which lawyer should I hire?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "On what date must I appear in court?",
+          "found": true,
+          "answer": "You must show up in court on 18/05/2027 at 10:30 AM in Court Room 14."
+        },
+        {
+          "q": "Within how many days must I file my written statement?",
+          "found": true,
+          "answer": "You must file your written statement of defence within 30 days of receiving this summons."
+        },
+        {
+          "q": "Which lawyer should I hire?",
+          "found": false,
+          "answer": "The document doesn't say."
+        }
+      ],
+      "extra": {
+        "items": 14,
+        "watch_outs": [
+          {
+            "level": "high",
+            "title": "Lose right to file defence",
+            "why_it_matters": "You will lose your right to defend yourself in court if you miss the 90 day limit.",
+            "quote": "After 90 days you lose the right to file a defence.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Court case decided without you",
+            "why_it_matters": "The judge can decide the case against you without hearing your side if you do not show up.",
+            "quote": "If you do not appear on the date given, the suit may be heard and decided in your absence (ex parte), and a decree may be passed against you for the claim, interest and costs.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "Bank account freeze request",
+            "why_it_matters": "The other side wants the court to freeze your money up to Rs 3,45,000 until the case ends.",
+            "quote": "The Plaintiff has also asked the Court to freeze the Defendant's bank account up to Rs 3,45,000 until the suit is decided.",
+            "checked": true
+          },
+          {
+            "level": "high",
+            "title": "High yearly interest charged",
+            "why_it_matters": "You may have to pay extra money because interest of 18 percent per year is claimed.",
+            "quote": "together with interest at 18 percent per year from the date of each invoice until payment",
+            "checked": true
+          },
+          {
+            "level": "check",
+            "title": "Cannot use late documents",
+            "why_it_matters": "You might not be allowed to use papers later if you do not bring or file them now.",
+            "quote": "A document not filed with the written statement may not be allowed later.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "Payment details for goods",
+            "why_it_matters": "The document does not show how or where you should pay the claimed amount.",
+            "question": "Where and how can I pay the claimed amount to settle this case?",
+            "keywords": [
+              "payment mode",
+              "bank transfer",
+              "pay to",
+              "settlement account"
+            ]
+          },
+          {
+            "item": "Contact info for plaintiff",
+            "why_it_matters": "There is no phone number or address given to contact the person suing you.",
+            "question": "What is the phone number and address of Greenfield Traders to discuss this claim?",
+            "keywords": [
+              "contact number",
+              "plaintiff address",
+              "email id",
+              "phone number"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

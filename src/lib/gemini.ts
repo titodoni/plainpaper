@@ -2,6 +2,11 @@
 
 export const GEMINI_MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
 
+/** Set LOG_MODEL_CALLS=1 to print one line per request sent to a model provider (used to count calls). */
+function logCall(provider: string, model: string, status: number | string) {
+  if (process.env.LOG_MODEL_CALLS === "1") console.log(`model-call ${provider} ${model} ${status}`);
+}
+
 type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
 
 export class GeminiError extends Error {
@@ -44,6 +49,7 @@ async function groqJson<T>(prompt: string, model: string, key: string, timeoutMs
   } catch {
     return "retry";
   }
+  logCall("groq", model, res.status);
   if (!res.ok) return "retry"; // 413 (document too long for the free tier), 429, 5xx: try the next option
   const json = await res.json();
   const text: string | undefined = json.choices?.[0]?.message?.content;
@@ -102,9 +108,11 @@ export async function generateJson<T>(parts: Part[], opts: { timeoutMs?: number 
         signal: AbortSignal.timeout(groqOk && attempt < 3 ? Math.min(remaining, 28_000) : remaining),
       });
     } catch {
+      logCall("gemini", step.model, "timeout");
       lastStatus = 504;
       continue;
     }
+    logCall("gemini", step.model, res.status);
     lastStatus = res.status;
 
     if (res.status === 429 || res.status === 503 || res.status === 500) {

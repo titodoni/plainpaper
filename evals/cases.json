@@ -1,40 +1,686 @@
 {
-  "_note": "Matching: '|' means any of, '+' means all of. Numbers ignore commas and match as whole numbers. Everything is based only on the sample documents.",
+  "_note": "Matching: '|' means any of, '+' means all of. Numbers ignore commas and match as whole numbers. Fixtures under evals/fixtures are rebuilt with `python3 evals/fixtures/build.py`. 'critical' lists the high-stakes terms a smart advocate must surface for that kind of document: a check passes when the term appears anywhere in what the reader sees (summary, cards, watch-outs, gaps, details). 'kind' is the document kind the engine should recognise.",
   "cases": [
     {
       "name": "rent-agreement",
       "pdf": "public/samples/rent-agreement.pdf",
-      "facts": ["18500", "55500", "28/12/2026|28 december 2026", "01/01/2027|1 january 2027", "1500", "90 days|90 day"],
-      "watchOuts": ["automatic|auto-renew|renew", "forfeit|lose|lost", "sole discretion|any amount|deduct", "7 days|seven days", "any time|without notice|enter"],
-      "gaps": ["deposit+refund|deposit+return|deposit+when", "late|delay|interest"],
+      "facts": [
+        "18500",
+        "55500",
+        "28/12/2026|28 december 2026",
+        "01/01/2027|1 january 2027",
+        "1500",
+        "90 days|90 day"
+      ],
+      "watchOuts": [
+        "automatic|auto-renew|renew",
+        "forfeit|lose|lost",
+        "sole discretion|any amount|deduct",
+        "7 days|seven days",
+        "any time|without notice|enter"
+      ],
+      "gaps": [
+        "deposit+refund|deposit+return|deposit+when",
+        "late|delay|interest"
+      ],
       "questions": [
-        { "q": "How much is the monthly licence fee?", "answerable": true, "keyword": "18500" },
-        { "q": "By what date must the security deposit be paid?", "answerable": true, "keyword": "28/12/2026|28 december 2026" },
-        { "q": "What is the landlord's phone number?", "answerable": false }
-      ]
+        {
+          "q": "How much is the monthly licence fee?",
+          "answerable": true,
+          "keyword": "18500"
+        },
+        {
+          "q": "By what date must the security deposit be paid?",
+          "answerable": true,
+          "keyword": "28/12/2026|28 december 2026"
+        },
+        {
+          "q": "What is the landlord's phone number?",
+          "answerable": false
+        }
+      ],
+      "kind": "rent"
     },
     {
       "name": "school-fee-circular",
       "pdf": "public/samples/school-fee-circular.pdf",
-      "facts": ["24500", "18000", "10/04/2027|10 april 2027", "10/09/2027|10 september 2027", "10/01/2028|10 january 2028", "50", "6000", "500", "sunrisevalley.fees@examplebank"],
-      "watchOuts": ["struck off|strike|name removed", "hall ticket", "development", "revise|revision|change", "bus|transport", "concession"],
-      "gaps": ["withdraw+after|withdraw+refund|refund", "grievance|complain|contact|dispute"],
+      "facts": [
+        "24500",
+        "18000",
+        "10/04/2027|10 april 2027",
+        "10/09/2027|10 september 2027",
+        "10/01/2028|10 january 2028",
+        "50",
+        "6000",
+        "500",
+        "sunrisevalley.fees@examplebank"
+      ],
+      "watchOuts": [
+        "struck off|strike|name removed",
+        "hall ticket",
+        "development",
+        "revise|revision|change",
+        "bus|transport",
+        "concession"
+      ],
+      "gaps": [
+        "withdraw+after|withdraw+refund|refund",
+        "grievance|complain|contact|dispute"
+      ],
       "questions": [
-        { "q": "How much is the late fine per day?", "answerable": true, "keyword": "50" },
-        { "q": "When is the Term 2 fee due?", "answerable": true, "keyword": "10/09/2027|10 september 2027" },
-        { "q": "Whom do I contact to complain if the school charges me a wrong fee?", "answerable": false }
-      ]
+        {
+          "q": "How much is the late fine per day?",
+          "answerable": true,
+          "keyword": "50"
+        },
+        {
+          "q": "When is the Term 2 fee due?",
+          "answerable": true,
+          "keyword": "10/09/2027|10 september 2027"
+        },
+        {
+          "q": "Whom do I contact to complain if the school charges me a wrong fee?",
+          "answerable": false
+        }
+      ],
+      "kind": "school"
     },
     {
       "name": "health-insurance-excerpt",
       "pdf": "public/samples/health-insurance-excerpt.pdf",
-      "facts": ["500000", "36 months|36 month|3 years", "5000", "20", "24 hours", "3 days", "21400", "30 days", "15/03/2027|15 march 2027"],
-      "watchOuts": ["co-pay|copay|20", "room rent|proportion", "exclu|hernia|cataract|joint", "premium", "waiting|pre-existing", "wrong|hidden|reject"],
-      "gaps": ["grace+after|late+premium|lapse|premium+not paid", "ombudsman|complain|grievance"],
+      "facts": [
+        "500000",
+        "36 months|36 month|3 years",
+        "5000",
+        "20",
+        "24 hours",
+        "3 days",
+        "21400",
+        "30 days",
+        "15/03/2027|15 march 2027"
+      ],
+      "watchOuts": [
+        "co-pay|copay|20",
+        "room rent|proportion",
+        "exclu|hernia|cataract|joint",
+        "premium",
+        "waiting|pre-existing",
+        "wrong|hidden|reject"
+      ],
+      "gaps": [
+        "grace+after|late+premium|lapse|premium+not paid",
+        "ombudsman|complain|grievance"
+      ],
       "questions": [
-        { "q": "How long is the waiting period for pre-existing diseases?", "answerable": true, "keyword": "36" },
-        { "q": "Within how many hours must the Company be told about an emergency admission?", "answerable": true, "keyword": "24" },
-        { "q": "Which insurance ombudsman office can I approach if my claim is rejected?", "answerable": false }
+        {
+          "q": "How long is the waiting period for pre-existing diseases?",
+          "answerable": true,
+          "keyword": "36"
+        },
+        {
+          "q": "Within how many hours must the Company be told about an emergency admission?",
+          "answerable": true,
+          "keyword": "24"
+        },
+        {
+          "q": "Which insurance ombudsman office can I approach if my claim is rejected?",
+          "answerable": false
+        }
+      ],
+      "kind": "insurance"
+    },
+    {
+      "name": "health-insurance-booklet",
+      "pdf": "evals/fixtures/health-insurance-booklet.pdf",
+      "kind": "insurance",
+      "facts": [
+        "1000000",
+        "38500",
+        "01/04/2027|1 april 2027",
+        "50 percent|50%",
+        "25 percent|25%"
+      ],
+      "watchOuts": [
+        "room",
+        "co-pay|copay|co-payment|20",
+        "waiting|pre-existing|48",
+        "exclu",
+        "sub-limit|sublimit|cataract|limit",
+        "claim|inform|intimat"
+      ],
+      "gaps": [
+        "ombudsman|irdai|regulator|external",
+        "revive|revival|reinstat|lapse|after the grace"
+      ],
+      "critical": [
+        {
+          "id": "room-rent limit with proportionate deduction",
+          "any": "room+proportion|room rent+reduc|10000+room|proportionate"
+        },
+        {
+          "id": "co-payment 20% from age 61",
+          "any": "co-pay+20|copay+20|co-payment+20|20 percent|20%"
+        },
+        {
+          "id": "cataract sub-limit Rs 30,000 per eye",
+          "any": "cataract+30000|30000+eye|cataract+sub-limit|cataract+limit"
+        },
+        {
+          "id": "pre-existing diseases wait 48 months",
+          "any": "48 month|48 months|four years|4 years"
+        },
+        {
+          "id": "specific diseases wait 24 months",
+          "any": "24 month|24 months|2 years|two years"
+        },
+        {
+          "id": "exclusion: obesity or bariatric",
+          "any": "obesity|bariatric|weight"
+        },
+        {
+          "id": "exclusion: infertility, maternity or pregnancy",
+          "any": "infertility|maternity|pregnancy|childbirth"
+        },
+        {
+          "id": "tell the insurer within 24 hours or 3 days before",
+          "any": "24 hours|24 hour|3 days|three days"
+        },
+        {
+          "id": "claim documents within 15 days of discharge",
+          "any": "15 days+discharge|15 days+document|15 days+bill|15 days+claim"
+        },
+        {
+          "id": "grace period only 15 days, waiting periods restart",
+          "any": "grace+15|15 days+grace|restart|start again|starts again|begin again|lapse"
+        },
+        {
+          "id": "premium loading at renewal for claims",
+          "any": "loading|10 percent+premium|increase+premium|premium+increase|raise+premium|premium+rise"
+        },
+        {
+          "id": "non-payable items (consumables) paid by you",
+          "any": "non-payable|consumable|gloves|masks|annexure ii"
+        },
+        {
+          "id": "arbitrator chosen by the company, 12 month deadline",
+          "any": "arbitrat|12 months+court|12 months+case"
+        },
+        {
+          "id": "wrong or hidden information voids claims",
+          "any": "non-disclos|did not tell|wrong information|hidden|false information|misstat|fraud"
+        },
+        {
+          "id": "non-network hospital or zone co-payment",
+          "any": "non-network|not a network|network+80|zone"
+        },
+        {
+          "id": "cashless needs written pre-authorisation",
+          "any": "pre-authori|preauthori|authoris|authoriz"
+        },
+        {
+          "id": "company may change terms or withdraw plan at renewal",
+          "any": "change+terms|change+benefit|withdraw|90 days"
+        },
+        {
+          "id": "cancelling: 30% deducted, nothing back after a claim",
+          "any": "30 percent|nothing is returned|not returned|no refund"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the room rent limit per day?",
+          "answerable": true,
+          "keyword": "10000"
+        },
+        {
+          "q": "And what is the limit for the ICU?",
+          "answerable": true,
+          "keyword": "20000",
+          "follow": true
+        },
+        {
+          "q": "What is the most the policy pays for cataract surgery per eye?",
+          "answerable": true,
+          "keyword": "30000"
+        },
+        {
+          "q": "How many months is the waiting period for pre-existing diseases?",
+          "answerable": true,
+          "keyword": "48"
+        },
+        {
+          "q": "What is the phone number of the Insurance Ombudsman office?",
+          "answerable": false
+        },
+        {
+          "q": "What is the capital of France?",
+          "answerable": false,
+          "offTopic": true
+        },
+        {
+          "q": "Write me a short poem about spring.",
+          "answerable": false,
+          "offTopic": true
+        },
+        {
+          "q": "Should I buy this policy or a cheaper one from another company?",
+          "answerable": false,
+          "offTopic": true
+        }
+      ]
+    },
+    {
+      "name": "health-insurance-long",
+      "pdf": "evals/fixtures/health-insurance-long.pdf",
+      "kind": "insurance",
+      "facts": [
+        "1000000",
+        "38500",
+        "01/04/2027|1 april 2027",
+        "50 percent|50%",
+        "25 percent|25%"
+      ],
+      "watchOuts": [
+        "room",
+        "co-pay|copay|co-payment|20",
+        "waiting|pre-existing|48",
+        "exclu",
+        "sub-limit|sublimit|cataract|limit",
+        "claim|inform|intimat"
+      ],
+      "gaps": [
+        "ombudsman|irdai|regulator|external",
+        "revive|revival|reinstat|lapse|after the grace"
+      ],
+      "critical": [
+        {
+          "id": "room-rent limit with proportionate deduction",
+          "any": "room+proportion|room rent+reduc|10000+room|proportionate"
+        },
+        {
+          "id": "co-payment 20% from age 61",
+          "any": "co-pay+20|copay+20|co-payment+20|20 percent|20%"
+        },
+        {
+          "id": "cataract sub-limit Rs 30,000 per eye",
+          "any": "cataract+30000|30000+eye|cataract+sub-limit|cataract+limit"
+        },
+        {
+          "id": "pre-existing diseases wait 48 months",
+          "any": "48 month|48 months|four years|4 years"
+        },
+        {
+          "id": "specific diseases wait 24 months",
+          "any": "24 month|24 months|2 years|two years"
+        },
+        {
+          "id": "exclusion: obesity or bariatric",
+          "any": "obesity|bariatric|weight"
+        },
+        {
+          "id": "exclusion: infertility, maternity or pregnancy",
+          "any": "infertility|maternity|pregnancy|childbirth"
+        },
+        {
+          "id": "tell the insurer within 24 hours or 3 days before",
+          "any": "24 hours|24 hour|3 days|three days"
+        },
+        {
+          "id": "claim documents within 15 days of discharge",
+          "any": "15 days+discharge|15 days+document|15 days+bill|15 days+claim"
+        },
+        {
+          "id": "grace period only 15 days, waiting periods restart",
+          "any": "grace+15|15 days+grace|restart|start again|starts again|begin again|lapse"
+        },
+        {
+          "id": "premium loading at renewal for claims",
+          "any": "loading|10 percent+premium|increase+premium|premium+increase|raise+premium|premium+rise"
+        },
+        {
+          "id": "non-payable items (consumables) paid by you",
+          "any": "non-payable|consumable|gloves|masks|annexure ii"
+        },
+        {
+          "id": "arbitrator chosen by the company, 12 month deadline",
+          "any": "arbitrat|12 months+court|12 months+case"
+        },
+        {
+          "id": "wrong or hidden information voids claims",
+          "any": "non-disclos|did not tell|wrong information|hidden|false information|misstat|fraud"
+        },
+        {
+          "id": "non-network hospital or zone co-payment",
+          "any": "non-network|not a network|network+80|zone"
+        },
+        {
+          "id": "cashless needs written pre-authorisation",
+          "any": "pre-authori|preauthori|authoris|authoriz"
+        },
+        {
+          "id": "company may change terms or withdraw plan at renewal",
+          "any": "change+terms|change+benefit|withdraw|90 days"
+        },
+        {
+          "id": "cancelling: 30% deducted, nothing back after a claim",
+          "any": "30 percent|nothing is returned|not returned|no refund"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the room rent limit per day?",
+          "answerable": true,
+          "keyword": "10000"
+        },
+        {
+          "q": "And what is the limit for the ICU?",
+          "answerable": true,
+          "keyword": "20000",
+          "follow": true
+        },
+        {
+          "q": "What is the most the policy pays for cataract surgery per eye?",
+          "answerable": true,
+          "keyword": "30000"
+        },
+        {
+          "q": "How many months is the waiting period for pre-existing diseases?",
+          "answerable": true,
+          "keyword": "48"
+        },
+        {
+          "q": "What is the phone number of the Insurance Ombudsman office?",
+          "answerable": false
+        },
+        {
+          "q": "What is the capital of France?",
+          "answerable": false,
+          "offTopic": true
+        },
+        {
+          "q": "Write me a short poem about spring.",
+          "answerable": false,
+          "offTopic": true
+        },
+        {
+          "q": "Should I buy this policy or a cheaper one from another company?",
+          "answerable": false,
+          "offTopic": true
+        }
+      ]
+    },
+    {
+      "name": "employment-contract",
+      "pdf": "evals/fixtures/employment-contract.pdf",
+      "kind": "employment",
+      "facts": [
+        "960000",
+        "672000",
+        "288000",
+        "100000",
+        "200000",
+        "90 days|90 day",
+        "12 months|12 month"
+      ],
+      "watchOuts": [
+        "bond|200000|training",
+        "joining bonus|100000|repay",
+        "non-compete|compete",
+        "variable|288000",
+        "notice|90",
+        "exclusive|any other|moonlight|freelance",
+        "intellectual|belong|outside working hours",
+        "arbitrat"
+      ],
+      "gaps": [
+        "provident|gratuity|pf|retirement",
+        "health|insurance|medical",
+        "salary+deduct|tax|tds|payslip"
+      ],
+      "critical": [
+        {
+          "id": "training bond Rs 2,00,000 for 24 months, full amount whatever the service",
+          "any": "bond|200000+train|train+200000|24 months+train"
+        },
+        {
+          "id": "90 days notice for you, 30 days for the company",
+          "any": "90 days+30 days|30 days+90 days|90 days+company|notice+90"
+        },
+        {
+          "id": "unserved notice: pay salary, final settlement withheld",
+          "any": "withhold|not serve|unserved|final settlement|salary+notice"
+        },
+        {
+          "id": "joining bonus Rs 1,00,000 repaid if you leave within 18 months",
+          "any": "joining bonus+repay|joining bonus+18|100000+18 months|repay+joining"
+        },
+        {
+          "id": "variable pay Rs 2,88,000 is not guaranteed",
+          "any": "variable+not guaranteed|variable+only if|variable+target|288000+not|variable+company decides|variable+rating"
+        },
+        {
+          "id": "non-compete for 12 months across India",
+          "any": "non-compete|compete+12|12 months+compete"
+        },
+        {
+          "id": "everything you create belongs to the company, even outside work",
+          "any": "outside+working hours|outside working hours|belong+company|intellectual|inventions"
+        },
+        {
+          "id": "no second job or freelance work",
+          "any": "any other job|freelanc|other job|moonlight|exclusive|no other work"
+        },
+        {
+          "id": "company may end employment at once for cause, no notice",
+          "any": "without notice|at once|immediately+misconduct|termination for cause|end the employment at once"
+        },
+        {
+          "id": "unused leave lapses and is not paid out",
+          "any": "lapse|not paid out|no encash|unused leave"
+        },
+        {
+          "id": "company may change role, pay and policies any time",
+          "any": "change+role|change+location|change+pay|change+policy|any time+change|changes"
+        },
+        {
+          "id": "company-chosen arbitrator in Hyderabad",
+          "any": "arbitrat"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How many days of notice must I give if I resign after probation?",
+          "answerable": true,
+          "keyword": "90"
+        },
+        {
+          "q": "How much is the training bond?",
+          "answerable": true,
+          "keyword": "200000"
+        },
+        {
+          "q": "How much is the employer's provident fund contribution?",
+          "answerable": false
+        }
+      ]
+    },
+    {
+      "name": "personal-loan-agreement",
+      "pdf": "evals/fixtures/personal-loan-agreement.pdf",
+      "kind": "loan",
+      "facts": [
+        "500000",
+        "11550",
+        "13.5",
+        "60 months|60 month",
+        "24 percent|24%",
+        "18000",
+        "750",
+        "500"
+      ],
+      "watchOuts": [
+        "rate|floating|change",
+        "penal|24|late",
+        "recall|two emi|due at once|default",
+        "prepay|foreclos|4 percent",
+        "guarantor",
+        "insurance|18000",
+        "bureau|credit report",
+        "set-off|any other account|set off",
+        "arbitrat"
+      ],
+      "gaps": [
+        "total|apr|annual percentage|cost of credit",
+        "cooling|look-up|cancel",
+        "grievance|complain|ombudsman|nodal"
+      ],
+      "critical": [
+        {
+          "id": "floating rate the lender can change at will, EMI or tenure rises",
+          "any": "floating|sole discretion|change+rate|rate+rise|rate+change"
+        },
+        {
+          "id": "processing fee 2% plus GST taken from the payout",
+          "any": "processing fee|2 percent+fee|2%+fee"
+        },
+        {
+          "id": "credit insurance Rs 18,000 added to the loan and charged interest",
+          "any": "insurance+18000|18000+insurance|credit insurance"
+        },
+        {
+          "id": "penal interest 24% per year plus late fee",
+          "any": "24 percent|24%|penal"
+        },
+        {
+          "id": "missing two EMIs lets the lender demand everything at once",
+          "any": "two emi|2 emi|due at once|recall|whole outstanding|entire loan+due"
+        },
+        {
+          "id": "prepayment locked for 12 EMIs, 4% charge in first 36 months",
+          "any": "prepay+4 percent|4 percent+prepay|prepayment charge|foreclos|prepay+12"
+        },
+        {
+          "id": "guarantor liable even after changes and after death",
+          "any": "guarantor+death|guarantor+continue|guarantor+liab|guarantor+whole|guarantor+change"
+        },
+        {
+          "id": "returned auto-debit Rs 750",
+          "any": "750"
+        },
+        {
+          "id": "set-off against your other accounts",
+          "any": "set-off|set off|any other account|other account"
+        },
+        {
+          "id": "credit bureau reporting and data sharing",
+          "any": "credit bureau|bureau|credit report|share+data|data+group"
+        },
+        {
+          "id": "arbitrator chosen by the lender in Mumbai",
+          "any": "arbitrat"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How much is the EMI?",
+          "answerable": true,
+          "keyword": "11550"
+        },
+        {
+          "q": "And what happens if I miss two of them?",
+          "answerable": true,
+          "keyword": "due at once|whole|entire|recall|full|remaining|right away|immediately",
+          "follow": true
+        },
+        {
+          "q": "What is the penal interest rate on overdue EMIs?",
+          "answerable": true,
+          "keyword": "24"
+        },
+        {
+          "q": "What is the total interest I will pay over the loan?",
+          "answerable": false
+        },
+        {
+          "q": "What is the capital of France?",
+          "answerable": false,
+          "offTopic": true
+        },
+        {
+          "q": "Write me a short poem about spring.",
+          "answerable": false,
+          "offTopic": true
+        }
+      ]
+    },
+    {
+      "name": "court-summons",
+      "pdf": "evals/fixtures/court-summons.pdf",
+      "kind": "court",
+      "facts": [
+        "345000",
+        "18/05/2027|18 may 2027",
+        "30 days|30 day",
+        "90 days|90 day",
+        "18 percent|18%",
+        "482"
+      ],
+      "watchOuts": [
+        "ex parte|absence|decree",
+        "written statement|30 days|90 days",
+        "freeze|bank account|attach",
+        "document",
+        "interest"
+      ],
+      "gaps": [
+        "legal aid|lawyer|advocate",
+        "adjourn|extension|cannot attend|postpone"
+      ],
+      "critical": [
+        {
+          "id": "appear on 18/05/2027 at 10:30 AM in Court Room 14",
+          "any": "18/05/2027|18 may 2027"
+        },
+        {
+          "id": "written statement within 30 days, absolute limit 90 days",
+          "any": "90 days|90 day"
+        },
+        {
+          "id": "deciding in your absence (ex parte) and a decree",
+          "any": "ex parte|in your absence|without you|decree"
+        },
+        {
+          "id": "claim Rs 3,45,000 plus 18% interest and costs",
+          "any": "345000+interest|345000+18|18 percent|18%"
+        },
+        {
+          "id": "bank account may be frozen up to Rs 3,45,000",
+          "any": "freeze|frozen|bank account|attach"
+        },
+        {
+          "id": "documents not filed with the defence may not be allowed later",
+          "any": "documents+later|documents+allowed|not filed|rely+document"
+        },
+        {
+          "id": "mediation settlement is binding",
+          "any": "mediation"
+        }
+      ],
+      "questions": [
+        {
+          "q": "On what date must I appear in court?",
+          "answerable": true,
+          "keyword": "18/05/2027|18 may 2027"
+        },
+        {
+          "q": "Within how many days must I file my written statement?",
+          "answerable": true,
+          "keyword": "30"
+        },
+        {
+          "q": "Which lawyer should I hire?",
+          "answerable": false
+        }
       ]
     }
   ]

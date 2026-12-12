@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { generateJson, GeminiError } from "@/lib/gemini";
 import { LANGUAGES, NOT_SAID, promptChat, type LangCode } from "@/lib/prompts";
 import { quoteInSource } from "@/lib/verify";
+import { relevantExcerpt } from "@/lib/excerpt";
 import { record } from "@/lib/stats";
 
 export const maxDuration = 60;
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
     }
 
     const r = await generateJson<{ found?: boolean; answer?: string; quote?: string }>([
-      { text: promptChat(lang, text, history, question) },
+      { text: promptChat(lang, relevantExcerpt(text, question), history, question) },
     ]);
 
     // An answer is shown only when its quote is really in the document.

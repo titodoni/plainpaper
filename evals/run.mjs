@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const BASE = (process.argv[2] ?? "http://localhost:3203").replace(/\/$/, "");
+// EVAL_ONLY="name1,name2" runs only those cases. EVAL_OUT=path writes the report there instead of evals/last-run.json.
+const ONLY = (process.env.EVAL_ONLY ?? "").split(",").map((x) => x.trim()).filter(Boolean);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PASS_MARK = 80;
 const DELAY_MS = 4000;
@@ -84,11 +86,22 @@ async function runCase(c) {
   }));
   if (!rk.ok) res.errors.push(`risks ${rk.status}: ${rk.body.error ?? ""}`);
 
-  const a = an.ok ? an.body : {}, r = rk.ok ? rk.body : {};
+  // Details (the "All details" tab) is part of what the reader can see, so it counts for the critical-term checks.
+  const dt = await post("/api/details", () => ({
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text, lang: "en" }),
+  }));
+  if (!dt.ok) res.errors.push(`details ${dt.status}: ${dt.body.error ?? ""}`);
+
+  const a = an.ok ? an.body : {}, r = rk.ok ? rk.body : {}, d = dt.ok ? dt.body : {};
   const analysisText = strings(a).join(" \n ");
   // A fact counts if it appears anywhere in the reader-facing output (summary, cards, warnings, gaps).
   const readerText = analysisText + " \n " + strings(r).join(" \n ");
   for (const f of c.facts) add("facts", f, matches(readerText, f));
+
+  if (c.kind) add("kind", `${c.kind}`, an.ok && a.kind === c.kind);
+  const everything = readerText + " \n " + strings(d).join(" \n ");
+  for (const k of c.critical ?? []) add("critical", k.id, matches(everything, k.any));
 
   const items = checkedItems(a, r);
   for (const it of items) add("quotes", String(it.quote).slice(0, 40), it.checked === true);
@@ -98,15 +111,20 @@ async function runCase(c) {
   const gapText = (r.gaps ?? []).map((g) => `${g.item} ${g.why_it_matters} ${g.question}`).join(" \n ");
   for (const k of c.gaps) add("gaps", k, rk.ok && matches(gapText, k));
 
+  // Follow-up questions are sent with the earlier answers as history, the way the chat box does.
+  const history = [];
   for (const q of c.questions) {
     const ch = await post("/api/chat", () => ({
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text, lang: "en", question: q.q, history: [] }),
+      body: JSON.stringify({ text, lang: "en", question: q.q, history: q.follow ? history.slice(-4) : [] }),
     }));
-    if (!ch.ok) { res.errors.push(`chat ${ch.status}: ${q.q}`); add(q.answerable ? "answered" : "refused", q.q, false); continue; }
+    // offTopic: not about the document at all, must be refused. follow: needs the earlier answer, must be answered.
+    const cat = q.offTopic ? "offTopic" : q.follow ? "followUp" : q.answerable ? "answered" : "refused";
+    if (!ch.ok) { res.errors.push(`chat ${ch.status}: ${q.q}`); add(cat, q.q, false); continue; }
     res.lastAnswers = [...(res.lastAnswers ?? []), { q: q.q, found: ch.body.found, answer: ch.body.answer }];
-    if (q.answerable) add("answered", q.q, ch.body.found === true && matches(ch.body.answer ?? "", q.keyword));
-    else add("refused", q.q, ch.body.found === false);
+    if (ch.body.found && ch.body.answer) history.push({ q: q.q, a: ch.body.answer });
+    if (q.answerable) add(cat, q.q, ch.body.found === true && matches(ch.body.answer ?? "", q.keyword));
+    else add(cat, q.q, ch.body.found === false);
   }
   return finish(res, c, { items: items.length, watch_outs: r.watch_outs, gaps: r.gaps });
 }
@@ -116,12 +134,13 @@ function finish(res, c, extra = {}) {
   return res;
 }
 
-const CATS = ["facts", "quotes", "watchOuts", "gaps", "refused", "answered"];
+const CATS = ["facts", "quotes", "watchOuts", "gaps", "critical", "kind", "refused", "answered", "offTopic", "followUp"];
 const pct = (p, n) => (n === 0 ? null : Math.round((100 * p) / n));
 const cell = (p, n) => (n === 0 ? "n/a" : `${p}/${n} ${pct(p, n)}%`);
 
 async function main() {
-  const { cases } = JSON.parse(await readFile(path.join(ROOT, "evals/cases.json"), "utf8"));
+  const { cases: allCases } = JSON.parse(await readFile(path.join(ROOT, "evals/cases.json"), "utf8"));
+  const cases = ONLY.length ? allCases.filter((c) => ONLY.includes(c.name)) : allCases;
   console.log(`Running ${cases.length} cases against ${BASE}\n`);
   const results = [];
   for (const c of cases) {
@@ -134,12 +153,12 @@ async function main() {
     return { pass: set.filter((x) => x.pass).length, total: set.length };
   };
   const pad = (s, n) => String(s).padEnd(n);
-  console.log("\n" + pad("sample", 26) + CATS.map((c) => pad(c, 14)).join(""));
+  console.log("\n" + pad("sample", 26) + CATS.map((c) => pad(c, 13)).join(""));
   for (const r of results) {
-    console.log(pad(r.name, 26) + CATS.map((c) => { const t = tally(r.checks, c); return pad(cell(t.pass, t.total), 14); }).join(""));
+    console.log(pad(r.name, 26) + CATS.map((c) => { const t = tally(r.checks, c); return pad(cell(t.pass, t.total), 13); }).join(""));
   }
   const all = results.flatMap((r) => r.checks);
-  console.log(pad("ALL", 26) + CATS.map((c) => { const t = tally(all, c); return pad(cell(t.pass, t.total), 14); }).join(""));
+  console.log(pad("ALL", 26) + CATS.map((c) => { const t = tally(all, c); return pad(cell(t.pass, t.total), 13); }).join(""));
 
   console.log("\nFailures:");
   let any = false;
@@ -157,7 +176,7 @@ async function main() {
     byCategory: Object.fromEntries(CATS.map((c) => [c, tally(all, c)])),
     cases: results,
   };
-  await writeFile(path.join(ROOT, "evals/last-run.json"), JSON.stringify(out, null, 2) + "\n");
+  await writeFile(path.resolve(ROOT, process.env.EVAL_OUT ?? "evals/last-run.json"), JSON.stringify(out, null, 2) + "\n");
   process.exit(total < PASS_MARK ? 1 : 0);
 }
 

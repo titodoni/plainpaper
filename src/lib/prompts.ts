@@ -1,3 +1,5 @@
+import { KIND_LABEL, checklistText, rubricFor, type DocKind } from "./rubrics/index.ts";
+
 export const LANGUAGES = { en: "English", hi: "Hindi", gu: "Gujarati", id: "Indonesian" } as const;
 export type LangCode = keyof typeof LANGUAGES;
 
@@ -87,12 +89,24 @@ Hints by document type (use them if the document matches, otherwise choose freel
 Rules: a card appears ONLY if the document clearly states it and you can quote the line. Never make a card for something the document does not say. Do not repeat the same fact in two cards. If the document has nothing the reader must do, decide or pay, return fewer cards, or an empty list.
 `;
 
-export function promptCallA(lang: LangCode, docText: string): string {
-  return `${style(lang)}
+/** What the engine already knows about the document, from a text search. The model is told to trust the page over the hint. */
+function kindBrief(kind: DocKind): string {
+  const r = rubricFor(kind);
+  return `
+DOCUMENT KIND: this looks like a ${KIND_LABEL[kind]}. If the pages clearly show a different kind of document, follow the pages, not this hint.
+For this kind of document, ordinary readers are hurt most by: ${r.topics
+    .filter((t) => t.level === "high")
+    .map((t) => t.title.toLowerCase())
+    .join("; ")}. ${r.summaryFocus}
+`;
+}
+
+export function promptCallA(lang: LangCode, docText: string, kind: DocKind = "other"): string {
+  return `${style(lang)}${kindBrief(kind)}
 Return JSON with exactly these fields:
 {
   "document_type": "short name, e.g. Rent agreement",
-  "plain_summary": "ONE paragraph of plain prose, 3 to 5 short sentences, max 80 words. No bullet points, no line breaks, no headings. Say what the document is, who it is between or from, what the reader must do or what was decided, the main amount and date if there are any, and the biggest risk if there is one",
+  "plain_summary": "ONE paragraph of plain prose, 3 to 5 short sentences, max 80 words. No bullet points, no line breaks, no headings. Say what the document is, who it is between or from, what the reader must do or what was decided, the main amount and date if there are any, and the biggest limit or risk if there is one (the facts named under DOCUMENT KIND above, when the document has them)",
   "key_cards": [
     {
       "kind": "action" | "deadline" | "money" | "outcome" | "limit" | "risk" | "benefit" | "contact",
@@ -112,28 +126,42 @@ ${langTail(lang)}DOCUMENT:
 ${docText}`;
 }
 
-const GAP_LISTS = `
-What such documents normally state (use the list that matches the document):
-- Rental or leave-and-licence agreement: rent and due date, late fee or penalty for late rent, security deposit amount, deposit refund timing, what deductions are allowed from the deposit, notice period for both sides, lock-in period, who pays repairs, who pays utilities, rent increase rules, landlord entry rules, who pays stamp duty.
-- School fee notice: amount, due date, late fine, instalment option, refund or withdrawal rules, payment modes, what happens if unpaid.
-- Health insurance policy: sum insured, waiting periods, room rent limit, co-payment, claim intimation time, documents needed for a claim, exclusions, renewal terms, how to complain.
-- Other documents: use common sense about what a reader would need to know.`;
+export type HuntPart = { from?: number; to?: number; total: number; windows: number };
 
-export function promptCallB(lang: LangCode, docText: string): string {
+/**
+ * The risk hunt. The model goes through the checklist for this kind of document, topic by topic, and reports
+ * every clause on the pages it is given. Long documents are given a few pages at a time (see windows.ts).
+ */
+export function promptHunt(lang: LangCode, docText: string, kind: DocKind, part?: HuntPart): string {
+  const where =
+    part && part.windows > 1
+      ? `\nYou are given pages ${part.from ?? "?"} to ${part.to ?? "?"} of a ${part.total}-page document. Other pages are read by someone else, so report only what is on these pages. Do not report "not stated" gaps from a few pages.\n`
+      : "";
+  const gapsRule =
+    part && part.windows > 1
+      ? ""
+      : `
+Rules for gaps: only things a document of this kind should say and this one truly does not. At most 6, most important first.`;
   return `${style(lang)}
-Your job now: find terms that could hurt the reader, and things the document does NOT say.
-${GAP_LISTS}
+You are a careful advocate reading a ${KIND_LABEL[kind]} on behalf of an ordinary person who is not a lawyer. Your job: find every clause that could cost the reader money, rights, cover or time, and say what it means in plain words.${where}
+CHECKLIST for this kind of document. Go through it topic by topic. For each topic that these pages say something about, report the clause. Do not skip a topic because it is common or looks normal: if a clause limits what the reader gets, or sets something they must do or pay, report it.
+${checklistText(kind)}
 
 Return JSON with exactly these fields:
 {
+  "topics_present": ["ids of the checklist topics that these pages state something about"],
   "watch_outs": [
     {
+      "topic": "the checklist id, or \"other\"",
       "level": "high" or "check",
-      "title": "max 8 words",
-      "why_it_matters": "one sentence for the reader, max 25 words, says what could happen to them",
-      "quote": "exact line from the document"
+      "title": "max 10 words that name the term and its key number, e.g. 'Room rent capped at Rs 10,000 a day'",
+      "why_it_matters": "max 30 words: what could happen to the reader, with the number or period from the clause",
+      "quote": "exact line from the document, under 40 words, the line that holds the number or the condition"
     }
-  ],
+  ]${
+    part && part.windows > 1
+      ? ""
+      : `,
   "gaps": [
     {
       "item": "max 8 words, e.g. When the deposit is returned",
@@ -141,10 +169,10 @@ Return JSON with exactly these fields:
       "question": "a polite question the reader can ask the sender, in English, max 20 words",
       "keywords": ["3 to 5 specific phrases (two or three words each) that WOULD appear in the document if it said this, in English, e.g. 'late fee', 'interest on delay', 'refund within'"]
     }
-  ]
+  ]`
+  }
 }
-Rules for watch_outs: include terms that are unusual, one-sided, automatic (auto-renewal), cost the reader money or rights (forfeited deposit, penalties, unlimited deductions, entry without notice, one-sided termination, reader pays everything). "high" = could cost money or rights. "check" = worth a second look. Do not list normal, fair terms. At most 7 items, most serious first. If there are none, return an empty list.
-Rules for gaps: only things the document truly does not say. At most 6, most important first.
+Rules for watch_outs: "high" = could cost money, cover or rights, or sets a hard deadline. "check" = worth a second look. One watch-out per clause: never merge two different clauses, and never write a vague line like "there are exclusions". For a list of exclusions, report each exclusion that an ordinary reader would expect to be covered. Skip only terms that are purely administrative or plainly in the reader's favour. At most 14 items, most serious first. If there are none, return an empty list.${gapsRule}
 
 ${langTail(lang)}DOCUMENT:
 ${docText}`;
