@@ -68,6 +68,20 @@ All eight cases, latest run: 384/404 = 95%.
 - Watch-outs are merged by round, the best item of every topic first, so late topics such as renewal or cancellation are not crowded out (`merge.ts`). The cap rose from 7 to 16.
 - Details (amounts, obligations) are read per window with higher caps. Chat sends only the pages that match the question when the document is long (`excerpt.ts`). PDF pages with no text are reported.
 
+## Per-language runs
+
+`EVAL_LANG=hi node evals/run.mjs` (also `gu`, `id`) runs the same documents in another language and writes `evals/last-run-<lang>.json`. Words cannot be matched across languages, so a language run checks what does not depend on wording:
+
+| Category | What it checks |
+| --- | --- |
+| `facts` | Numbers and dates from the case (Devanagari and Gujarati digits count as 0-9). Facts with no number are skipped. |
+| `quotes` | Every quote is found verbatim in the document. |
+| `sameWarnings` | At least 80% as many warnings, and no more than one fewer high-risk warning, than the English run in `evals/last-run.json`. Run English first. |
+| `language` | The summary and the warnings are really in the chosen language (script share for Hindi and Gujarati, few English words for Indonesian). |
+| `kind`, `refused`, `answered`, `offTopic`, `followUp` | As in English. Questions are asked in English unless a question has a `"t": { "hi": "..." }` translation in `cases.json`. |
+
+The English-only checks (`watchOuts`, `gaps`, `critical`) are skipped. A native speaker should still read a sample of each language: these checks catch missing numbers, English left in the text and lost warnings, not poor wording.
+
 ## Known weaknesses
 
 - Specific-disease waiting periods, the maternity and infertility exclusions and the non-network co-payment were still missed in the insurance booklets in the last run. Output varies between runs.

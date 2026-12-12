@@ -7,8 +7,10 @@ export const GEMINI_MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
 type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
 
 export class GeminiError extends Error {
-  constructor(message: string, public status: number) {
+  status: number;
+  constructor(message: string, status: number) {
     super(message);
+    this.status = status;
   }
 }
 

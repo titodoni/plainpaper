@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Details, { type DetailsData } from "./Details";
 import { useT } from "./LangProvider";
+import { apiMessage } from "@/lib/i18n/api-message";
 
 type State = { status: "idle" | "loading" | "error" | "ready"; data?: DetailsData; error?: string };
 
@@ -21,10 +22,10 @@ export default function DetailsPanel({ docText, lang, active }: { docText: strin
         body: JSON.stringify({ text: docText, lang }),
       });
       const d = await res.json();
-      if (!res.ok) throw new Error(d.error ?? "Could not load the details.");
+      if (!res.ok) throw new Error(apiMessage(t, d, "err.details"));
       setState({ status: "ready", data: d });
     } catch (e) {
-      setState({ status: "error", error: e instanceof Error ? e.message : "Could not load the details." });
+      setState({ status: "error", error: e instanceof Error && !(e instanceof TypeError) ? e.message : t("err.details") });
     }
   }
 

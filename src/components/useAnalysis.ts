@@ -5,6 +5,7 @@
 import { useRef, useState } from "react";
 import { shrinkPhoto } from "@/lib/image";
 import type { Key } from "@/lib/i18n";
+import { apiMessage } from "@/lib/i18n/api-message";
 import { useT } from "./LangProvider";
 import type { LangCode, Result, Risks } from "./types";
 
@@ -83,7 +84,7 @@ export function useAnalysis(lang: LangCode) {
         for (const p of photos) fd.append("images", await shrinkPhoto(p));
         const ex = await fetch("/api/extract", { method: "POST", body: fd, signal: ctl.signal });
         const exData = await ex.json();
-        if (!ex.ok) throw new Error(exData.error ?? t("err.photo"));
+        if (!ex.ok) throw new Error(apiMessage(t, exData, "err.photo"));
         docText = exData.text;
         pages = exData.pages;
       } else if (file) {
@@ -91,7 +92,7 @@ export function useAnalysis(lang: LangCode) {
         fd.set("file", file, name ?? "document.pdf");
         const ex = await fetch("/api/extract", { method: "POST", body: fd, signal: ctl.signal });
         const exData = await ex.json();
-        if (!ex.ok) throw new Error(exData.error ?? t("err.file"));
+        if (!ex.ok) throw new Error(apiMessage(t, exData, "err.file"));
         docText = exData.text;
         pages = exData.pages;
         if (Array.isArray(exData.emptyPages)) setEmptyPages(exData.emptyPages);
@@ -110,7 +111,7 @@ export function useAnalysis(lang: LangCode) {
       })
         .then(async (r) => {
           const d = await r.json();
-          if (!r.ok) throw new Error(d.error ?? t("err.risks"));
+          if (!r.ok) throw new Error(apiMessage(t, d, "err.risks"));
           if (alive()) setRisks(d);
         })
         .catch((e) => {
@@ -125,7 +126,7 @@ export function useAnalysis(lang: LangCode) {
       fd2.set("text", docText);
       const res = await fetch("/api/analyze", { method: "POST", body: fd2, signal: ctl.signal });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? t("err.generic"));
+      if (!res.ok) throw new Error(apiMessage(t, data, "err.generic"));
       if (alive()) setResult({ ...data, pages });
     } catch (e) {
       if (alive() && !isAbort(e)) {

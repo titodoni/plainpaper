@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { InputError, MAX_BYTES, textFromPdf } from "@/lib/extract";
 import { generateJson, GeminiError } from "@/lib/gemini";
+import { fail, failure } from "@/lib/api-error";
 import { promptTranscribe } from "@/lib/prompts/transcribe";
 
 export const maxDuration = 60;
@@ -15,13 +16,13 @@ export async function POST(req: Request) {
     // Photos: the model copies the text off the pages, then everything else runs on that text.
     const images = form.getAll("images").filter((f): f is File => f instanceof File && f.size > 0);
     if (images.length > 0) {
-      if (images.length > MAX_IMAGES) throw new InputError(`Please use at most ${MAX_IMAGES} photos at a time.`);
+      if (images.length > MAX_IMAGES) throw new InputError("err.tooManyPhotos", { n: MAX_IMAGES });
       const parts: ({ text: string } | { inlineData: { mimeType: string; data: string } })[] = [
         { text: promptTranscribe() },
       ];
       for (const img of images) {
-        if (!IMAGE_TYPES.includes(img.type)) throw new InputError("Please use a JPG, PNG or WebP photo.");
-        if (img.size > 8 * 1024 * 1024) throw new InputError("A photo is too large. Try again with a smaller one.");
+        if (!IMAGE_TYPES.includes(img.type)) throw new InputError("err.photoType");
+        if (img.size > 8 * 1024 * 1024) throw new InputError("err.photoBig");
         parts.push({
           inlineData: { mimeType: img.type, data: Buffer.from(await img.arrayBuffer()).toString("base64") },
         });
@@ -29,28 +30,26 @@ export async function POST(req: Request) {
       const out = await generateJson<{ is_document?: boolean; text?: string }>(parts, { timeoutMs: 50_000 });
       const text = (out.text ?? "").trim();
       if (!out.is_document || text.length < 40) {
-        throw new InputError(
-          "We could not read a document in this photo. Try again with the page flat, well lit and filling the picture.",
-        );
+        throw new InputError("err.photo");
       }
       return NextResponse.json({ text, pages: images.length, source: "photo" });
     }
 
     const file = form.get("file");
-    if (!(file instanceof File) || file.size === 0) throw new InputError("Please choose a PDF or a photo.");
-    if (file.size > MAX_BYTES) throw new InputError("This file is bigger than 20 MB.");
-    if (file.type !== "application/pdf") throw new InputError("Please upload a PDF, or a photo of the page.");
+    if (!(file instanceof File) || file.size === 0) throw new InputError("err.chooseFile");
+    if (file.size > MAX_BYTES) throw new InputError("err.fileTooBig");
+    if (file.type !== "application/pdf") throw new InputError("err.notPdf");
     const { text, pages, emptyPages } = await textFromPdf(new Uint8Array(await file.arrayBuffer()));
     if (text.replace(/\[Page \d+\]/g, "").trim().length < 40) {
-      throw new InputError("We could not find any text in this PDF. Try a photo of the page instead.");
+      throw new InputError("err.pdfNoText");
     }
     return NextResponse.json({ text, pages, source: "pdf", ...(emptyPages.length ? { emptyPages } : {}) });
   } catch (e) {
-    if (e instanceof InputError) return NextResponse.json({ error: e.message }, { status: 400 });
-    if (e instanceof GeminiError) {
-      return NextResponse.json({ error: "We could not read the photo just now. Please try again." }, { status: 502 });
-    }
+    // A model failure on a photo gets its own words; anything else here means the file could not be read.
+    if (e instanceof GeminiError) return fail("err.photoBusy", 502);
+    if (e instanceof InputError) return failure(e, "err.file", "extract");
+    // Usually a damaged or unusual PDF: the reader's file is the problem, not the server.
     console.error("extract failed", e instanceof Error ? e.message : "unknown");
-    return NextResponse.json({ error: "We could not read this file." }, { status: 400 });
+    return fail("err.file", 400);
   }
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { generateJson, GeminiError } from "@/lib/gemini";
+import { generateJson } from "@/lib/gemini";
+import { fail, failure } from "@/lib/api-error";
 import { LANGUAGES, NOT_SAID, type LangCode } from "@/lib/prompts/languages";
 import { promptChat } from "@/lib/prompts/chat";
 import { quoteInSource } from "@/lib/verify";
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
       .slice(-4)
       .map((h: { q?: unknown; a?: unknown }) => ({ q: String(h.q ?? "").slice(0, 500), a: String(h.a ?? "").slice(0, 800) }));
     if (text.length < 40 || question.length < 2) {
-      return NextResponse.json({ error: "Please type a question." }, { status: 400 });
+      return fail(question.length < 2 ? "err.noQuestion" : "err.noDoc", 400);
     }
 
     const r = await generateJson<{ found?: boolean; answer?: string; quote?: string }>([
@@ -34,8 +35,6 @@ export async function POST(req: Request) {
     if (!grounded) return NextResponse.json({ found: false, answer: NOT_SAID[lang], quote: "" });
     return NextResponse.json({ found: true, answer: r.answer, quote: r.quote });
   } catch (e) {
-    if (e instanceof GeminiError) return NextResponse.json({ error: "The service is busy. Please try again." }, { status: 502 });
-    console.error("chat failed", e instanceof Error ? e.message : "unknown");
-    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+    return failure(e, "err.generic", "chat");
   }
 }

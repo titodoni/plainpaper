@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { GeminiError } from "@/lib/gemini";
+import { fail, failure } from "@/lib/api-error";
 import { huntRisks } from "@/lib/hunt";
 import { LANGUAGES, type LangCode } from "@/lib/prompts/languages";
 import { record } from "@/lib/stats";
@@ -11,7 +11,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const text = String(body.text ?? "");
     const lang = (String(body.lang) in LANGUAGES ? body.lang : "en") as LangCode;
-    if (text.length < 40) return NextResponse.json({ error: "No text to check." }, { status: 400 });
+    if (text.length < 40) return fail("err.noDoc", 400);
 
     const { kind, watch_outs, gaps, incomplete } = await huntRisks(text, lang);
 
@@ -23,8 +23,6 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ watch_outs, gaps, kind, ...(incomplete ? { incomplete: true } : {}) });
   } catch (e) {
-    if (e instanceof GeminiError) return NextResponse.json({ error: e.message }, { status: 502 });
-    console.error("risks failed", e instanceof Error ? e.message : "unknown");
-    return NextResponse.json({ error: "Could not check the risky terms." }, { status: 500 });
+    return failure(e, "err.risks", "risks");
   }
 }

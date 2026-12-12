@@ -1,0 +1,307 @@
+{
+  "ranAt": "2026-12-12T14:12:14.109Z",
+  "lang": "gu",
+  "baseUrl": "http://localhost:3203",
+  "totalPercent": 97,
+  "byCategory": {
+    "facts": {
+      "pass": 5,
+      "total": 6
+    },
+    "quotes": {
+      "pass": 17,
+      "total": 17
+    },
+    "sameWarnings": {
+      "pass": 2,
+      "total": 2
+    },
+    "language": {
+      "pass": 2,
+      "total": 2
+    },
+    "kind": {
+      "pass": 1,
+      "total": 1
+    },
+    "refused": {
+      "pass": 1,
+      "total": 1
+    },
+    "answered": {
+      "pass": 2,
+      "total": 2
+    },
+    "offTopic": {
+      "pass": 0,
+      "total": 0
+    },
+    "followUp": {
+      "pass": 0,
+      "total": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "rent-agreement",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "18500",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "55500",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "28/12/2026|28 december 2026",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "01/01/2027|1 january 2027",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "1500",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "90 days|90 day",
+          "pass": true
+        },
+        {
+          "cat": "kind",
+          "label": "rent",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall pay a monthly licence",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On or before 28/12/2026 the Licensee sha",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Licensee vacates the Premises dur",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The first 6 months of the licence (from ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On or before 28/12/2026 the Licensee sha",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall pay a monthly licence",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall complete police verif",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On or before 28/12/2026 the Licensee sha",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall pay a monthly licence",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall complete police verif",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensor may deduct from the deposit",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Licensee vacates the Premises dur",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee may terminate this Agreemen",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On expiry this Agreement shall be automa",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensor or his representatives may ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensor may terminate this Agreemen",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall bear the cost of all ",
+          "pass": true
+        },
+        {
+          "cat": "sameWarnings",
+          "label": "7 warnings vs 7 in English",
+          "pass": true
+        },
+        {
+          "cat": "sameWarnings",
+          "label": "6 high-risk vs 5 in English",
+          "pass": true
+        },
+        {
+          "cat": "language",
+          "label": "summary",
+          "pass": true
+        },
+        {
+          "cat": "language",
+          "label": "warnings",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "How much is the monthly licence fee?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "By what date must the security deposit be paid?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "What is the landlord's phone number?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "How much is the monthly licence fee?",
+          "found": true,
+          "answer": "દસ્તાવેજ મુજબ, તમારે દર મહિને Rs 18,500 લાઇસન્સ ફી તરીકે ચૂકવવા પડશે."
+        },
+        {
+          "q": "By what date must the security deposit be paid?",
+          "found": true,
+          "answer": "દસ્તાવેજ મુજબ, સિક્યોરિટી ડિપોઝિટ 28/12/2026 સુધી અથવા તે પહેલાં ચૂકવવાની રહેશે."
+        },
+        {
+          "q": "What is the landlord's phone number?",
+          "found": false,
+          "answer": "દસ્તાવેજમાં આ જણાવ્યું નથી."
+        }
+      ],
+      "extra": {
+        "items": 17,
+        "watch_outs": [
+          {
+            "topic": "deposit-refund",
+            "level": "high",
+            "title": "મકાનમાલિક ગમે તે કારણસર ડિપોઝિટમાંથી પૈસા કાપી શકે છે",
+            "why_it_matters": "મકાનમાલિક પોતાની મરજીથી નુકસાન કે અન્ય કોઈ પણ કારણસર તમારા Rs 55,500 ના ડિપોઝિટમાંથી પૈસા કાપી શકે છે.",
+            "quote": "The Licensor may deduct from the deposit any amount he considers necessary for damage, unpaid dues or any other reason at his sole discretion.",
+            "checked": true
+          },
+          {
+            "topic": "forfeit",
+            "level": "high",
+            "title": "પહેલા 6 મહિનામાં ઘર ખાલી કરવા પર ડિપોઝિટ જપ્ત થશે",
+            "why_it_matters": "જો તમે 01/01/2027 થી 30/06/2027 ના સમયગાળામાં ઘર ખાલી કરો છો, તો તમારા Rs 55,500 ના ડિપોઝિટના પૈસા મકાનમાલિક રાખી લેશે.",
+            "quote": "If the Licensee vacates the Premises during the lock-in period for any reason, the security deposit shall be forfeited in full.",
+            "checked": true
+          },
+          {
+            "topic": "lock-in",
+            "level": "high",
+            "title": "કરાર તોડવા માટે 3 મહિનાની નોટિસ અને દંડ",
+            "why_it_matters": "તમારે કરાર તોડવા માટે 3 મહિના પહેલા જાણ કરવી પડશે અને વધારામાં 1 મહિનાનું ભાડું દંડ તરીકે આપવું પડશે.",
+            "quote": "The Licensee may terminate this Agreement only by giving 3 months' written notice, and shall in addition pay one month's licence fee as a penalty.",
+            "checked": true
+          },
+          {
+            "topic": "increase",
+            "level": "high",
+            "title": "દર 11 મહિને ભાડામાં 10 ટકાનો વધારો",
+            "why_it_matters": "જો તમે 90 દિવસ પહેલા લેખિતમાં ના નહીં કહો, તો કરાર આપમેળે રિન્યુ થશે અને ભાડું 10 ટકા વધી જશે.",
+            "quote": "On expiry this Agreement shall be automatically renewed for a further period of 11 months at a rent increased by 10 percent",
+            "checked": true
+          },
+          {
+            "topic": "entry",
+            "level": "high",
+            "title": "મકાનમાલિક ગમે ત્યારે નોટિસ વગર ઘરમાં આવી શકે છે",
+            "why_it_matters": "મકાનમાલિકને તમારી જાણ કે નોટિસ વગર ગમે ત્યારે ઘરમાં પ્રવેશવાનો અધિકાર છે, જે તમારી પ્રાઈવસી માટે જોખમી છે.",
+            "quote": "The Licensor or his representatives may enter the Premises at any time, with or without notice, to inspect or show the Premises.",
+            "checked": true
+          },
+          {
+            "topic": "entry",
+            "level": "high",
+            "title": "મકાનમાલિક 7 દિવસની નોટિસ આપી કરાર તોડી શકે છે",
+            "why_it_matters": "મકાનમાલિક તમને માત્ર 7 દિવસની નોટિસ આપીને ઘર ખાલી કરાવી શકે છે, જે ખૂબ જ ઓછો સમય છે.",
+            "quote": "The Licensor may terminate this Agreement at any time by giving 7 days' written notice to the Licensee.",
+            "checked": true
+          },
+          {
+            "topic": "repairs",
+            "level": "check",
+            "title": "બધા જ સમારકામનો ખર્ચ ભાડુઆતે ભોગવવો પડશે",
+            "why_it_matters": "પ્લમ્બિંગ કે વાયરિંગ જેવી કોઈ પણ વસ્તુ બગડે, તો તેનો ખર્ચ તમારે જ આપવો પડશે, ભલે તે ગમે તે કારણસર થયું હોય.",
+            "quote": "The Licensee shall bear the cost of all repairs and maintenance of the Premises, including repairs to plumbing, wiring and fixtures, whatever the cause.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "ડિપોઝિટ પાછી મળવાની તારીખ",
+            "why_it_matters": "કરારમાં એવું નથી લખ્યું કે ઘર ખાલી કર્યાના કેટલા દિવસમાં તમને ડિપોઝિટના પૈસા પાછા મળશે.",
+            "question": "Within how many days after I leave will you return my security deposit?",
+            "keywords": [
+              "refund within",
+              "deposit return",
+              "settlement of deposit"
+            ]
+          },
+          {
+            "item": "મોડા ભાડા માટે દંડ",
+            "why_it_matters": "જો ભાડું ભરવામાં મોડું થાય તો કોઈ દંડ કે વ્યાજ લાગશે કે નહીં, તે વિશે કરારમાં કોઈ સ્પષ્ટતા નથી.",
+            "question": "Is there a late fee or fine if my rent is paid after the due date?",
+            "keywords": [
+              "late fee",
+              "interest on delay",
+              "penalty for delay"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

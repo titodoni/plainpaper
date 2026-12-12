@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { generateJson, GeminiError } from "@/lib/gemini";
+import { generateJson } from "@/lib/gemini";
+import { failure } from "@/lib/api-error";
 import { InputError, MAX_BYTES, textFromPdf } from "@/lib/extract";
 import { LANGUAGES, type LangCode } from "@/lib/prompts/languages";
 import { promptCallA } from "@/lib/prompts/call-a";
@@ -33,14 +34,14 @@ export async function POST(req: Request) {
     let pages = 1;
     const file = form.get("file");
     if (file instanceof File && file.size > 0) {
-      if (file.size > MAX_BYTES) throw new InputError("This file is bigger than 20 MB.");
-      if (file.type !== "application/pdf") throw new InputError("Please upload a PDF, or paste the text.");
+      if (file.size > MAX_BYTES) throw new InputError("err.fileTooBig");
+      if (file.type !== "application/pdf") throw new InputError("err.notPdf");
       const out = await textFromPdf(new Uint8Array(await file.arrayBuffer()));
       text = out.text;
       pages = out.pages;
     }
     if (text.length < 40) {
-      throw new InputError("We could not find any text. Paste the text, or try a clearer file.");
+      throw new InputError("err.noText");
     }
 
     const kind = detectKind(text);
@@ -65,9 +66,6 @@ export async function POST(req: Request) {
     });
     return NextResponse.json(result);
   } catch (e) {
-    if (e instanceof InputError) return NextResponse.json({ error: e.message }, { status: 400 });
-    if (e instanceof GeminiError) return NextResponse.json({ error: e.message }, { status: e.status >= 500 ? 502 : 400 });
-    console.error("analyze failed", e instanceof Error ? e.message : "unknown");
-    return NextResponse.json({ error: "Something went wrong on our side. Please try again." }, { status: 500 });
+    return failure(e, "err.generic", "analyze");
   }
 }

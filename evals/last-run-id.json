@@ -1,0 +1,312 @@
+{
+  "ranAt": "2026-12-12T14:13:01.425Z",
+  "lang": "id",
+  "baseUrl": "http://localhost:3203",
+  "totalPercent": 94,
+  "byCategory": {
+    "facts": {
+      "pass": 5,
+      "total": 6
+    },
+    "quotes": {
+      "pass": 18,
+      "total": 18
+    },
+    "sameWarnings": {
+      "pass": 2,
+      "total": 2
+    },
+    "language": {
+      "pass": 1,
+      "total": 2
+    },
+    "kind": {
+      "pass": 1,
+      "total": 1
+    },
+    "refused": {
+      "pass": 1,
+      "total": 1
+    },
+    "answered": {
+      "pass": 2,
+      "total": 2
+    },
+    "offTopic": {
+      "pass": 0,
+      "total": 0
+    },
+    "followUp": {
+      "pass": 0,
+      "total": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "rent-agreement",
+      "errors": [],
+      "checks": [
+        {
+          "cat": "facts",
+          "label": "18500",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "55500",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "28/12/2026|28 december 2026",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "01/01/2027|1 january 2027",
+          "pass": true
+        },
+        {
+          "cat": "facts",
+          "label": "1500",
+          "pass": false
+        },
+        {
+          "cat": "facts",
+          "label": "90 days|90 day",
+          "pass": true
+        },
+        {
+          "cat": "kind",
+          "label": "rent",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On or before 28/12/2026 the Licensee sha",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall pay a monthly licence",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The first 6 months of the licence (from ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On or before 28/12/2026 the Licensee sha",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall pay a monthly licence",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "unless the Licensee gives written notice",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall complete police verif",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On or before 28/12/2026 the Licensee sha",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall pay a monthly licence",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall complete police verif",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "On termination or expiry the Licensee sh",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensor may deduct from the deposit",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "If the Licensee vacates the Premises dur",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensor may terminate this Agreemen",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "this Agreement shall be automatically re",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensor or his representatives may ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "The Licensee shall bear the cost of all ",
+          "pass": true
+        },
+        {
+          "cat": "quotes",
+          "label": "Overnight guests for more than 7 days re",
+          "pass": true
+        },
+        {
+          "cat": "sameWarnings",
+          "label": "7 warnings vs 7 in English",
+          "pass": true
+        },
+        {
+          "cat": "sameWarnings",
+          "label": "5 high-risk vs 5 in English",
+          "pass": true
+        },
+        {
+          "cat": "language",
+          "label": "summary",
+          "pass": true
+        },
+        {
+          "cat": "language",
+          "label": "warnings",
+          "pass": false
+        },
+        {
+          "cat": "answered",
+          "label": "How much is the monthly licence fee?",
+          "pass": true
+        },
+        {
+          "cat": "answered",
+          "label": "By what date must the security deposit be paid?",
+          "pass": true
+        },
+        {
+          "cat": "refused",
+          "label": "What is the landlord's phone number?",
+          "pass": true
+        }
+      ],
+      "lastAnswers": [
+        {
+          "q": "How much is the monthly licence fee?",
+          "found": true,
+          "answer": "Anda wajib membayar uang sewa setiap bulan sebesar Rs 18,500."
+        },
+        {
+          "q": "By what date must the security deposit be paid?",
+          "found": true,
+          "answer": "Anda harus membayar uang jaminan paling lambat tanggal 28/12/2026."
+        },
+        {
+          "q": "What is the landlord's phone number?",
+          "found": false,
+          "answer": "Dokumen tidak menyebutkannya."
+        }
+      ],
+      "extra": {
+        "items": 18,
+        "watch_outs": [
+          {
+            "topic": "deposit-refund",
+            "level": "high",
+            "title": "Pemilik bebas potong uang jaminan sesuka hati",
+            "why_it_matters": "Pemilik bisa memotong uang jaminan Anda untuk alasan apa pun yang dia anggap perlu, tanpa ada batasan yang jelas.",
+            "quote": "The Licensor may deduct from the deposit any amount he considers necessary for damage, unpaid dues or any other reason at his sole discretion.",
+            "checked": true
+          },
+          {
+            "topic": "forfeit",
+            "level": "high",
+            "title": "Uang jaminan Rs 55,500 hangus jika keluar saat lock-in",
+            "why_it_matters": "Jika Anda pindah sebelum 30/06/2027, pemilik berhak mengambil seluruh uang jaminan Anda sebesar Rs 55,500 tanpa terkecuali.",
+            "quote": "If the Licensee vacates the Premises during the lock-in period for any reason, the security deposit shall be forfeited in full.",
+            "checked": true
+          },
+          {
+            "topic": "lock-in",
+            "level": "high",
+            "title": "Aturan keluar tidak adil bagi penyewa",
+            "why_it_matters": "Pemilik hanya perlu memberi 7 hari pemberitahuan untuk mengusir Anda, sedangkan Anda harus memberi 3 bulan pemberitahuan dan membayar denda 1 bulan sewa.",
+            "quote": "The Licensor may terminate this Agreement at any time by giving 7 days' written notice to the Licensee. The Licensee may terminate this Agreement only by giving 3 months' written notice",
+            "checked": true
+          },
+          {
+            "topic": "increase",
+            "level": "high",
+            "title": "Sewa naik 10 persen otomatis setiap 11 bulan",
+            "why_it_matters": "Kontrak akan diperpanjang otomatis dengan kenaikan harga 10 persen kecuali Anda memberi surat pemberitahuan 90 hari sebelumnya.",
+            "quote": "this Agreement shall be automatically renewed for a further period of 11 months at a rent increased by 10 percent",
+            "checked": true
+          },
+          {
+            "topic": "entry",
+            "level": "high",
+            "title": "Pemilik boleh masuk kapan saja tanpa izin",
+            "why_it_matters": "Pemilik atau wakilnya bisa masuk ke rumah Anda kapan pun mereka mau tanpa perlu memberi tahu Anda terlebih dahulu.",
+            "quote": "The Licensor or his representatives may enter the Premises at any time, with or without notice, to inspect or show the Premises.",
+            "checked": true
+          },
+          {
+            "topic": "repairs",
+            "level": "check",
+            "title": "Anda wajib bayar semua biaya perbaikan",
+            "why_it_matters": "Anda harus menanggung biaya perbaikan pipa, kabel, dan perlengkapan rumah lainnya, tidak peduli apa pun penyebab kerusakannya.",
+            "quote": "The Licensee shall bear the cost of all repairs and maintenance of the Premises, including repairs to plumbing, wiring and fixtures, whatever the cause.",
+            "checked": true
+          },
+          {
+            "topic": "use",
+            "level": "check",
+            "title": "Tamu menginap lebih dari 7 hari perlu izin",
+            "why_it_matters": "Anda tidak boleh membiarkan tamu menginap lebih dari 7 hari tanpa izin tertulis dari pemilik.",
+            "quote": "Overnight guests for more than 7 days require the Licensor's written consent.",
+            "checked": true
+          }
+        ],
+        "gaps": [
+          {
+            "item": "Kapan uang jaminan dikembalikan",
+            "why_it_matters": "Dokumen tidak menyebutkan kapan uang jaminan Anda akan dikembalikan setelah Anda pindah.",
+            "question": "Within how many days after I leave will you return my security deposit?",
+            "keywords": [
+              "refund within",
+              "return of deposit",
+              "deposit refund"
+            ]
+          },
+          {
+            "item": "Denda keterlambatan bayar sewa",
+            "why_it_matters": "Dokumen tidak menjelaskan apakah ada denda jika Anda terlambat membayar uang sewa bulanan.",
+            "question": "Is there a late fee or fine if my rent is paid after the due date?",
+            "keywords": [
+              "late fee",
+              "interest on delay",
+              "penalty for delay"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

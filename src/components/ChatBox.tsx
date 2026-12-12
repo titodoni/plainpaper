@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { useT } from "./LangProvider";
+import { apiMessage } from "@/lib/i18n/api-message";
 
 type Msg = { q: string; a?: string; quote?: string; found?: boolean; error?: string };
 
@@ -33,10 +34,11 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
         body: JSON.stringify({ text: docText, lang, question: clean, history }),
       });
       const d = await res.json();
-      if (!res.ok) throw new Error(d.error ?? t("err.generic"));
+      if (!res.ok) throw new Error(apiMessage(t, d, "err.generic"));
       setMsgs((m) => m.map((x, i) => (i === m.length - 1 ? { ...x, a: d.answer, quote: d.quote, found: d.found } : x)));
     } catch (e) {
-      const msg = e instanceof Error ? e.message : t("err.generic");
+      // A browser network failure (TypeError) is not for the reader to see; show the general message.
+      const msg = e instanceof Error && !(e instanceof TypeError) ? e.message : t("err.generic");
       setMsgs((m) => m.map((x, i) => (i === m.length - 1 ? { ...x, error: msg } : x)));
     } finally {
       setBusy(false);

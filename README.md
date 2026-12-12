@@ -37,7 +37,7 @@ The model does the reading. Plain code checks the model.
 
 ## Tests and evaluation
 
-- **Overall eval:** 95% (384/404 checks across 8 documents), plus 50/50 unit tests (`npm test`).
+- **Overall eval:** 95% (384/404 checks across 8 documents), plus 58/58 unit tests (`npm test`).
 - **Critical-term recall** (5 dense documents: two insurance booklets, an employment contract, a loan agreement, a court summons): 70% to 88% (46/66 to 58/66). On the insurance booklets: 61% to 81% (22/36 to 29/36).
 - **Missing-clause gaps** ("the document doesn't say"): 3/12 to 10/12.
 - **Chat scope guardrails:** 8/8 off-topic questions refused, 21/21 valid document questions answered (3 of them follow-ups that need the earlier answer).
