@@ -220,7 +220,7 @@ export default function Analyzer() {
         </Pane>
 
         {/* Right: the explanation */}
-        <Pane title="Explanation" icon="todo" flush={!!result && !busy} bare={showHome}>
+        <Pane title="Explanation" icon="todo" flush={!!result && !busy} bare={showHome} className={showHome ? "desk-bg" : ""}>
           {showHome && (
             <>
               <div className="hidden flex-1 flex-col items-center justify-center text-center lg:flex">
