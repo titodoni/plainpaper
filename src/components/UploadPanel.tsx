@@ -22,18 +22,22 @@ function shortName(label: string): string {
 
 export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, onPasted, onSample }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
-  const photoRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [showPaste, setShowPaste] = useState(false);
 
+  /** Photos go together as one document. Otherwise the first file is read as a PDF. */
+  function route(files: File[]) {
+    if (disabled || files.length === 0) return;
+    const photos = files.filter((f) => f.type.startsWith("image/"));
+    if (photos.length > 0) onPhotos(photos);
+    else onPdf(files[0]);
+  }
+
   function drop(e: React.DragEvent) {
     e.preventDefault();
     setOver(false);
-    const f = e.dataTransfer.files[0];
-    if (!f || disabled) return;
-    if (f.type.startsWith("image/")) onPhotos(Array.from(e.dataTransfer.files));
-    else onPdf(f);
+    route(Array.from(e.dataTransfer.files));
   }
 
   const photoInput = (ref: React.RefObject<HTMLInputElement | null>, opts: { multiple?: boolean; capture?: "environment" }) => (
@@ -59,19 +63,19 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
       <input
         ref={fileRef}
         type="file"
-        accept="application/pdf"
+        accept="application/pdf,image/*"
+        multiple
         className="hidden"
         tabIndex={-1}
         aria-hidden="true"
         onChange={(e) => {
-          const f = e.target.files?.[0];
+          const files = Array.from(e.target.files ?? []);
           e.target.value = "";
-          if (f) onPdf(f);
+          if (files.length) route(files);
         }}
       />
-      {/* Camera: opens the rear camera directly. Gallery: lets you pick one or more saved photos. */}
+      {/* Camera button opens the rear camera directly. The drop zone picks saved PDFs or photos. */}
       {photoInput(cameraRef, { capture: "environment" })}
-      {photoInput(photoRef, { multiple: true })}
 
       {showPaste ? (
         <div id="paste-area" className="fade flex min-h-48 flex-1 flex-col lg:min-h-0">
@@ -108,7 +112,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
           <span className="bob grid h-14 w-14 place-items-center rounded-full bg-brand-soft text-brand group-hover:bg-card">
             <Icon name="upload" size={26} />
           </span>
-          <span className="text-lg font-bold">Drop a PDF here, or choose a file</span>
+          <span className="text-lg font-bold">Drop a PDF or photos here, or choose files</span>
           <span className="text-sm text-muted">PDF or photo, up to 50 pages, 20 MB.</span>
         </button>
       )}
@@ -129,11 +133,8 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-2">
-          <button type="button" onClick={() => cameraRef.current?.click()} disabled={disabled} className="btn btn-primary col-span-2">
+          <button type="button" onClick={() => cameraRef.current?.click()} disabled={disabled} className="btn btn-primary">
             <Icon name="camera" /> Take a photo
-          </button>
-          <button type="button" onClick={() => photoRef.current?.click()} disabled={disabled} className="btn">
-            <Icon name="image" /> Choose photos
           </button>
           <button
             type="button"
