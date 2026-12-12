@@ -28,11 +28,21 @@ function useCountUp(value: number, ms = 900): number {
   const [n, setN] = useState(0);
   const first = useRef(true);
   useEffect(() => {
-    if (!first.current || value === 0) return setN(value);
-    first.current = false;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setN(value);
-    const t0 = performance.now();
+    // State is only set inside animation-frame callbacks, never synchronously in the effect body.
     let raf = 0;
+    const jump = () => {
+      raf = requestAnimationFrame(() => setN(value));
+    };
+    if (!first.current || value === 0) {
+      jump();
+      return () => cancelAnimationFrame(raf);
+    }
+    first.current = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      jump();
+      return () => cancelAnimationFrame(raf);
+    }
+    const t0 = performance.now();
     const tick = (t: number) => {
       const p = Math.min(1, (t - t0) / ms);
       setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
