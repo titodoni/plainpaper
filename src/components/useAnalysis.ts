@@ -17,6 +17,7 @@ export function useAnalysis(lang: LangCode) {
   const [busy, setBusy] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [fromPhoto, setFromPhoto] = useState(false);
+  const [fromPaste, setFromPaste] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const [risks, setRisks] = useState<Risks | null>(null);
@@ -73,6 +74,7 @@ export function useAnalysis(lang: LangCode) {
 
     setBusy(true);
     setFromPhoto(!!photos?.length);
+    setFromPaste(!file && !photos?.length);
     setDocName(photos?.length ? (photos.length === 1 ? t("doc.photo1") : t("doc.photoN", { n: photos.length })) : (name ?? t("doc.pasted")));
     setResultLang(lang);
     try {
@@ -152,7 +154,7 @@ export function useAnalysis(lang: LangCode) {
   }
 
   return {
-    text, setText, busy, analyzing, fromPhoto, error, result, risks, risksBusy, risksError,
+    text, setText, busy, analyzing, fromPhoto, fromPaste, error, result, risks, risksBusy, risksError,
     docText, done, setDone, resultLang, docName, emptyPages, run, runSample, startOver,
   };
 }

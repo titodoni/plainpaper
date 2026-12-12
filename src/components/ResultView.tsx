@@ -27,6 +27,7 @@ type Props = {
   docText: string;
   lang: string;
   fromPhoto: boolean;
+  fromPaste: boolean;
   /** Pages that had no text (scans), found when the PDF was read. */
   emptyPages?: number[];
   onStartOver: () => void;
@@ -73,6 +74,7 @@ export default function ResultView(p: Props) {
         documentType={r.document_type}
         pages={r.pages}
         fromPhoto={p.fromPhoto}
+        fromPaste={p.fromPaste}
         getText={() => summaryText(r, p.done, t)}
         onStartOver={p.onStartOver}
       />

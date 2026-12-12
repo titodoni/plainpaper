@@ -10,7 +10,7 @@ Rules you must follow:
 - Write plain words a 12 year old understands. Short sentences. No legal terms unless you add a few words of meaning.
 - Every "quote" must be copied word for word from the document, in its original language, exactly as printed. Keep each quote under 40 words.
 - Write all explanations in {LANG}. Quotes stay in the original language.
-- Keep amounts as in the document (Rs or INR). Keep dates as written in the document.
+- Keep amounts exactly as the document writes them, with the same currency symbol or code (Rs, INR, Rp, IDR, $ ...). Never convert a currency or swap one symbol for another. Keep dates as written in the document.
 - Use only an amount that is written in the document. Never add, subtract or multiply amounts to make a new total.
 `;
 

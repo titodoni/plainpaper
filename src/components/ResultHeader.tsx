@@ -1,23 +1,23 @@
 "use client";
 
-import { useState } from "react";
 import Icon from "./Icon";
 import { useT } from "./LangProvider";
 
-type Props = { documentType: string; pages: number; fromPhoto: boolean; getText: () => string; onStartOver: () => void };
+type Props = {
+  documentType: string;
+  pages: number;
+  fromPhoto: boolean;
+  fromPaste: boolean;
+  getText: () => string;
+  onStartOver: () => void;
+};
 
-export default function ResultHeader({ documentType, pages, fromPhoto, getText, onStartOver }: Props) {
+export default function ResultHeader({ documentType, pages, fromPhoto, fromPaste, getText, onStartOver }: Props) {
   const t = useT();
-  const [note, setNote] = useState("");
 
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(getText());
-      setNote(t("res.copied"));
-    } catch {
-      setNote(t("res.copyFail"));
-    }
-    setTimeout(() => setNote(""), 4000);
+  /** Opens WhatsApp with the summary ready to send. On a phone this opens the app. */
+  function sendOnWhatsApp() {
+    window.open(`https://wa.me/?text=${encodeURIComponent(getText())}`, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -26,17 +26,17 @@ export default function ResultHeader({ documentType, pages, fromPhoto, getText, 
         <div className="min-w-0 flex-1">
           <p className="line-clamp-2 font-bold leading-snug">{documentType}</p>
           <p className="text-sm text-muted">
-            {pages === 1 ? t("doc.page1") : t("doc.pageN", { n: pages })}
+            {fromPaste ? t("doc.pasted") : pages === 1 ? t("doc.page1") : t("doc.pageN", { n: pages })}
             {fromPhoto && ` · ${t("doc.fromPhoto")}`}
           </p>
         </div>
         <button
           type="button"
-          onClick={copy}
-          aria-label={t("res.copy")}
+          onClick={sendOnWhatsApp}
+          aria-label={t("res.whatsapp")}
           className="no-print inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-xl border border-line bg-card px-3 font-semibold hover:border-brand"
         >
-          <Icon name="copy" /> <span className="hidden sm:inline">{t("res.copy")}</span>
+          <Icon name="send" /> <span className="hidden sm:inline">{t("res.whatsapp")}</span>
         </button>
         <button
           type="button"
@@ -47,9 +47,6 @@ export default function ResultHeader({ documentType, pages, fromPhoto, getText, 
           <Icon name="reset" /> <span className="hidden sm:inline">{t("res.startOver")}</span>
         </button>
       </div>
-      <p role="status" className="text-sm font-semibold text-green empty:hidden">
-        {note}
-      </p>
     </div>
   );
 }

@@ -14,6 +14,7 @@ import ResultView from "./ResultView";
 import { ResultSkeleton } from "./Skeleton";
 import StatsStrip from "./StatsStrip";
 import UploadPanel from "./UploadPanel";
+import LeaveGuard from "./LeaveGuard";
 import { useAnalysis } from "./useAnalysis";
 
 export default function Analyzer() {
@@ -50,7 +51,7 @@ export default function Analyzer() {
               />
             </>
           ) : (
-            <DocSheet reading={a.busy} name={a.docName} pages={a.result?.pages} />
+            <DocSheet reading={a.busy} name={a.docName} pages={a.fromPaste ? undefined : a.result?.pages} />
           )}
         </Pane>
 
@@ -68,7 +69,7 @@ export default function Analyzer() {
 
           {a.busy && (
             <>
-              <ProgressSteps analyzing={a.analyzing} fromPhoto={a.fromPhoto} onCancel={a.startOver} />
+              <ProgressSteps analyzing={a.analyzing} fromPhoto={a.fromPhoto} fromPaste={a.fromPaste} onCancel={a.startOver} />
               <div className="lg:hidden">
                 <ResultSkeleton />
               </div>
@@ -86,6 +87,7 @@ export default function Analyzer() {
               docText={a.docText}
               lang={a.resultLang}
               fromPhoto={a.fromPhoto}
+              fromPaste={a.fromPaste}
               emptyPages={a.emptyPages}
               onStartOver={a.startOver}
             />
@@ -94,6 +96,7 @@ export default function Analyzer() {
       </main>
 
       {!showHome && <Disclaimer />}
+      <LeaveGuard active={a.busy || !!a.result} onLeave={a.startOver} />
     </div>
   );
 }

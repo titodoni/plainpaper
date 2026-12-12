@@ -9,7 +9,7 @@ import type { CardKind, KeyCard, Result } from "./types";
 const KINDS: Record<CardKind, { icon: IconName; tone: string; label: string }> = {
   action: { icon: "todo", tone: "border-brand/40 bg-card", label: "text-brand-dark" },
   deadline: { icon: "clock", tone: "border-amber/40 bg-amber-soft", label: "text-amber" },
-  money: { icon: "rupee", tone: "border-green/40 bg-green-soft", label: "text-green" },
+  money: { icon: "money", tone: "border-green/40 bg-green-soft", label: "text-green" },
   outcome: { icon: "info", tone: "border-brand/40 bg-brand-soft", label: "text-brand-dark" },
   limit: { icon: "clock", tone: "border-amber/40 bg-amber-soft", label: "text-amber" },
   risk: { icon: "warn", tone: "border-red/30 bg-red-soft", label: "text-red" },
