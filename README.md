@@ -33,3 +33,13 @@ Photos work too: take a picture of a printed page and PlainPaper reads the text 
 ## How it uses AI
 
 The model does the reading. Plain code checks the model.
+
+## Tests and evaluation
+
+- **Overall eval:** 95% (384/404 checks across 8 documents), plus 50/50 unit tests (`npm test`).
+- **Critical-term recall** (5 dense documents: two insurance booklets, an employment contract, a loan agreement, a court summons): 70% to 88% (46/66 to 58/66). On the insurance booklets: 61% to 81% (22/36 to 29/36).
+- **Missing-clause gaps** ("the document doesn't say"): 3/12 to 10/12.
+- **Chat scope guardrails:** 8/8 off-topic questions refused, 21/21 valid document questions answered (3 of them follow-ups that need the earlier answer).
+- **32-page PDF upload:** 7.3 to 8.6 seconds and 3 model calls (extract, analyze, risks in two windows).
+
+Run it yourself: `npm test`, then start the app and run `node evals/run.mjs`. How the checks work, the before-and-after table and the known weaknesses are in [`docs/evals.md`](docs/evals.md).
