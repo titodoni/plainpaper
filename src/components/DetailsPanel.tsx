@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Details, { type DetailsData } from "./Details";
 
 type State = { status: "idle" | "loading" | "error" | "ready"; data?: DetailsData; error?: string };
 
-/** The closed "Show all details" section. The details are fetched the first time it is opened. */
-export default function DetailsPanel({ docText, lang }: { docText: string; lang: string }) {
+/** All the details of the document. Fetched the first time the tab is shown, then kept. */
+export default function DetailsPanel({ docText, lang, active }: { docText: string; lang: string; active: boolean }) {
   const [state, setState] = useState<State>({ status: "idle" });
+  const started = useRef(false);
 
   async function load() {
     setState({ status: "loading" });
@@ -25,23 +26,37 @@ export default function DetailsPanel({ docText, lang }: { docText: string; lang:
     }
   }
 
+  useEffect(() => {
+    if (active && !started.current) {
+      started.current = true;
+      load();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active]);
+
   return (
-    <details
-      className="card"
-      onToggle={(e) => {
-        if (e.currentTarget.open && (state.status === "idle" || state.status === "error")) load();
-      }}
-    >
-      <summary className="min-h-12 cursor-pointer sec-h">Show all details</summary>
-      <div className="mt-3" aria-live="polite">
-        {state.status === "loading" && <p className="text-muted">Getting all the details from your document…</p>}
-        {state.status === "error" && (
-          <p className="text-red">
-            {state.error} Close this section and open it again to retry.
-          </p>
-        )}
-        {state.status === "ready" && state.data && <Details data={state.data} />}
-      </div>
-    </details>
+    <section aria-labelledby="details-h" aria-live="polite">
+      <h2 id="details-h" className="sec-h mb-3">
+        All the details
+      </h2>
+      {state.status === "loading" && (
+        <p className="flex items-center gap-2 text-muted">
+          <span className="step-dot run" aria-hidden="true" /> Getting all the details from your document…
+        </p>
+      )}
+      {state.status === "error" && (
+        <div className="text-red">
+          <p>{state.error}</p>
+          <button
+            type="button"
+            onClick={load}
+            className="mt-2 min-h-12 rounded-xl border border-line bg-card px-5 font-semibold text-ink hover:border-brand"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+      {state.status === "ready" && state.data && <Details data={state.data} />}
+    </section>
   );
 }

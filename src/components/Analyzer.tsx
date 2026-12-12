@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { shrinkPhoto } from "@/lib/image";
+import DocSheet from "./DocSheet";
 import Disclaimer from "./Disclaimer";
+import Icon from "./Icon";
 import ErrorCard from "./ErrorCard";
 import LanguagePicker from "./LanguagePicker";
 import { Logo } from "./Logo";
@@ -39,6 +41,7 @@ export default function Analyzer() {
   const [docText, setDocText] = useState("");
   const [done, setDone] = useState<Record<number, boolean>>({});
   const [resultLang, setResultLang] = useState<LangCode>("en");
+  const [docName, setDocName] = useState("");
 
   const runId = useRef(0);
   const controller = useRef<AbortController | null>(null);
@@ -73,6 +76,7 @@ export default function Analyzer() {
     setRisksError("");
     setDocText("");
     setDone({});
+    setDocName("");
     window.scrollTo({ top: 0 });
   }
 
@@ -85,6 +89,7 @@ export default function Analyzer() {
 
     setBusy(true);
     setFromPhoto(!!photos?.length);
+    setDocName(photos?.length ? `${photos.length} ${photos.length === 1 ? "photo" : "photos"}` : (name ?? "Pasted text"));
     setResultLang(lang);
     try {
       // Step 1: get the text of the document.
@@ -162,32 +167,42 @@ export default function Analyzer() {
   }
 
   const showHome = !busy && !result;
+  const langName = LANGS.find((l) => l.code === resultLang)?.label ?? "";
+
+  const hero = (
+    <>
+      <h1 className="display max-w-[20ch] text-balance">Understand any official paper. In your language.</h1>
+      <p className="mt-3 max-w-[40ch] text-lg text-muted">
+        Upload it, take a photo, or paste the text. We explain it in plain words, flag risky terms, and show the exact line behind every answer.
+      </p>
+    </>
+  );
 
   return (
-    <div className="wrap flex flex-1 flex-col pb-4 pt-0">
-      <div
-        className={
-          showHome
-            ? "flex flex-1 flex-col justify-center gap-8 py-8 sm:py-12 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:py-16"
-            : "flex-1"
-        }
-      >
-        {showHome && (
-          <header>
-            <Logo size={36} />
-            <h1 className="display mt-3 max-w-[20ch] text-balance">
-              Understand any official paper. In your language.
-            </h1>
-            <p className="mt-4 max-w-[34ch] text-lg text-muted sm:text-xl">
-              Upload it, take a photo, or paste the text. We explain it in plain words, flag risky terms, and show the exact line behind every answer.
+    <div className="wrap flex min-h-0 flex-1 flex-col lg:overflow-hidden">
+      <header className="flex flex-none flex-wrap items-center gap-x-4 gap-y-2 py-3">
+        <Logo size={30} />
+        <p className="hidden items-center gap-1.5 text-sm text-muted md:ml-auto md:flex">
+          <Icon name="lock" size={14} /> We do not keep your document.
+        </p>
+        <div className="w-full md:ml-0 md:w-auto">
+          {showHome ? (
+            <LanguagePicker lang={lang} onChange={chooseLang} />
+          ) : (
+            <p className="rounded-full bg-[#efebe3] px-4 py-2.5 text-sm font-semibold max-md:text-center">
+              Explained in <span lang={resultLang}>{langName}</span>
             </p>
-          </header>
-        )}
+          )}
+        </div>
+      </header>
 
-        <main id="main" tabIndex={-1} className="min-w-0 outline-none">
-          {showHome && (
-            <div className="space-y-6">
-              <LanguagePicker lang={lang} onChange={chooseLang} />
+      {showHome && <div className="pb-5 pt-2 lg:hidden">{hero}</div>}
+
+      <main id="main" tabIndex={-1} className="grid min-h-0 flex-1 gap-4 pb-3 outline-none lg:grid-cols-[minmax(320px,400px)_minmax(0,1fr)] lg:gap-5">
+        {/* Left: the document */}
+        <Pane title="Your document" icon="file" className={result && !busy ? "max-lg:hidden" : ""}>
+          {showHome ? (
+            <>
               {error && <ErrorCard message={error} />}
               <UploadPanel
                 disabled={busy}
@@ -198,16 +213,31 @@ export default function Analyzer() {
                 onPasted={() => run()}
                 onSample={runSample}
               />
-            </div>
+            </>
+          ) : (
+            <DocSheet reading={busy} name={docName} pages={result?.pages} />
+          )}
+        </Pane>
+
+        {/* Right: the explanation */}
+        <Pane title="Explanation" icon="todo" flush={!!result && !busy} bare={showHome}>
+          {showHome && (
+            <>
+              <div className="hidden flex-1 flex-col items-center justify-center text-center lg:flex">
+                <EmptyArt />
+                {hero}
+              </div>
+              <StatsStrip />
+            </>
           )}
 
           {busy && (
-            <div className="space-y-5 pt-6">
-              <div className="mx-auto max-w-2xl">
-                <ProgressSteps analyzing={analyzing} fromPhoto={fromPhoto} onCancel={startOver} />
+            <>
+              <ProgressSteps analyzing={analyzing} fromPhoto={fromPhoto} onCancel={startOver} />
+              <div className="lg:hidden">
+                <ResultSkeleton />
               </div>
-              <ResultSkeleton />
-            </div>
+            </>
           )}
 
           {result && !busy && (
@@ -224,11 +254,62 @@ export default function Analyzer() {
               onStartOver={startOver}
             />
           )}
-        </main>
+        </Pane>
+      </main>
 
-        {showHome && <StatsStrip />}
-      </div>
       {!showHome && <Disclaimer />}
     </div>
+  );
+}
+
+function Pane({
+  title,
+  icon,
+  className = "",
+  flush,
+  bare,
+  children,
+}: {
+  title: string;
+  icon: "file" | "todo";
+  className?: string;
+  flush?: boolean;
+  bare?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      aria-label={title}
+      className={`flex min-h-0 flex-col overflow-hidden rounded-2xl border border-line bg-card ${
+        bare ? "max-lg:border-0 max-lg:bg-transparent" : ""
+      } ${className}`}
+    >
+      <h2
+        className={`flex flex-none items-center gap-2 border-b border-line px-4 py-3 text-sm font-bold uppercase tracking-wider text-muted ${
+          bare ? "max-lg:hidden" : ""
+        }`}
+      >
+        <Icon name={icon} size={16} /> {title}
+      </h2>
+      <div
+        className={`flex min-h-0 flex-1 flex-col ${
+          flush ? "" : `gap-3 p-4 lg:overflow-auto ${bare ? "max-lg:p-0" : ""}`
+        }`}
+      >
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function EmptyArt() {
+  return (
+    <svg className="mb-3 h-auto w-28" viewBox="0 0 160 120" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="38" y="10" width="84" height="100" rx="6" fill="#fff" stroke="#d9d3c7" strokeWidth="2" />
+      <path d="M52 34h40M52 48h56M52 62h30" stroke="#e1dccf" strokeWidth="5" />
+      <rect x="44" y="70" width="60" height="9" rx="2" fill="#ffe27a" />
+      <circle cx="112" cy="90" r="18" fill="#e6f4f1" stroke="#0f766e" strokeWidth="2" />
+      <path d="m103 90 7 7 12-13" stroke="#0f766e" strokeWidth="3.5" />
+    </svg>
   );
 }

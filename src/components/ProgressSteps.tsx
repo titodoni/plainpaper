@@ -35,34 +35,21 @@ export default function ProgressSteps({ analyzing, fromPhoto, onCancel }: Props)
   const labels = fromPhoto ? ["Reading the text from your photo", ...STEPS.slice(1)] : STEPS;
 
   return (
-    <section className="rounded-2xl border border-line bg-card p-5" aria-label="Progress">
-      <div className="h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
-        <div
-          className="h-full rounded-full bg-brand transition-[width] duration-500"
-          style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
-        />
-      </div>
-      <ol className="mt-4 space-y-2" aria-live="polite">
+    <section className="mx-auto w-full max-w-md rounded-2xl border border-line bg-card p-5 lg:m-auto lg:border-0 lg:p-0" aria-label="Progress">
+      <h2 className="sec-h mb-3">Reading your paper</h2>
+      <ol className="space-y-1" aria-live="polite">
         {labels.map((label, i) => {
           const state = i < step ? "done" : i === step ? "now" : "todo";
           return (
             <li
               key={label}
               aria-current={state === "now" ? "step" : undefined}
-              className={`flex items-center gap-3 ${
-                state === "now" ? "font-bold text-ink" : state === "done" ? "text-green" : "text-muted"
+              className={`flex items-center gap-3 py-1.5 transition-colors ${
+                state === "now" ? "font-bold text-ink" : state === "done" ? "text-ink" : "text-muted"
               }`}
             >
-              <span
-                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-sm ${
-                  state === "done"
-                    ? "border-green bg-green-soft"
-                    : state === "now"
-                      ? "border-brand bg-brand-soft text-brand-dark"
-                      : "border-line"
-                }`}
-              >
-                {state === "done" ? <Icon name="check" size={16} /> : i + 1}
+              <span className={`step-dot ${state}`}>
+                {state === "done" && <Icon name="check" size={14} className="draw [&_*]:stroke-[3]" />}
               </span>
               <span>
                 {label}
@@ -77,7 +64,7 @@ export default function ProgressSteps({ analyzing, fromPhoto, onCancel }: Props)
       <button
         type="button"
         onClick={onCancel}
-        className="mt-4 min-h-12 rounded-xl border border-line px-5 font-semibold hover:border-brand"
+        className="mt-4 min-h-12 rounded-xl border border-line px-5 font-semibold transition hover:border-brand"
       >
         Cancel
       </button>

@@ -114,3 +114,79 @@ summary:focus-visible { border-radius: 6px; }
 /* Key-card values: long phrases ("No demolition shall take place") must not grow to 4 lines. */
 .num.key-value { font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
 @media (min-width: 768px) { .num.key-value { font-size: 1.75rem; } }
+
+/* ---- Desk layout: one-screen app on desktop, paper sheet, motion --------- */
+.btn {
+  display: flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--card);
+  font-weight: 600; transition: transform .15s, border-color .2s, background .2s;
+}
+.btn:hover:not(:disabled) { border-color: var(--brand); transform: translateY(-1px); }
+.btn:disabled { opacity: .5; }
+.btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--brand-dark); }
+
+.sheet {
+  position: relative; aspect-ratio: 3 / 4; width: 100%; max-width: 200px; max-height: 100%; overflow: hidden;
+  padding: 22px 20px; background: #fff; border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 24px -12px rgba(0,0,0,.18);
+  animation: land .5s cubic-bezier(.2,.8,.3,1);
+}
+@media (min-width: 1024px) { .sheet { max-width: 280px; padding: 26px 24px; } }
+.sheet::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 30px; height: 30px;
+  background: linear-gradient(225deg, var(--paper) 50%, var(--line) 50%);
+}
+.sheet .ln { height: 8px; margin-bottom: 11px; border-radius: 4px; background: #ece8e0; }
+.sheet .ln.h { width: 55%; height: 12px; margin-bottom: 18px; background: #d9d3c7; }
+.sheet.reading .ln {
+  background: linear-gradient(90deg, #ece8e0 25%, #f6f3ec 50%, #ece8e0 75%); background-size: 200% 100%;
+  animation: shim 1.4s linear infinite;
+}
+.sheet .scan {
+  position: absolute; left: 0; right: 0; top: -56px; height: 56px; z-index: 1;
+  background: linear-gradient(180deg, transparent, rgba(15,118,110,.22)); border-bottom: 2px solid var(--brand);
+  animation: scan 2.2s ease-in-out infinite;
+}
+.sheet .ln.mk { background: linear-gradient(var(--mark), var(--mark)) no-repeat left / 0 100%; animation: hl .7s .3s ease forwards; }
+.sheet .ln.mk2 { animation-delay: .8s; }
+
+.step-dot {
+  display: grid; width: 24px; height: 24px; flex: none; place-items: center; border-radius: 50%;
+  border: 2px solid var(--line); transition: background .3s, border-color .3s;
+}
+.step-dot.now, .step-dot.run { border-color: var(--brand); border-top-color: transparent; animation: spin .8s linear infinite; }
+.step-dot.done { background: var(--brand); border-color: var(--brand); color: #fff; }
+.draw path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw .35s ease forwards; }
+
+.dotty { width: 7px; height: 7px; border-radius: 50%; background: #a9a395; animation: dots 1.1s infinite; }
+.drop:hover .bob, .drop.over .bob { animation: bob 1s ease-in-out infinite; }
+.rise { animation: rise .5s cubic-bezier(.2,.8,.3,1) both; }
+.fade { animation: fade .3s ease; }
+.pop { animation: pop .3s cubic-bezier(.2,.8,.3,1) both; }
+
+@keyframes land { from { opacity: 0; transform: translateY(-24px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+@keyframes shim { to { background-position: -200% 0; } }
+@keyframes scan { to { top: 100%; } }
+@keyframes hl { to { background-size: 100% 100%; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes dots { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet .ln.mk { background-size: 100% 100%; }
+  .draw path { stroke-dashoffset: 0; }
+  .step-dot.now, .step-dot.run { border-top-color: var(--brand); }
+}
+
+/* On desktop the footer is one slim row so the whole app fits the screen. */
+@media (min-width: 1024px) {
+  body .site-footer { margin-top: 0; padding: 0.4rem 0; flex: none; }
+  body .site-footer__inner { align-items: center; }
+  body .site-footer__meta { max-width: none; }
+  body .site-footer a { padding: 0; }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 
 type Msg = { q: string; a?: string; quote?: string; found?: boolean; error?: string };
@@ -11,6 +11,11 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (msgs.length) endRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [msgs]);
 
   async function ask(question: string) {
     const clean = question.trim();
@@ -37,7 +42,7 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
   }
 
   return (
-    <section id="ask" className="no-print card anchor-offset" aria-labelledby="ask-h">
+    <section id="ask" className="no-print flex min-h-[26rem] flex-1 flex-col lg:min-h-0" aria-labelledby="ask-h">
       <h2 id="ask-h" className="sec-h flex items-center gap-2">
         <Icon name="chat" /> Ask this document
       </h2>
@@ -59,18 +64,24 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
         </div>
       )}
 
-      <div className="mt-3 space-y-4" aria-live="polite">
+      <div className="mt-3 min-h-0 flex-1 space-y-3 overflow-auto pr-1" aria-live="polite">
         {msgs.map((m, i) => (
-          <div key={i}>
-            <p className="ml-auto w-fit max-w-[90%] rounded-2xl bg-brand px-4 py-2 text-white">{m.q}</p>
-            {!m.a && !m.error && <p className="mt-2 text-muted">Looking in your document…</p>}
+          <div key={i} className="space-y-2">
+            <p className="pop ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-brand px-4 py-2 text-white">{m.q}</p>
+            {!m.a && !m.error && (
+              <div className="pop flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-line/60 px-4 py-3.5" role="status" aria-label="Looking in your document">
+                <i className="dotty" />
+                <i className="dotty" style={{ animationDelay: ".15s" }} />
+                <i className="dotty" style={{ animationDelay: ".3s" }} />
+              </div>
+            )}
             {m.error && (
-              <p role="alert" className="mt-2 rounded-xl bg-red-soft p-3 text-red">
+              <p role="alert" className="pop rounded-xl bg-red-soft p-3 text-red">
                 {m.error} Please try again.
               </p>
             )}
             {m.a && (
-              <div className={`mt-2 rounded-2xl border p-3 ${m.found ? "border-line bg-paper" : "border-amber/30 bg-amber-soft"}`}>
+              <div className={`pop max-w-[90%] rounded-2xl rounded-bl-sm border p-3 ${m.found ? "border-line bg-paper" : "border-amber/30 bg-amber-soft"}`}>
                 <p className="font-semibold">{m.a}</p>
                 {m.found && m.quote && (
                   <>
@@ -87,10 +98,11 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
             )}
           </div>
         ))}
+        <div ref={endRef} />
       </div>
 
       <form
-        className="mt-4 flex gap-2"
+        className="mt-3 flex gap-2 border-t border-line pt-3"
         onSubmit={(e) => {
           e.preventDefault();
           ask(q);
@@ -108,9 +120,10 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
         <button
           type="submit"
           disabled={busy || q.trim().length < 2}
-          className="min-h-12 rounded-xl bg-brand px-5 font-bold text-white hover:bg-brand-dark disabled:opacity-50"
+          className="grid min-h-12 min-w-12 place-items-center rounded-xl bg-brand px-4 font-bold text-white hover:bg-brand-dark disabled:opacity-50"
         >
-          Ask
+          <Icon name="send" size={18} />
+          <span className="sr-only">Ask</span>
         </button>
       </form>
     </section>
