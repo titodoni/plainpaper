@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
+import { useT } from "./LangProvider";
 
 type Msg = { q: string; a?: string; quote?: string; found?: boolean; error?: string };
 
 type Props = { docText: string; lang: string; suggestions: string[] };
 
 export default function ChatBox({ docText, lang, suggestions }: Props) {
+  const t = useT();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState(false);
@@ -31,10 +33,10 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
         body: JSON.stringify({ text: docText, lang, question: clean, history }),
       });
       const d = await res.json();
-      if (!res.ok) throw new Error(d.error ?? "Something went wrong.");
+      if (!res.ok) throw new Error(d.error ?? t("err.generic"));
       setMsgs((m) => m.map((x, i) => (i === m.length - 1 ? { ...x, a: d.answer, quote: d.quote, found: d.found } : x)));
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Something went wrong.";
+      const msg = e instanceof Error ? e.message : t("err.generic");
       setMsgs((m) => m.map((x, i) => (i === m.length - 1 ? { ...x, error: msg } : x)));
     } finally {
       setBusy(false);
@@ -44,9 +46,9 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
   return (
     <section id="ask" className="no-print flex min-h-[26rem] flex-1 flex-col lg:min-h-0" aria-labelledby="ask-h">
       <h2 id="ask-h" className="sec-h flex items-center gap-2">
-        <Icon name="chat" /> Ask this document
+        <Icon name="chat" /> {t("chat.title")}
       </h2>
-      <p className="text-sm text-muted">Answers come only from your document, with the line they come from.</p>
+      <p className="text-sm text-muted">{t("chat.sub")}</p>
 
       {msgs.length === 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
@@ -69,7 +71,7 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
           <div key={i} className="space-y-2">
             <p className="pop ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-brand px-4 py-2 text-white">{m.q}</p>
             {!m.a && !m.error && (
-              <div className="pop flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-line/60 px-4 py-3.5" role="status" aria-label="Looking in your document">
+              <div className="pop flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-line/60 px-4 py-3.5" role="status" aria-label={t("chat.looking")}>
                 <i className="dotty" />
                 <i className="dotty" style={{ animationDelay: ".15s" }} />
                 <i className="dotty" style={{ animationDelay: ".3s" }} />
@@ -77,7 +79,7 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
             )}
             {m.error && (
               <p role="alert" className="pop rounded-xl bg-red-soft p-3 text-red">
-                {m.error} Please try again.
+                {t("chat.error", { error: m.error })}
               </p>
             )}
             {m.a && (
@@ -87,12 +89,12 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
                   <>
                     <blockquote className="mt-2 rounded bg-mark/70 p-2 text-sm">{m.quote}</blockquote>
                     <p className="mt-1 flex items-center gap-1 text-xs font-semibold text-green">
-                      <Icon name="check" size={14} /> From your document
+                      <Icon name="check" size={14} /> {t("chat.from")}
                     </p>
                   </>
                 )}
                 {!m.found && (
-                  <p className="mt-1 text-sm text-muted">The document doesn&apos;t say. You could ask the sender, or a professional you trust.</p>
+                  <p className="mt-1 text-sm text-muted">{t("chat.notSaid")}</p>
                 )}
               </div>
             )}
@@ -112,8 +114,8 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           maxLength={500}
-          placeholder="Type your question"
-          aria-label="Your question"
+          placeholder={t("chat.placeholder")}
+          aria-label={t("chat.aria")}
           disabled={busy}
           className="min-h-12 min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 disabled:opacity-60"
         />
@@ -123,7 +125,7 @@ export default function ChatBox({ docText, lang, suggestions }: Props) {
           className="grid min-h-12 min-w-12 place-items-center rounded-xl bg-brand px-4 font-bold text-white hover:bg-brand-dark disabled:opacity-50"
         >
           <Icon name="send" size={18} />
-          <span className="sr-only">Ask</span>
+          <span className="sr-only">{t("chat.ask")}</span>
         </button>
       </form>
     </section>

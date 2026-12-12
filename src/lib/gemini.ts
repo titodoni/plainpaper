@@ -1,11 +1,8 @@
-// Thin Gemini client: JSON mode, retry on rate limit or overload, hard timeout.
+// Model client: Gemini in JSON mode, retry on rate limit or overload, hard timeout, with Groq as the last resort.
+import { GROQ_MODELS, groqJson } from "./groq.ts";
+import { logCall } from "./model-log.ts";
 
 export const GEMINI_MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
-
-/** Set LOG_MODEL_CALLS=1 to print one line per request sent to a model provider (used to count calls). */
-function logCall(provider: string, model: string, status: number | string) {
-  if (process.env.LOG_MODEL_CALLS === "1") console.log(`model-call ${provider} ${model} ${status}`);
-}
 
 type Part = { text: string } | { inlineData: { mimeType: string; data: string } };
 
@@ -18,48 +15,12 @@ export class GeminiError extends Error {
 // Models and keys are tried in turn when one is busy, so a rate limit on one does not stop the app.
 // Groq (free tier, text only) is the last resort when Gemini is busy.
 const FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL ?? "gemini-3.1-flash-lite";
-// Groq limits tokens per minute for each model (8,000 on the free tier), so a busy moment is spread over several models.
-const GROQ_MODELS = (process.env.GROQ_MODELS ?? "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b")
-  .split(",")
-  .map((m) => m.trim())
-  .filter(Boolean);
 
 function apiKeys(): string[] {
   return [process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_2].filter((k): k is string => !!k);
 }
 
 type Step = { provider: "gemini"; model: string; key: string } | { provider: "groq"; model: string; key: string };
-
-/** One call to Groq's OpenAI-compatible endpoint. Returns the parsed JSON, or "retry" when busy. */
-async function groqJson<T>(prompt: string, model: string, key: string, timeoutMs: number): Promise<T | "retry"> {
-  let res: Response;
-  try {
-    res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: "user", content: prompt }],
-        response_format: { type: "json_object" },
-        temperature: 0.2,
-        reasoning_effort: "low",
-      }),
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-  } catch {
-    return "retry";
-  }
-  logCall("groq", model, res.status);
-  if (!res.ok) return "retry"; // 413 (document too long for the free tier), 429, 5xx: try the next option
-  const json = await res.json();
-  const text: string | undefined = json.choices?.[0]?.message?.content;
-  if (!text) return "retry";
-  try {
-    return JSON.parse(text) as T;
-  } catch {
-    return "retry";
-  }
-}
 
 export async function generateJson<T>(parts: Part[], opts: { timeoutMs?: number } = {}): Promise<T> {
   const keys = apiKeys();

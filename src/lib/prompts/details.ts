@@ -1,24 +1,14 @@
-import { LANGUAGES, type LangCode } from "./prompts";
-import { KIND_LABEL, type DocKind } from "./rubrics/index.ts";
+import { KIND_LABEL, type DocKind } from "../rubrics/index.ts";
+import type { LangCode } from "./languages.ts";
+import { langTail, style } from "./style.ts";
 
-// Same rules as STYLE in prompts.ts (kept in step by hand; that one is not exported).
-const STYLE = `
-You explain official documents to ordinary people who are not lawyers.
-Rules you must follow:
-- Use ONLY what the document says. Never invent amounts, dates, names or deadlines.
-- If the document does not say something, leave that field empty. Do not guess.
-- Write plain words a 12 year old understands. Short sentences. No legal terms unless you add a few words of meaning.
-- Every "quote" must be copied word for word from the document, in its original language, exactly as printed. Keep each quote under 40 words.
-- Write all explanations in {LANG}. Quotes stay in the original language.
-- Keep amounts as in the document (Rs or INR). Keep dates as written in the document.
-`;
 
 export function promptCallC(lang: LangCode, docText: string, kind: DocKind = "other", part?: { from?: number; to?: number; total: number; windows: number }): string {
   const where =
     part && part.windows > 1
       ? `\nYou are given pages ${part.from ?? "?"} to ${part.to ?? "?"} of a ${part.total}-page document. Other pages are read separately, so list only what is on these pages.`
       : "";
-  return `${STYLE.replace("{LANG}", LANGUAGES[lang])}
+  return `${style(lang)}
 Your job now: list the full details of this ${KIND_LABEL[kind]} so the reader can look anything up.${where}
 
 Return JSON with exactly these fields:
@@ -35,6 +25,6 @@ Rules:
 - says_vs_means: at most 10 clauses people most often misread (hard words, exceptions, one-sided terms). Skip clauses that are already plain.
 - If a list has nothing, return an empty list.
 
-DOCUMENT:
+${langTail(lang)}DOCUMENT:
 ${docText}`;
 }

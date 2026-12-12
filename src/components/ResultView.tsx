@@ -6,8 +6,9 @@ import Checklist from "./Checklist";
 import DeadlinesList from "./DeadlinesList";
 import DetailsPanel from "./DetailsPanel";
 import GapsList from "./GapsList";
-import Icon, { type IconName } from "./Icon";
+import Icon from "./Icon";
 import KeyCards from "./KeyCards";
+import { useT } from "./LangProvider";
 import Notice from "./Notice";
 import ResultHeader from "./ResultHeader";
 import ResultInsight from "./ResultInsight";
@@ -31,22 +32,23 @@ type Props = {
   onStartOver: () => void;
 };
 
-const TABS: { id: string; label: string; icon: IconName }[] = [
-  { id: "overview", label: "Overview", icon: "summary" },
-  { id: "watch", label: "Watch out", icon: "warn" },
-  { id: "todo", label: "Dates and steps", icon: "todo" },
-  { id: "ask", label: "Ask", icon: "chat" },
-  { id: "details", label: "All details", icon: "file" },
-];
+const TABS = [
+  { id: "overview", label: "tab.overview", icon: "summary" },
+  { id: "watch", label: "tab.watch", icon: "warn" },
+  { id: "todo", label: "tab.todo", icon: "todo" },
+  { id: "ask", label: "tab.ask", icon: "chat" },
+  { id: "details", label: "tab.details", icon: "file" },
+] as const;
 
 export default function ResultView(p: Props) {
   const r = p.result;
+  const t = useT();
   const [tab, setTab] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const suggestions = [
-    "What do I need to do?",
-    "What happens if I do nothing?",
-    ...(p.risks?.gaps.slice(0, 1).map((g) => `Does the document say: ${(g.item ?? "").toLowerCase()}?`) ?? []),
+    t("chat.s1"),
+    t("chat.s2"),
+    ...(p.risks?.gaps.slice(0, 1).map((g) => t("chat.s3", { item: (g.item ?? "").toLowerCase() })) ?? []),
   ];
   const high = p.risks?.watch_outs.filter((w) => w.level === "high").length ?? 0;
   const watchCount = p.risks?.watch_outs.length ?? 0;
@@ -71,36 +73,36 @@ export default function ResultView(p: Props) {
         documentType={r.document_type}
         pages={r.pages}
         fromPhoto={p.fromPhoto}
-        getText={() => summaryText(r, p.done)}
+        getText={() => summaryText(r, p.done, t)}
         onStartOver={p.onStartOver}
       />
 
       <div
         role="tablist"
-        aria-label="Sections of the explanation"
+        aria-label={t("tab.aria")}
         onKeyDown={onKey}
         className="no-print flex flex-none gap-1 overflow-x-auto overflow-y-hidden border-b border-line px-3"
       >
-        {TABS.map((t, i) => (
+        {TABS.map((tb, i) => (
           <button
-            key={t.id}
+            key={tb.id}
             ref={(el) => {
               tabRefs.current[i] = el;
             }}
             type="button"
             role="tab"
-            id={`tab-${t.id}`}
+            id={`tab-${tb.id}`}
             aria-selected={tab === i}
-            aria-controls={`panel-${t.id}`}
+            aria-controls={`panel-${tb.id}`}
             tabIndex={tab === i ? 0 : -1}
             onClick={() => setTab(i)}
             className={`-mb-px flex min-h-12 flex-none items-center gap-1.5 border-b-2 px-3 text-[0.95rem] font-semibold whitespace-nowrap transition-colors ${
               tab === i ? "border-brand text-brand-dark" : "border-transparent text-muted hover:text-ink"
             }`}
           >
-            <Icon name={t.icon} size={17} />
-            {t.label}
-            {t.id === "watch" && watchCount > 0 && (
+            <Icon name={tb.icon} size={17} />
+            {t(tb.label)}
+            {tb.id === "watch" && watchCount > 0 && (
               <span className={`rounded-full px-1.5 text-xs font-bold ${high > 0 ? "bg-red-soft text-red" : "bg-amber-soft text-amber"}`}>
                 {watchCount}
               </span>
@@ -112,9 +114,7 @@ export default function ResultView(p: Props) {
       <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" className={panel(0)}>
         {!!p.emptyPages?.length && (
           <Notice>
-            {p.emptyPages.length === 1 ? "Page" : "Pages"} {p.emptyPages.join(", ")} had no text to read (they may be scans), so{" "}
-            {p.emptyPages.length === 1 ? "it was" : "they were"} left out. Add a photo of {p.emptyPages.length === 1 ? "that page" : "those pages"} to cover{" "}
-            {p.emptyPages.length === 1 ? "it" : "them"}.
+            {t(p.emptyPages.length === 1 ? "notice.scanOne" : "notice.scanMany", { pages: p.emptyPages.join(", ") })}
           </Notice>
         )}
         <KeyCards r={r} />
@@ -128,7 +128,7 @@ export default function ResultView(p: Props) {
       </div>
 
       <div role="tabpanel" id="panel-todo" aria-labelledby="tab-todo" className={panel(2)}>
-        {!hasTodo && <p className="text-muted">We did not find dates or steps in this document.</p>}
+        {!hasTodo && <p className="text-muted">{t("todo.empty")}</p>}
         <Checklist actions={r.actions} done={p.done} onToggle={p.onToggle} />
         <DeadlinesList deadlines={r.deadlines} />
       </div>
