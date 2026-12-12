@@ -3,6 +3,7 @@ import { generateJson, GeminiError } from "@/lib/gemini";
 import { InputError, MAX_BYTES, textFromPdf } from "@/lib/extract";
 import { LANGUAGES, promptCallA, type LangCode } from "@/lib/prompts";
 import { checkItem } from "@/lib/verify";
+import { detectKind } from "@/lib/rubrics";
 import { bump, kindOf, record } from "@/lib/stats";
 
 export const maxDuration = 60;
@@ -41,7 +42,8 @@ export async function POST(req: Request) {
       throw new InputError("We could not find any text. Paste the text, or try a clearer file.");
     }
 
-    const a = await generateJson<CallA>([{ text: promptCallA(lang, text) }]);
+    const kind = detectKind(text);
+    const a = await generateJson<CallA>([{ text: promptCallA(lang, text, kind) }]);
 
     // Server-side check: each quote must exist in the document.
     const result = {
@@ -52,6 +54,7 @@ export async function POST(req: Request) {
       actions: (a.actions ?? []).map((d) => checkItem(d, text)),
       pages,
       lang,
+      kind,
     };
     await record((st) => {
       st.documents++;

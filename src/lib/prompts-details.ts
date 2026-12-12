@@ -1,4 +1,5 @@
 import { LANGUAGES, type LangCode } from "./prompts";
+import { KIND_LABEL, type DocKind } from "./rubrics/index.ts";
 
 // Same rules as STYLE in prompts.ts (kept in step by hand; that one is not exported).
 const STYLE = `
@@ -12,9 +13,13 @@ Rules you must follow:
 - Keep amounts as in the document (Rs or INR). Keep dates as written in the document.
 `;
 
-export function promptCallC(lang: LangCode, docText: string): string {
+export function promptCallC(lang: LangCode, docText: string, kind: DocKind = "other", part?: { from?: number; to?: number; total: number; windows: number }): string {
+  const where =
+    part && part.windows > 1
+      ? `\nYou are given pages ${part.from ?? "?"} to ${part.to ?? "?"} of a ${part.total}-page document. Other pages are read separately, so list only what is on these pages.`
+      : "";
   return `${STYLE.replace("{LANG}", LANGUAGES[lang])}
-Your job now: list the full details of this document so the reader can look anything up.
+Your job now: list the full details of this ${KIND_LABEL[kind]} so the reader can look anything up.${where}
 
 Return JSON with exactly these fields:
 {
@@ -25,9 +30,9 @@ Return JSON with exactly these fields:
 }
 Rules:
 - key_facts: names of the parties, the property or policy, start and end dates, duration, document number. At most 8.
-- amounts: every sum of money the document states (rent, deposit, fees, premium, sum insured, limits, penalties). The number in "value" must appear in "quote". Never calculate or round. At most 8, most important first.
-- obligations: "you" means the reader (the person the document is addressed to, such as the tenant, borrower or policyholder). "other side" means the landlord, lender, insurer or company. Only things a side MUST do. A right ("may terminate", "may enter") is not a duty. Include duties of the other side only if the document states them. At most 8, most important first.
-- says_vs_means: at most 6 clauses people most often misread (hard words, exceptions, one-sided terms). Skip clauses that are already plain.
+- amounts: every sum of money, percentage, limit and period the document states (rent, deposit, fees, premium, sum insured, sub-limits and caps, co-payment percentages, waiting periods, penalties, interest rates, notice periods). The number in "value" must appear in "quote". Never calculate or round. At most 14, most important first.
+- obligations: "you" means the reader (the person the document is addressed to, such as the tenant, borrower or policyholder). "other side" means the landlord, lender, insurer or company. Only things a side MUST do. A right ("may terminate", "may enter") is not a duty. Include duties of the other side only if the document states them. At most 10, most important first.
+- says_vs_means: at most 10 clauses people most often misread (hard words, exceptions, one-sided terms). Skip clauses that are already plain.
 - If a list has nothing, return an empty list.
 
 DOCUMENT:

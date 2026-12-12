@@ -42,6 +42,7 @@ export default function Analyzer() {
   const [done, setDone] = useState<Record<number, boolean>>({});
   const [resultLang, setResultLang] = useState<LangCode>("en");
   const [docName, setDocName] = useState("");
+  const [emptyPages, setEmptyPages] = useState<number[]>([]);
 
   const runId = useRef(0);
   const controller = useRef<AbortController | null>(null);
@@ -77,6 +78,7 @@ export default function Analyzer() {
     setDocText("");
     setDone({});
     setDocName("");
+    setEmptyPages([]);
     window.scrollTo({ top: 0 });
   }
 
@@ -111,6 +113,7 @@ export default function Analyzer() {
         if (!ex.ok) throw new Error(exData.error ?? "We could not read this file.");
         docText = exData.text;
         pages = exData.pages;
+        if (Array.isArray(exData.emptyPages)) setEmptyPages(exData.emptyPages);
       }
       if (!alive()) return;
       setDocText(docText);
@@ -251,6 +254,7 @@ export default function Analyzer() {
               docText={docText}
               lang={resultLang}
               fromPhoto={fromPhoto}
+              emptyPages={emptyPages}
               onStartOver={startOver}
             />
           )}

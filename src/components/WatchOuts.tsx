@@ -1,4 +1,5 @@
 import Icon from "./Icon";
+import Notice from "./Notice";
 import QuoteLine from "./QuoteLine";
 import { SkeletonCard } from "./Skeleton";
 import type { Risks } from "./types";
@@ -16,6 +17,7 @@ export default function WatchOuts({ risks, busy, error }: Props) {
       <h2 id="watch-h" className="sec-h">
         Watch out
       </h2>
+      {risks?.incomplete && <Notice>We could not check every page just now. Some warnings may be missing. Try again to check the whole document.</Notice>}
       {error && (
         <p role="alert" className="mt-2 flex items-start gap-2 rounded-xl bg-red-soft p-3 text-red">
           <Icon name="warn" /> <span>We could not check this part. {error}</span>

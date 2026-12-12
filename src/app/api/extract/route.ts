@@ -40,11 +40,11 @@ export async function POST(req: Request) {
     if (!(file instanceof File) || file.size === 0) throw new InputError("Please choose a PDF or a photo.");
     if (file.size > MAX_BYTES) throw new InputError("This file is bigger than 20 MB.");
     if (file.type !== "application/pdf") throw new InputError("Please upload a PDF, or a photo of the page.");
-    const { text, pages } = await textFromPdf(new Uint8Array(await file.arrayBuffer()));
+    const { text, pages, emptyPages } = await textFromPdf(new Uint8Array(await file.arrayBuffer()));
     if (text.replace(/\[Page \d+\]/g, "").trim().length < 40) {
       throw new InputError("We could not find any text in this PDF. Try a photo of the page instead.");
     }
-    return NextResponse.json({ text, pages, source: "pdf" });
+    return NextResponse.json({ text, pages, source: "pdf", ...(emptyPages.length ? { emptyPages } : {}) });
   } catch (e) {
     if (e instanceof InputError) return NextResponse.json({ error: e.message }, { status: 400 });
     if (e instanceof GeminiError) {

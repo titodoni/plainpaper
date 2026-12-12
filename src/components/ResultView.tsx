@@ -8,6 +8,7 @@ import DetailsPanel from "./DetailsPanel";
 import GapsList from "./GapsList";
 import Icon, { type IconName } from "./Icon";
 import KeyCards from "./KeyCards";
+import Notice from "./Notice";
 import ResultHeader from "./ResultHeader";
 import ResultInsight from "./ResultInsight";
 import SummaryCard from "./SummaryCard";
@@ -25,6 +26,8 @@ type Props = {
   docText: string;
   lang: string;
   fromPhoto: boolean;
+  /** Pages that had no text (scans), found when the PDF was read. */
+  emptyPages?: number[];
   onStartOver: () => void;
 };
 
@@ -107,6 +110,13 @@ export default function ResultView(p: Props) {
       </div>
 
       <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" className={panel(0)}>
+        {!!p.emptyPages?.length && (
+          <Notice>
+            {p.emptyPages.length === 1 ? "Page" : "Pages"} {p.emptyPages.join(", ")} had no text to read (they may be scans), so{" "}
+            {p.emptyPages.length === 1 ? "it was" : "they were"} left out. Add a photo of {p.emptyPages.length === 1 ? "that page" : "those pages"} to cover{" "}
+            {p.emptyPages.length === 1 ? "it" : "them"}.
+          </Notice>
+        )}
         <KeyCards r={r} />
         <ResultInsight high={high} ready={!!p.risks} />
         <SummaryCard summary={r.plain_summary} lang={p.lang} />
