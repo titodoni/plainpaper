@@ -5,7 +5,7 @@ Record on the live site, https://plainpaper.asmorodonitito.my.id, with a screen 
 | Time | Screen | Say |
 | --- | --- | --- |
 | 0:00 | A printed rental agreement, dense clauses, close-up. | "Every day, people sign papers they cannot fully read. This is a rent agreement. I want to know what it means for me, what I must do, and what could go wrong, in my own language." |
-| 0:20 | PlainPaper home. Pick **हिन्दी**. Press **Try a rent agreement**. | "This is PlainPaper. I pick Hindi and open a sample agreement. It is a real 2-page PDF I wrote for this demo." |
+| 0:20 | PlainPaper home. Pick **हिन्दी**. Press the **Rent** sample. | "This is PlainPaper. I pick Hindi and open a sample agreement. It is a real 2-page PDF I wrote for this demo." |
 | 0:35 | Progress steps, then the result. Key cards. | "In a few seconds: pay Rs 55,500 deposit by 28/12/2026, monthly rent, and a risk card: the deposit is lost if I leave in the first 6 months. The cards are chosen for this document, so a court order or an insurance policy gets different cards." |
 | 1:00 | Open **See the exact line** on one card. Point at the green tick. | "Every fact shows the exact line it came from. The server checks that line really is in the document. If it is not, the app says so." |
 | 1:15 | Scroll to **Watch out**, then **What this document doesn't say**. | "It flags one-sided terms with the reason: the landlord can end the agreement in 7 days, I need 3 months. And it tells me what is missing: when the deposit comes back, and any late fee. With a polite question to ask the landlord." |

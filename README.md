@@ -6,7 +6,7 @@ Built solo for the **Edvinci AI Hackathon 2026**, problem **PS-03: Explain any o
 
 - **Live app:** https://plainpaper.asmorodonitito.my.id
 - **Demo video (≤ 3 min):** `https://youtu.be/eSv3Rg40IGk`
-- **Try it in one click:** open the app and press *Try a rent agreement*, *Try a school fee circular*, or *Try a health insurance policy*.
+- **Try it in one click:** open the app and press a sample under *No paper with you? Try a sample*: *Rent*, *School fee* or *Health insurance*.
 - **Sample files for testing:** [`public/samples/rent-agreement.pdf`](public/samples/rent-agreement.pdf) (2 pages), [`school-fee-circular.pdf`](public/samples/school-fee-circular.pdf), [`health-insurance-excerpt.pdf`](public/samples/health-insurance-excerpt.pdf). All three are made-up documents written for this project.
 
 ![PlainPaper analysis of a sample rental agreement](docs/design-after-rent.png)
