@@ -148,7 +148,7 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
       {!showPaste && (
         <div className="flex flex-col gap-2">
           <span className="short-hide text-center text-sm font-semibold text-muted">{t("up.samples")}</span>
-          <div className="flex flex-wrap justify-center gap-2 lg:flex-nowrap">
+          <div className="flex flex-wrap justify-center gap-2">
             {SAMPLES.map((s) => (
               <button
                 type="button"
@@ -157,10 +157,10 @@ export default function UploadPanel({ disabled, text, onText, onPdf, onPhotos, o
                 disabled={disabled}
                 aria-label={t(`sample.${s.key}.long`)}
                 title={t(`sample.${s.key}.long`)}
-                className="inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-full border border-brand bg-brand-soft px-3.5 text-sm font-semibold text-brand-dark transition hover:bg-card disabled:opacity-60 lg:px-3 lg:text-[0.8125rem]"
+                className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-brand bg-brand-soft px-3.5 text-sm font-semibold text-brand-dark transition hover:bg-card disabled:opacity-60 lg:px-3 lg:text-[0.8125rem]"
               >
                 <Icon name="file" size={15} />
-                <span className="truncate">{t(`sample.${s.key}`)}</span>
+                <span>{t(`sample.${s.key}`)}</span>
               </button>
             ))}
           </div>
