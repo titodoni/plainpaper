@@ -26,7 +26,7 @@ Anyone who receives a rental agreement, a school fee circular, an insurance poli
 | **Checklist** | Steps you can tick off, with their dates. Add a clear date to your calendar (`.ics`). |
 | **Ask this document** | Scope-locked chat. Every answer shows the line it comes from. Off-topic questions are declined, and if the document does not answer, the app says so. |
 | **Show all details** | Key facts, amounts and consequences, duties on each side, and what a clause says versus what it means. |
-| **Copy summary** | WhatsApp-ready text for family. |
+| **Send on WhatsApp** | One tap opens WhatsApp with the summary ready to send to family. |
 | **Your language, everywhere** | Pick English, Hindi, Gujarati or Indonesian and the whole interface changes, not only the explanation. |
 
 Photos work too: take a picture of a printed page and PlainPaper reads the text first, then analyses it.
@@ -34,6 +34,21 @@ Photos work too: take a picture of a printed page and PlainPaper reads the text 
 ## How it uses AI
 
 The model does the reading. Plain code checks the model.
+
+## Run locally
+
+```bash
+npm install
+cp .env.local.example .env.local   # or create .env.local with GEMINI_API_KEY
+npm run dev
+```
+
+Required in `.env.local`:
+
+- `GEMINI_API_KEY` — Google Gemini API key (used for PDF/text analysis, photo transcription, risk hunt, details, and chat).
+- `GROQ_API_KEY` *(optional)* — text-only fallback when Gemini is rate-limited or busy.
+
+Then open [http://localhost:3000](http://localhost:3000).
 
 ## Tests and evaluation
 
